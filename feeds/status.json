@@ -6,7 +6,7 @@
   "error": null,
   "items": 20,
   "newest": "2026-09-14T13:00:00Z",
-  "checked_at": "2026-12-01T21:31:39Z"
+  "checked_at": "2026-12-02T17:35:25Z"
  },
  {
   "id": "lol-dev",
@@ -15,7 +15,7 @@
   "error": null,
   "items": 22,
   "newest": "2026-11-16T16:00:00Z",
-  "checked_at": "2026-12-01T21:31:39Z"
+  "checked_at": "2026-12-02T17:35:25Z"
  },
  {
   "id": "gameres-25",
@@ -24,7 +24,7 @@
   "error": null,
   "items": 30,
   "newest": "2026-12-01T00:53:00Z",
-  "checked_at": "2026-12-01T21:31:39Z"
+  "checked_at": "2026-12-02T17:35:25Z"
  },
  {
   "id": "thepaper-tag-1909025",
@@ -33,7 +33,7 @@
   "error": null,
   "items": 10,
   "newest": "2026-08-22T03:48:13Z",
-  "checked_at": "2026-12-01T21:31:39Z"
+  "checked_at": "2026-12-02T17:35:25Z"
  },
  {
   "id": "kmhgame",
@@ -41,8 +41,8 @@
   "ok": true,
   "error": null,
   "items": 30,
-  "newest": "2026-12-01T13:35:51Z",
-  "checked_at": "2026-12-01T21:31:39Z"
+  "newest": "2026-12-02T00:35:09Z",
+  "checked_at": "2026-12-02T17:35:25Z"
  },
  {
   "id": "jamesclear-3-2-1",
@@ -51,15 +51,15 @@
   "error": null,
   "items": 20,
   "newest": "2026-11-26T14:00:00Z",
-  "checked_at": "2026-12-01T21:31:39Z"
+  "checked_at": "2026-12-02T17:35:25Z"
  },
  {
   "id": "gamersky-review",
   "title": "游民星空 · 游戏评测",
   "ok": true,
   "error": null,
-  "items": 29,
-  "newest": "2026-12-01T02:44:15Z",
-  "checked_at": "2026-12-01T21:31:39Z"
+  "items": 30,
+  "newest": "2026-12-02T11:00:55Z",
+  "checked_at": "2026-12-02T17:35:25Z"
  }
 ]
