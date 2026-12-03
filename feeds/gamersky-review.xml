@@ -8,12 +8,59 @@
     <atom:link href="https://raw.githubusercontent.com/neilliu77/rss-feeds-Claude-Opus-5.5/main/feeds/gamersky-review.xml" rel="self" type="application/rss+xml"/>
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub"/>
     <generator>rssgen (GitHub Actions)</generator>
-    <lastBuildDate>Wed, 02 Dec 2026 11:00:55 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 15:00:00 GMT</lastBuildDate>
     <image>
       <url>https://www.gamersky.com/favicon.ico</url>
       <title>游民星空 · 游戏评测</title>
       <link>https://www.gamersky.com/review/</link>
     </image>
+    <item>
+      <title>《怪物猎人：荒野》NS2版评测8分：重返掌机</title>
+      <link>https://www.gamersky.com/news/202612/2258787.shtml</link>
+      <guid isPermaLink="true">https://www.gamersky.com/news/202612/2258787.shtml</guid>
+      <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+      <dc:creator>这谁顶不住啊</dc:creator>
+      <description><![CDATA[<p><strong>游民评分：8.0</strong></p>
+<p><img alt="" src="https://wsrv.nl/?url=https%3A%2F%2Fimgs.gamersky.com%2Fupimg%2Fnew_preview%2F2026%2F12%2F02%2Forigin_202612021925226061.jpg&amp;n=-1&amp;output=webp&amp;q=85"/></p>
+<div>
+<h3>引言</h3>
+<p>每个从PSP和3DS时代走过来的老猎人，肌肉记忆里大概都留着一段关于掌机的触感。那是左手食指扭曲成“C手”死扣十字键的酸痛，是闷热夏夜里几个人挤在宿舍床边，盯着巴掌大屏幕喊“放陷阱”的局促，也是在绿皮火车摇晃的灯光下，一遍遍刷着迅龙天鳞的漫长消遣。</p>
+<p>很长一段时间里，“掌机”不只是《怪物猎人》的运行载体，更是这个系列最底层的文化基因。直到高清化浪潮席卷而来，猎人们坐回客厅的沙发和电脑桌前，那段随时随地掏出机器狩猎的日子，便成了一种带着滤镜的怀旧。</p>
+<p>时隔近两年，《怪物猎人：荒野》终于登陆了NS2。当我在通勤路上再次端起掌机，看着封禁之地的沙尘在手心里扬起时，那种熟悉感确实在瞬间回来了。只不过，这份久违的激动并没有持续太久——随着狩猎的深入，这次移植背后的取舍与妥协，很快便清晰地摆在了眼前。</p>
+<p><a href="https://www.gamersky.com/showimage/id_gamersky.shtml?https://img1.gamersky.com/image2026/12/20261202_yml_608_1/image1.png"><img alt="游民星空" src="https://wsrv.nl/?url=https%3A%2F%2Fimg1.gamersky.com%2Fimage2026%2F12%2F20261202_yml_608_1%2Fimage1_S.png&amp;n=-1&amp;output=webp&amp;q=85"/></a></p>
+<h3>一次代价不小的移植</h3>
+<p>回顾《怪物猎人》二十余年的脉络，其实是一部在“便携社交”与“技术规格”之间反复摇摆的历史。</p>
+<p>PSP时代的《P2G》与《P3》，将这个原本略显硬核的动作游戏推上了国民级神坛；随后的3DS时代，卡普空凭借《4G》与《XX》稳固了庞大的基本盘。在那个阶段，掌机的低门槛与面联属性，是系列开疆拓土的巨大功臣。但硬币的另一面，是机能天花板带来的漫长停滞——马赛克画质、分区读取、略显僵硬的动作模组，让系列在很长一段时间里被圈外玩家视作“上个时代的产物”。</p>
+<p>转折点发生在《怪物猎人：世界》。卡普空毅然将主线拉回高机能主机与PC，用无缝地图、细腻的生态细节和3A级的工业水准，完成了系列的全球化破圈。此后，《崛起》虽然在Switch上延续了掌机路线的火种，但它本质上仍是一款为便携设备量身定制的轻量化作品。</p>
+<p>而《荒野》，则是卡普空在“大型化”道路上迈出的更激进的一步。动态演变的极端天气、庞大且复杂的生态系统、更高密度的环境演出，以及随之飙升的美术与技术规格，从底层架构上就决定了它是一款刚需现代硬件算力的重度作品。</p>
+<p><a href="https://www.gamersky.com/showimage/id_gamersky.shtml?https://img1.gamersky.com/image2026/12/20261202_yml_608_1/image2.jpg"><img alt="游民星空" src="https://wsrv.nl/?url=https%3A%2F%2Fimg1.gamersky.com%2Fimage2026%2F12%2F20261202_yml_608_1%2Fimage2_S.jpg&amp;n=-1&amp;output=webp&amp;q=85"/></a></p>
+<p>NS2的出现，让原本分道扬镳的两条产品线重新交汇。它既满足了老玩家“在掌机上玩到最新世代怪猎”的执念，也无可避免地将“顶级游戏规格”与“便携设备功耗”之间的尖锐矛盾，彻底推到了台前。</p>
+<p>必须承认，当你第一眼看到NS2版《荒野》的实际画面时，心理落差是实打实的。</p>
+<p>最直观的短板在于分辨率与清晰度。为了把庞大的无缝地图塞进掌机，NS2版在画面上做了极其激进的妥协。无论是在天堑沙原还是绯红森林，远景的涂抹感都相当明显，植被边缘闪烁着肉眼可见的锯齿。放大到具体细节上，怪物鳞片的质感、毛发的层次以及装备上的金属反光，相比主机和PC版本都有着大幅度的缩水。</p>
+<p><a href="https://www.gamersky.com/showimage/id_gamersky.shtml?https://img1.gamersky.com/image2026/12/20261202_yml_608_1/image3.jpg"><img alt="游民星空" src="https://wsrv.nl/?url=https%3A%2F%2Fimg1.gamersky.com%2Fimage2026%2F12%2F20261202_yml_608_1%2Fimage3_S.jpg&amp;n=-1&amp;output=webp&amp;q=85"/></a></p>
+<p>这种画质折损，直接削弱了《荒野》原本引以为傲的生态演出。在极端天气交替、雷暴或沙尘暴席卷而来的瞬间，原本极具压迫感的环境氛围，在较低的分辨率和简化的粒子特效下显得有些混沌。如果切换到底座模式接上大尺寸显示器或电视，这些贴图精度不足和分辨率偏低的问题会被进一步放大；反倒是回归掌机模式，凭借屏幕尺寸的天然优势，观感上会显得紧凑、顺眼不少。</p>
+<p>好在，卡普空在“保画面”还是“保流畅”之间，做出了一个对动作游戏而言最务实的选择。</p>
+<p>在实际游玩中，NS2版《荒野》的帧率能够稳定维持在30帧以上。虽然和高端PC的高帧率体验无法相提并论，但令人意外的是，即便在多头怪物同屏混战、或者极端天气特效全开的高负载场景下，游戏的帧率波动依然被控制在了可接受的范围内，极少出现影响操作的剧烈掉帧或卡顿。</p>
+<p><a href="https://www.gamersky.com/showimage/id_gamersky.shtml?https://img1.gamersky.com/image2026/12/20261202_yml_608_1/image4.jpg"><img alt="游民星空" src="https://wsrv.nl/?url=https%3A%2F%2Fimg1.gamersky.com%2Fimage2026%2F12%2F20261202_yml_608_1%2Fimage4_S.jpg&amp;n=-1&amp;output=webp&amp;q=85"/></a></p>
+<p>落在具体的狩猎手感上，动作的辨识度与操作反馈基本没有打折扣。怪物的起手前摇、招式判定依然清晰，见切、精准防御、集中模式弱点打击的节奏都保持着应有的干脆。只要你能在最初的半小时里适应这套略显粗糙的视觉呈现，手上的肌肉记忆很快就会接管一切——核心的狩猎体验，确实被完整地保留了下来。</p>
+<p>至于掌机日常使用的硬指标，NS2版的表现算得上中规中矩。高负载运行下的机身发热控制尚可，握持区域仅有温热感，风扇噪音也未到刺耳的程度。续航则属于此类大型3D游戏的常规水准，满电状态下大约能支撑两个小时的连续狩猎。</p>
+<h3>NS2版独有的价值</h3>
+<p>如果只看纸面参数和画面表现，NS2版《荒野》在全平台中显然处于垫底的位置。但《怪物猎人》从来不是一款只靠数毛就能评判的游戏，NS2版真正的竞争力，恰恰藏在参数表之外的游玩场景里。</p>
+<p>便携性带来的最大改变，是把怪猎最核心的终局内容，重新拆解成碎片化的日常。在高铁的折叠桌板上、在出差酒店的床上、甚至只是周末午后窝在沙发里，你都可以随时唤醒机器，花上十分钟打完一场任务。对于怪猎玩家而言，游戏后期充斥着大量刷素材、做机械武器的重复性狩猎，这些内容在电视或电脑前容易让人感到枯燥，但在掌机上，伴着随手点开的播客或剧集，却成了一种极其解压的“电子盘核桃”。</p>
+<p><a href="https://www.gamersky.com/showimage/id_gamersky.shtml?https://img1.gamersky.com/image2026/12/20261202_yml_608_1/image5.png"><img alt="游民星空" src="https://wsrv.nl/?url=https%3A%2F%2Fimg1.gamersky.com%2Fimage2026%2F12%2F20261202_yml_608_1%2Fimage5_S.png&amp;n=-1&amp;output=webp&amp;q=85"/></a></p>
+<p>更让老猎人开心的，是面对面联机狩猎的回归。当几台NS2在现实中凑到一起，不需要语音软件，抬起头就能互相吐槽下饭操作、商量战术配合时，那种属于《怪物猎人》最原始的线下社交魅力被重新点燃。与此同时，跨平台联机的支持也打破了硬件壁垒，即便身边的朋友还在PC或主机上奋战，NS2玩家依然能无缝汇入同一片猎场，不必担心留守鬼服孤岛。</p>
+<p><a href="https://www.gamersky.com/showimage/id_gamersky.shtml?https://img1.gamersky.com/image2026/12/20261202_yml_608_1/image6.jpg"><img alt="游民星空" src="https://wsrv.nl/?url=https%3A%2F%2Fimg1.gamersky.com%2Fimage2026%2F12%2F20261202_yml_608_1%2Fimage6_S.jpg&amp;n=-1&amp;output=webp&amp;q=85"/></a></p>
+<p>当然，情怀与便携并不能掩盖这个版本的客观局限。NS2版在内容上与现有平台完全同步，并没有加入任何独占任务或实质性的新增玩法。对于已经在其他平台投入了数百小时、装备早已成型的老玩家来说，是否愿意为了“躺着刷素材”的便利，去忍受肉眼可见的画质降级并再掏一份钱，是一个非常现实的门槛。便携性确实珍贵，但它的价值也因人而异。</p>
+<p>尽管NS2版来得晚了近两年，但换个角度看，这些“迟到的猎人”踏入封禁之地时，面对的其实是一个比首发期丰满得多的世界。经过近两年的持续更新，《荒野》如今的怪物阵容已经过数轮扩充（虽然还是不多），高难度狩猎任务、更具深度的终局玩法与装备构筑体系均已悉数实装。对于刚刚通过NS2入坑的新玩家而言，无需再经历首发玩家曾面对的漫长长草期，上手便能体验到一条完整且相对内容充足的狩猎成长曲线。</p>
+<p><a href="https://www.gamersky.com/showimage/id_gamersky.shtml?https://img1.gamersky.com/image2026/12/20261202_yml_608_1/image7.jpg"><img alt="游民星空" src="https://wsrv.nl/?url=https%3A%2F%2Fimg1.gamersky.com%2Fimage2026%2F12%2F20261202_yml_608_1%2Fimage7_S.jpg&amp;n=-1&amp;output=webp&amp;q=85"/></a></p>
+<p>更重要的是，随着大型资料片《凌越》的临近，NS2版实际上为任天堂阵营的玩家铺好了一张通往下一阶段的入场券。在这个时间节点入坑，既能从容消化本体的海量内容，也能在未来与全平台玩家同步踏上新大陆的征程。</p>
+<h3>结语</h3>
+<p>归根结底，NS2版《怪物猎人：荒野》是一款优缺点都极为鲜明的产品，它远非完美，甚至带着几分妥协后的粗糙。我大概只会将它推荐给仅持有NS2的玩家，和对面对面联机与掌机体验仍有执念的“老猎人们”。但当熟悉的《英雄之证》再次从掌机扬声器里响起时，我依然能确认一件事，无论技术如何演进，掌机，永远是《怪物猎人》最温暖的归宿之一。</p>
+<p>更多相关资讯请关注：<a href="https://www.gamersky.com/z/monster-hunter-wild/">怪物猎人：荒野专区</a></p>
+
+</div>]]></description>
+      <media:thumbnail url="https://wsrv.nl/?url=https%3A%2F%2Fimg1.gamersky.com%2Fimage2026%2F12%2F20261202_yml_608_1%2F20261202_yml_608_1_6.jpg&amp;w=640&amp;output=jpg&amp;q=85"/>
+    </item>
     <item>
       <title>《雷曼：传奇再叙》游民评测8分 经典英雄再就业</title>
       <link>https://www.gamersky.com/news/202612/2258777.shtml</link>
@@ -2205,65 +2252,6 @@ Pro上的体验，基本上全程都是非常柔顺的30帧，帧时间非常固
 
 </div>]]></description>
       <media:thumbnail url="https://wsrv.nl/?url=https%3A%2F%2Fimgs.gamersky.com%2Fupimg%2Fnew_preview%2F2026%2F10%2F08%2Forigin_b_202610082006093637.jpg&amp;w=640&amp;output=jpg&amp;q=85"/>
-    </item>
-    <item>
-      <title>《战争机器：事变日》游民评测8.2分 一艘旧时代的船</title>
-      <link>https://www.gamersky.com/news/202610/2220925.shtml</link>
-      <guid isPermaLink="true">https://www.gamersky.com/news/202610/2220925.shtml</guid>
-      <pubDate>Fri, 02 Oct 2026 06:23:46 GMT</pubDate>
-      <dc:creator>心灵奇兵</dc:creator>
-      <description><![CDATA[<p><strong>游民评分：8.2</strong></p>
-<p><img alt="" src="https://wsrv.nl/?url=https%3A%2F%2Fimgs.gamersky.com%2Fupimg%2Fnew_preview%2F2026%2F10%2F02%2Forigin_202610021420404573.jpg&amp;n=-1&amp;output=webp&amp;q=85"/></p>
-<div>
-<p>《战争机器5》剧情末尾，游戏给了玩家一个令人迷惑的生死二选一，决定主角团中的JD与戴尔谁能存活。</p>
-<p>七年过去，制作组The Coalition似乎仍没找到把故事圆回来的办法，索性来了一次“软重启”。让年轻的马可斯与多姆重新做回主角，讲述《战争机器》世界观中最重要的一段起源故事，兽族攻打人类世界的那天：事变日。</p>
-<p><a href="https://www.gamersky.com/showimage/id_gamersky.shtml?https://img1.gamersky.com/image2026/10/20261002_hhy_486_1/27688.jpg"><img alt="游民星空" src="https://wsrv.nl/?url=https%3A%2F%2Fimg1.gamersky.com%2Fimage2026%2F10%2F20261002_hhy_486_1%2F27688_S.jpg&amp;n=-1&amp;output=webp&amp;q=85"/></a></p>
-<p>本作把故事从越发“家庭伦理剧”化的走向，拉回到人类VS兽族的宏大史诗舒适区。的确是个虽然保守，但也更容易让系列粉丝接受的选择。</p>
-<p>对《战争机器》这样面临与《光环》类似的、新老玩家断代问题的系列来说，“倒退”或许不算坏事。但就《战争机器：事变日》的实际表现看，它虽然制作水准优秀，但整套掩体射击玩法过于复古，散乱的升级模式和体验重复的地图设计，确实能让人感受到“旧时代的船载不了新东西了”。</p>
-<p>另外，本次提前评测未能体验多人对战及独立PvE模式，本文只评价战役部分。</p>
-<h3>兽族拆迁效率高</h3>
-<p>故事始于钟摆战争结束后的阵亡士兵悼念典礼。典礼之后，马可斯与多姆这两位设定里只有二十出头、看起来却已三十大几的老兵，正穿着常服，在酒吧里享受难得的和平。不过很快，地下传来的震动，将他们带进了另一场漫长的灾难之中。</p>
-<p><a href="https://www.gamersky.com/showimage/id_gamersky.shtml?https://img1.gamersky.com/image2026/10/20261002_hhy_486_1/38400.jpg"><img alt="游民星空" src="https://wsrv.nl/?url=https%3A%2F%2Fimg1.gamersky.com%2Fimage2026%2F10%2F20261002_hhy_486_1%2F38400_S.jpg&amp;n=-1&amp;output=webp&amp;q=85"/></a></p>
-<p>面对突然来袭的兽族，城市的交通、防卫等设施瞬间失控。两人与同在酒吧的新兵卢卡斯·雷耶斯、老兵麦格斯·卡特组成临时小队，一边保护平民，一边寻找补给，向警局、市政厅等地前进。需要说明的是，本作只讲述了事变日开始后短短三天的剧情。后续的马可斯入狱、黎明之锤轰炸等事件，在这次战役中都不会涉及。</p>
-<p>在事变日这个时间点，玩家终于有机会多看几眼兽族入侵前的锡拉星，以及平民生活的场景。只可惜，兽族拆迁效率确实很高。到了剧情第二天，本作主要城市卡洛纳便已大面积损毁。厚重繁复的建筑、破败的街道、随处可见的废墟与尸骸，几乎与玩家熟悉的《战争机器》过往作品别无二致。如果不久前你才刚玩过《战争机器：重装上阵》，几乎会觉得《事变日》的画面表现就是它的升级版。</p>
-<p><a href="https://www.gamersky.com/showimage/id_gamersky.shtml?https://img1.gamersky.com/image2026/10/20261002_hhy_486_1/43073.jpg"><img alt="游民星空" src="https://wsrv.nl/?url=https%3A%2F%2Fimg1.gamersky.com%2Fimage2026%2F10%2F20261002_hhy_486_1%2F43073_S.jpg&amp;n=-1&amp;output=webp&amp;q=85"/></a></p>
-<p>本作采用虚幻5引擎，宏伟建筑与视觉表现确实优秀，但画面色彩和光影调校相当复古，让人感觉像在玩一款00年代的老游戏。相应地，若想体验极致画质，甚至游戏提供的最高“血腥”级画质，硬件要求也相当高。在我们搭载RTX 5080的PC上，以4K分辨率、极致画质和DLSS性能档运行，平均帧率约80。到了复杂的半开放世界场景，偶尔还会掉到60以下。不过稍微调低画面设置后，游戏表现就顺畅多了。</p>
-<p><a href="https://www.gamersky.com/showimage/id_gamersky.shtml?https://img1.gamersky.com/image2026/10/20261002_hhy_486_1/46990.jpg"><img alt="游民星空" src="https://wsrv.nl/?url=https%3A%2F%2Fimg1.gamersky.com%2Fimage2026%2F10%2F20261002_hhy_486_1%2F46990_S.jpg&amp;n=-1&amp;output=webp&amp;q=85"/></a></p>
-<h3>老枪也有新配件</h3>
-<p>当你与兽族士兵展开巷战，滑铲到敌人身前用霰弹枪糊脸，或用精准装填后的狙击枪轰掉兽族士兵脑袋时，依然能感受到《战争机器》最基础的乐趣。武器的射击反馈扎实，命中和击杀的表现也很给劲，即便游戏本身没有多少新意可言，实际打起来依然能让人沉浸其中。</p>
-<p><a href="https://www.gamersky.com/showimage/id_gamersky.shtml?https://img1.gamersky.com/image2026/10/20261002_hhy_486_1/54361.jpg"><img alt="游民星空" src="https://wsrv.nl/?url=https%3A%2F%2Fimg1.gamersky.com%2Fimage2026%2F10%2F20261002_hhy_486_1%2F54361_S.jpg&amp;n=-1&amp;output=webp&amp;q=85"/></a></p>
-<p>本作在操控上做出了相当现代的调整。年轻的马可斯膝盖灵活，终于能随心所欲地自由跳跃了，翻越掩体的动作也被绑定在了跳跃的Y键上。能够随意跳跃后，也得多注意一下地形，毕竟跳进兽族坑洞里摔死的可能性也大大增加了。</p>
-<p>A键也不再是根据情景决定进入掩体、翻滚等行动的万能键，它的功能终于拆分到多个键位。现在，A键只负责进出掩体与奔跑时派生的滑铲，B键负责翻滚闪避，Y键则是跳跃和翻越。几种动作分开后，激战中误操作的情况明显减少了，操作也更加得心应手一些。</p>
-<p><a href="https://www.gamersky.com/showimage/id_gamersky.shtml?https://img1.gamersky.com/image2026/10/20261002_hhy_486_1/54761.jpg"><img alt="游民星空" src="https://wsrv.nl/?url=https%3A%2F%2Fimg1.gamersky.com%2Fimage2026%2F10%2F20261002_hhy_486_1%2F54761_S.jpg&amp;n=-1&amp;output=webp&amp;q=85"/></a></p>
-<p>有意思的是，本作的Steam版还提供了完整的DualSense手柄适配，包括自适应扳机。对于一款近期内不太可能有PS5版本的Xbox主机独占游戏，拿着PS5手柄反而能获得更好的射击体验，多少有些抽象。不过，对PC玩家来说，能选择自己喜欢的手柄打游戏当然是件好事。</p>
-<p>《战争机器》系列标志性的“精准装填”QTE依然是战斗手感的重要一环。在换弹时根据时机再次按下装填键，成功后便能获得短暂的额外强化，能很好缓解反复开枪的单调。</p>
-<p><a href="https://www.gamersky.com/showimage/id_gamersky.shtml?https://img1.gamersky.com/image2026/10/20261002_hhy_486_1/73855.jpg"><img alt="游民星空" src="https://wsrv.nl/?url=https%3A%2F%2Fimg1.gamersky.com%2Fimage2026%2F10%2F20261002_hhy_486_1%2F73855_S.jpg&amp;n=-1&amp;output=webp&amp;q=85"/></a></p>
-<p>过去作品中，不同武器的装填强化虽有差别，但每把武器的增益基本固定。《事变日》则能通过配件挑选不同强化效果，例如狙击枪可选择爆头击杀时引爆敌人，链锯枪能在短时间内不消耗弹药持续射击。于是，装填本身变成一种可主动、可多次触发的强化能力，玩家可以根据玩法习惯，搭配这些特殊强化进行作战。</p>
-<p>战役中玩家还有一些可以使用的主动技能。包括持续治疗并复活队友的脉冲、令前方区域敌人眩晕的震波器，以及扫描敌人位置的无人机等。护甲上也能安装辅助词条，例如处决期间无敌并回血，或杀敌后额外掉落装备物等。这些效果很像现代ARPG里的护符或饰品，让玩家在武器之外有了更多可研究、可搭配的装备。</p>
-<p><a href="https://www.gamersky.com/showimage/id_gamersky.shtml?https://img1.gamersky.com/image2026/10/20261002_hhy_486_1/76341.jpg"><img alt="游民星空" src="https://wsrv.nl/?url=https%3A%2F%2Fimg1.gamersky.com%2Fimage2026%2F10%2F20261002_hhy_486_1%2F76341_S.jpg&amp;n=-1&amp;output=webp&amp;q=85"/></a></p>
-<h3>漫长的事变日</h3>
-<p>与5代包含大型开放区域的战役结构相比，《事变日》的探索范围收束了不少。玩家基本是在一些中等规模的区域中推进，可以自由选择探索方向，各地也能找到支线任务、收集品和额外的战点。想直奔主线也没问题，但由于配装系统存在，忽略探索会降低武器配置的自由度。</p>
-<p><a href="https://www.gamersky.com/showimage/id_gamersky.shtml?https://img1.gamersky.com/image2026/10/20261002_hhy_486_1/80491.jpg"><img alt="游民星空" src="https://wsrv.nl/?url=https%3A%2F%2Fimg1.gamersky.com%2Fimage2026%2F10%2F20261002_hhy_486_1%2F80491_S.jpg&amp;n=-1&amp;output=webp&amp;q=85"/></a></p>
-<p>游戏场景中到处摆放的“硬壳箱”与支线任务，能够解锁武器、护甲和主动技能所需的配件和槽位。部分硬壳箱只有靠近之后才容易发现，如果舔图不够仔细，到了后期就可能因为缺少槽位影响配装的上限。</p>
-<p>我并不喜欢这种散乱的升级模式，因为能在什么地方开出哪把武器的配件，是完全未知的。流程中我已经尽可能探索了大部分支线区域，但直至流程末尾，我依然没能解锁狙击枪的最后一个配件槽位。我认为更好的方案是开箱获取通用资源，再通过花费资源去灵活选择解锁的配件。毕竟有些武器虽然我解锁了一堆配件，但可能直到通关都用不上几次。</p>
-<p><a href="https://www.gamersky.com/showimage/id_gamersky.shtml?https://img1.gamersky.com/image2026/10/20261002_hhy_486_1/80753.jpg"><img alt="游民星空" src="https://wsrv.nl/?url=https%3A%2F%2Fimg1.gamersky.com%2Fimage2026%2F10%2F20261002_hhy_486_1%2F80753_S.jpg&amp;n=-1&amp;output=webp&amp;q=85"/></a></p>
-<p>回到地图设计上来。本作的场景种类相当丰富，城镇、广场、公园和地铁等熟悉的场景不断切换，玩家也会进入受阻的地下通道，在昏暗的环境中与兽族交战。或者登上直升机，用机枪扫射地面的敌人，体验一段颇有COD味道的流程，作为掩体射击玩法的调剂。</p>
-<p><a href="https://www.gamersky.com/showimage/id_gamersky.shtml?https://img1.gamersky.com/image2026/10/20261002_hhy_486_1/80765.jpg"><img alt="游民星空" src="https://wsrv.nl/?url=https%3A%2F%2Fimg1.gamersky.com%2Fimage2026%2F10%2F20261002_hhy_486_1%2F80765_S.jpg&amp;n=-1&amp;output=webp&amp;q=85"/></a></p>
-<p>不过，整个战役的推进方式都太直白了。玩家只是不断进入一片新的区域，利用掩体与来袭的敌人交火，完成目标之后，再跟随剧情前往下一处。偶尔的大场面确实能够调节节奏，但大部分时间里，玩家都要躲在掩体后，挨个点爆来袭的敌人。五小时内或许还让人觉得爽快的战斗，持续十几个小时后，一定会让人疲倦。</p>
-<p>在完成大部分支线、收集绝大多数硬壳箱配件之后，我通关用了接近18小时。不过，整个流程中，战斗和关卡都难以始终让人保持新鲜感。</p>
-<p><a href="https://www.gamersky.com/showimage/id_gamersky.shtml?https://img1.gamersky.com/image2026/10/20261002_hhy_486_1/87074.jpg"><img alt="游民星空" src="https://wsrv.nl/?url=https%3A%2F%2Fimg1.gamersky.com%2Fimage2026%2F10%2F20261002_hhy_486_1%2F87074_S.jpg&amp;n=-1&amp;output=webp&amp;q=85"/></a></p>
-<p>游戏后期的特定流程，还会让玩家沿另一条路线，返回较早经过的开放或半开放区域。你甚至可以在这里捡到上一次探索时漏掉的收集品。在整体流程已经缺少足够变化的情况下，场景复用又进一步增加了重复感。另外，游戏战役中的部分支线设计，直接套用了多人PVE模式中的一些任务目标，多少有些偷懒了。</p>
-<h3>结语</h3>
-<p>《事变日》仿佛是用现代技术，把一个老系列以“做旧”的方式重现出来。喜欢《战争机器》的玩家，应该不会介意再经历一次这种从头到脚都很熟悉的冒险。当然，你一定会疑惑，这类玩法老旧、缺乏创新，看起来重复单调的游戏，为什么总能得到很高的评价？</p>
-<p>虽然技术在不断进步，但这也不意味着所有游戏都得改变玩法或“创新”。对于一款受众和目标都很明确的作品，如果它原本就打算保留系列传统，服务的也正是喜欢这套万年不变内容的玩家，就没必要过多苛责：因为它从立项之初就是这么设计的，而它该做好的地方，表现都还不错。</p>
-<p>我们真正需要警惕的，是那些发售前夸下海口、自吹自擂，实际落地后却无法将所承诺内容交付给玩家的那类游戏。</p>
-<a href="https://store.steampowered.com/app/3010850/Gears_of_War_EDay/?utm_source=gamersky">点击前往《战争机器：事变日》Steam商城页面</a>
-<p><a href="https://www.gamersky.com/showimage/id_gamersky.shtml?https://img1.gamersky.com/image2022/09/20220905_hhy_486_1/20220905_hhy_486_1.jpg"><img alt="游民星空" src="https://wsrv.nl/?url=https%3A%2F%2Fimg1.gamersky.com%2Fimage2022%2F09%2F20220905_hhy_486_1%2F20220905_hhy_486_1.jpg&amp;n=-1&amp;output=webp&amp;q=85"/></a></p>
-<p><a href="https://item.jd.com/100276981459.html#crumb-wrap"><img alt="游民星空" src="https://wsrv.nl/?url=https%3A%2F%2Fimg1.gamersky.com%2Fupimg%2Fpic%2F2026%2F07%2F08%2Fsmall_202607081815248547.png&amp;n=-1&amp;output=webp&amp;q=85"/></a></p>
-<p>更多相关资讯请关注：<a href="https://www.gamersky.com/z/eday/">战争机器：事变日专区</a></p>
-
-</div>]]></description>
-      <media:thumbnail url="https://wsrv.nl/?url=https%3A%2F%2Fimgs.gamersky.com%2Fupimg%2Fnew_preview%2F2026%2F10%2F02%2Forigin_b_202610021411505940.jpg&amp;w=640&amp;output=jpg&amp;q=85"/>
     </item>
   </channel>
 </rss>
