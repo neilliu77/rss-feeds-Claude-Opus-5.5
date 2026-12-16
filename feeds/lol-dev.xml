@@ -8,12 +8,20 @@
     <atom:link href="https://raw.githubusercontent.com/neilliu77/rss-feeds-Claude-Opus-5.5/main/feeds/lol-dev.xml" rel="self" type="application/rss+xml"/>
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub"/>
     <generator>rssgen (GitHub Actions)</generator>
-    <lastBuildDate>Mon, 16 Nov 2026 16:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 18:00:00 GMT</lastBuildDate>
     <image>
       <url>https://www.leagueoflegends.com/favicon.ico</url>
       <title>League of Legends · Dev News</title>
       <link>https://www.leagueoflegends.com/en-gb/news/dev/</link>
     </image>
+    <item>
+      <title>Getting the (Virtual) Bands Back Together</title>
+      <link>https://www.youtube.com/watch?v=XzzNlCQV3F8</link>
+      <guid isPermaLink="true">https://www.youtube.com/watch?v=XzzNlCQV3F8</guid>
+      <pubDate>Tue, 15 Dec 2026 18:00:00 GMT</pubDate>
+      <description><![CDATA[<p><iframe allowfullscreen="" frameborder="0" height="360" src="https://www.youtube.com/embed/XzzNlCQV3F8" width="640"></iframe></p><p>From K/DA to True Damage to Prismatic Tour, all Riot’s music started with a simple beat.</p><p><a href="https://www.youtube.com/watch?v=XzzNlCQV3F8">▶ Watch on YouTube</a></p>]]></description>
+      <media:thumbnail url="https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/ad5121d003f8571ed45d12a1d4dadc22bf9ea5d5-1920x1080.jpg?accountingTag=LoL"/>
+    </item>
     <item>
       <title>Dev Update: Season 1 2027</title>
       <link>https://www.youtube.com/watch?v=Uo_SyjdVz9s</link>

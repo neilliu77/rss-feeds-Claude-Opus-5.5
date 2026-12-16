@@ -6,16 +6,16 @@
   "error": null,
   "items": 20,
   "newest": "2026-09-14T13:00:00Z",
-  "checked_at": "2026-12-15T05:20:38Z"
+  "checked_at": "2026-12-16T01:23:07Z"
  },
  {
   "id": "lol-dev",
   "title": "League of Legends · Dev News",
   "ok": true,
   "error": null,
-  "items": 22,
-  "newest": "2026-11-16T16:00:00Z",
-  "checked_at": "2026-12-15T05:20:38Z"
+  "items": 23,
+  "newest": "2026-12-15T18:00:00Z",
+  "checked_at": "2026-12-16T01:23:07Z"
  },
  {
   "id": "gameres-25",
@@ -23,8 +23,8 @@
   "ok": true,
   "error": null,
   "items": 30,
-  "newest": "2026-12-14T01:05:00Z",
-  "checked_at": "2026-12-15T05:20:38Z"
+  "newest": "2026-12-16T01:14:00Z",
+  "checked_at": "2026-12-16T01:23:07Z"
  },
  {
   "id": "thepaper-tag-1909025",
@@ -33,7 +33,7 @@
   "error": null,
   "items": 10,
   "newest": "2026-08-22T03:48:13Z",
-  "checked_at": "2026-12-15T05:20:38Z"
+  "checked_at": "2026-12-16T01:23:07Z"
  },
  {
   "id": "kmhgame",
@@ -41,8 +41,8 @@
   "ok": true,
   "error": null,
   "items": 30,
-  "newest": "2026-12-15T02:10:24Z",
-  "checked_at": "2026-12-15T05:20:38Z"
+  "newest": "2026-12-16T00:48:58Z",
+  "checked_at": "2026-12-16T01:23:07Z"
  },
  {
   "id": "jamesclear-3-2-1",
@@ -51,7 +51,7 @@
   "error": null,
   "items": 22,
   "newest": "2026-12-10T14:00:00Z",
-  "checked_at": "2026-12-15T05:20:38Z"
+  "checked_at": "2026-12-16T01:23:07Z"
  },
  {
   "id": "gamersky-review",
@@ -60,6 +60,6 @@
   "error": null,
   "items": 30,
   "newest": "2026-12-11T10:12:57Z",
-  "checked_at": "2026-12-15T05:20:38Z"
+  "checked_at": "2026-12-16T01:23:07Z"
  }
 ]
