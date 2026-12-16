@@ -4,9 +4,9 @@
   "title": "VALORANT · Dev News",
   "ok": true,
   "error": null,
-  "items": 20,
-  "newest": "2026-09-14T13:00:00Z",
-  "checked_at": "2026-12-16T12:35:03Z"
+  "items": 21,
+  "newest": "2026-12-16T16:00:00Z",
+  "checked_at": "2026-12-16T21:50:12Z"
  },
  {
   "id": "lol-dev",
@@ -15,7 +15,7 @@
   "error": null,
   "items": 23,
   "newest": "2026-12-15T18:00:00Z",
-  "checked_at": "2026-12-16T12:35:03Z"
+  "checked_at": "2026-12-16T21:50:12Z"
  },
  {
   "id": "gameres-25",
@@ -24,7 +24,7 @@
   "error": null,
   "items": 30,
   "newest": "2026-12-16T01:14:00Z",
-  "checked_at": "2026-12-16T12:35:03Z"
+  "checked_at": "2026-12-16T21:50:12Z"
  },
  {
   "id": "thepaper-tag-1909025",
@@ -33,7 +33,7 @@
   "error": null,
   "items": 10,
   "newest": "2026-08-22T03:48:13Z",
-  "checked_at": "2026-12-16T12:35:03Z"
+  "checked_at": "2026-12-16T21:50:12Z"
  },
  {
   "id": "kmhgame",
@@ -41,8 +41,8 @@
   "ok": true,
   "error": null,
   "items": 30,
-  "newest": "2026-12-16T01:36:10Z",
-  "checked_at": "2026-12-16T12:35:03Z"
+  "newest": "2026-12-16T13:32:25Z",
+  "checked_at": "2026-12-16T21:50:12Z"
  },
  {
   "id": "jamesclear-3-2-1",
@@ -51,7 +51,7 @@
   "error": null,
   "items": 22,
   "newest": "2026-12-10T14:00:00Z",
-  "checked_at": "2026-12-16T12:35:03Z"
+  "checked_at": "2026-12-16T21:50:12Z"
  },
  {
   "id": "gamersky-review",
@@ -60,6 +60,6 @@
   "error": null,
   "items": 30,
   "newest": "2026-12-11T10:12:57Z",
-  "checked_at": "2026-12-16T12:35:03Z"
+  "checked_at": "2026-12-16T21:50:12Z"
  }
 ]
