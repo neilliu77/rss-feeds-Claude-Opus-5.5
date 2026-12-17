@@ -8,12 +8,81 @@
     <atom:link href="https://raw.githubusercontent.com/neilliu77/rss-feeds-Claude-Opus-5.5/main/feeds/gamersky-review.xml" rel="self" type="application/rss+xml"/>
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub"/>
     <generator>rssgen (GitHub Actions)</generator>
-    <lastBuildDate>Fri, 11 Dec 2026 10:12:57 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 11:35:02 GMT</lastBuildDate>
     <image>
       <url>https://www.gamersky.com/favicon.ico</url>
       <title>游民星空 · 游戏评测</title>
       <link>https://www.gamersky.com/review/</link>
     </image>
+    <item>
+      <title>《末世神枪》游民评测7分：小众变态魂游</title>
+      <link>https://www.gamersky.com/news/202612/2272630.shtml</link>
+      <guid isPermaLink="true">https://www.gamersky.com/news/202612/2272630.shtml</guid>
+      <pubDate>Thu, 17 Dec 2026 11:35:02 GMT</pubDate>
+      <dc:creator>心灵奇兵</dc:creator>
+      <description><![CDATA[<p><strong>游民评分：7.0</strong></p>
+<p><img alt="" src="https://wsrv.nl/?url=https%3A%2F%2Fimgs.gamersky.com%2Fupimg%2Fnew_preview%2F2026%2F12%2F17%2Forigin_202612171921196481.jpg&amp;n=-1&amp;output=webp&amp;q=85"/></p>
+<div>
+<p>每天发“又是类魂”的串子可能都发累了，但类魂新作依然层出不穷，牢牢占据着现代游戏的一席稳固生态位。</p>
+<p>FPS与“魂游”结合并非没有搞头，《不朽遗志》和《巫火》（Witchfire）都是近期表现不错的作品。至于这部年底发售的《末世神枪》，由曾担任《半条命2》《耻辱》美术总监的维克多·安东诺夫生前领衔视觉设计，题材又是听起来很新鲜的“末日西部类魂”，听起来很美好。</p>
+<p><a href="https://www.gamersky.com/showimage/id_gamersky.shtml?https://img1.gamersky.com/image2026/12/20261217_hhy_486_2/17807.jpg"><img alt="游民星空" src="https://wsrv.nl/?url=https%3A%2F%2Fimg1.gamersky.com%2Fimage2026%2F12%2F20261217_hhy_486_2%2F17807_S.jpg&amp;n=-1&amp;output=webp&amp;q=85"/></a></p>
+<p>但现实很骨感，《末世神枪》的实际体验只能说是喜忧参半。它绝非那种平庸到每个环节都毫无亮点，可以一笔带过的作品，其长板和短板都格外鲜明。世界观足够新奇，武器与构筑有不少差异化创新，箱庭关卡也可圈可点。但落到游玩体验上却问题频出，不少细节缺乏打磨，完成度和性能优化也有欠缺。</p>
+<p>换句话说，本作就是那种玩家俗称的“小众变态游戏”。如果你能接受新奇设定与差异化玩法，且更看重“新鲜感”而非稳定、常规的体验，那确实可以试试这款风味魂游。</p>
+<h3>做魂游给我做好了呀</h3>
+<p>作为一款类魂FPS，《末世神枪》最核心的战斗设计是“序列射击”机制。每种敌人都设有多个需要按顺序击打的弱点部位，并记录在可随时翻阅的图鉴中。成功按顺序命中，可获得额外伤害倍率，还能击破敌人韧性，触发高伤害的“子弹时间”奖励。一旦打错顺序，或只是随便朝躯干、脑袋开火，子弹伤害便会大幅降低。</p>
+<p><a href="https://www.gamersky.com/showimage/id_gamersky.shtml?https://img1.gamersky.com/image2026/12/20261217_hhy_486_2/25771.jpg"><img alt="游民星空" src="https://wsrv.nl/?url=https%3A%2F%2Fimg1.gamersky.com%2Fimage2026%2F12%2F20261217_hhy_486_2%2F25771_S.jpg&amp;n=-1&amp;output=webp&amp;q=85"/></a></p>
+<p>例如，前期一些敌人的顺序是“左腿、右手、头”，或“左手、胸口、右手”。后期精英怪甚至会有“右胳膊、左膝盖、左胳膊、右膝盖”这种逆天顺序。部分敌人的召唤物也计入射击序列，因此召唤物出现后还不能立刻打死。</p>
+<p>“按顺序打弱点”的设计意图不难理解。把传统近战魂游中读取敌人动作、拆解招式的过程，并入瞄准后再射击的逻辑，迫使玩家认真对待每一发子弹，而不是端着枪无脑扫射。</p>
+<div>
+<p><img alt="" src="https://wsrv.nl/?url=https%3A%2F%2Fimggif.gamersky.com%2Fupimg%2Fpic%2F2026%2F12%2F17%2Forigin_202612171844064100.gif&amp;n=-1&amp;default=https%3A%2F%2Fwsrv.nl%2F%3Furl%3Dhttps%253A%252F%252Fimggif.gamersky.com%252Fupimg%252Fpic%252F2026%252F12%252F17%252Forigin_202612171844064100.gif%26output%3Dwebp%26q%3D85"/></p>
+</div>
+<p>如果敌人都是站在原地挨打的木桩，这套逻辑倒也可行。问题在于，许多敌人本就相当多动，部分弱点部位的受击判定又极小，在第一人称视角下跟枪瞄准特定部位，几乎是把玩家当Donk整。一旦拉到中远距离，不少敌人又没什么辨识度，连具体是哪一种怪都分不清，更别说判断弱点顺序。游戏虽然提供了显示序列点的技能和特殊子弹，但视觉提示并不明显，高亮部位甚至会被敌人衣物遮住。</p>
+<p><a href="https://www.gamersky.com/showimage/id_gamersky.shtml?https://img1.gamersky.com/image2026/12/20261217_hhy_486_2/29318.jpg"><img alt="游民星空" src="https://wsrv.nl/?url=https%3A%2F%2Fimg1.gamersky.com%2Fimage2026%2F12%2F20261217_hhy_486_2%2F29318_S.jpg&amp;n=-1&amp;output=webp&amp;q=85"/></a></p>
+<p>实战中更常见的是，敌人的弱点恰好被掩体挡住，从玩家当前位置根本打不到。这套战斗系统最适合的局面，只有在开阔场地下的1V1单挑。一旦被三五只怪物围上来，玩家就得一边狂奔拉扯身位，一边回忆每只怪的弱点顺序并挨个命中，打起来实在是一种酷刑。</p>
+<p>雪上加霜的还有慢节奏的火器操作。考虑到年代设定，大部分武器的换弹过程是：把打过的弹壳逐个拔出，再把新子弹一发发装进去。单动式火器每次开火前还得手动拨击锤，战斗中一旦马枪或打空弹匣，就只能仓皇逃窜，找掩体装弹。</p>
+<p><a href="https://www.gamersky.com/showimage/id_gamersky.shtml?https://img1.gamersky.com/image2026/12/20261217_hhy_486_2/29542.jpg"><img alt="游民星空" src="https://wsrv.nl/?url=https%3A%2F%2Fimg1.gamersky.com%2Fimage2026%2F12%2F20261217_hhy_486_2%2F29542_S.jpg&amp;n=-1&amp;output=webp&amp;q=85"/></a></p>
+<p>最幽默的是，主角设定上明明有六只手，多出来的四只手在实战中却基本没什么大用，无非让玩家在换弹或举枪瞄准时，能使用近战和格挡应敌。游戏里甚至专门做了一把由“幽灵手”帮忙换弹拨锤的特殊枪械，既然如此，为什么不能让主角自带的另外四只手真正派上用场呢。</p>
+<p>本作开荒阶段非常坐牢，好在后续流程提供了不少“逃课”方法，不强制打弱点也能消灭敌人。但既然能绕过这套机制杀敌，也说明这套看似新奇、实则折磨的战斗系统并不完善。如果弱点默认高亮，或命中序列点后能让敌人短暂硬直、留出判断时间，整体体验都会好上太多。</p>
+<p><a href="https://www.gamersky.com/showimage/id_gamersky.shtml?https://img1.gamersky.com/image2026/12/20261217_hhy_486_2/38892.jpg"><img alt="游民星空" src="https://wsrv.nl/?url=https%3A%2F%2Fimg1.gamersky.com%2Fimage2026%2F12%2F20261217_hhy_486_2%2F38892_S.jpg&amp;n=-1&amp;output=webp&amp;q=85"/></a></p>
+<h3>有魂味的地图设计</h3>
+<p>虽然战斗体验有点折磨，但《末世神枪》的地图设计很有纯正“魂味”，依然让人有推图动力。</p>
+<p>本作没有采用互相联通的开放大世界，但每张独立地图都有鲜明主题。制作组很擅长围绕建筑结构与立体空间做文章，提供了多个典型且优秀的箱庭设计。地图整体呈网状结构，各大区域通过建筑高低差与捷径形成回环，探索途中不断回到熟悉场景的感觉相当激动人心。</p>
+<p><a href="https://www.gamersky.com/showimage/id_gamersky.shtml?https://img1.gamersky.com/image2026/12/20261217_hhy_486_2/50144.jpg"><img alt="游民星空" src="https://wsrv.nl/?url=https%3A%2F%2Fimg1.gamersky.com%2Fimage2026%2F12%2F20261217_hhy_486_2%2F50144_S.jpg&amp;n=-1&amp;output=webp&amp;q=85"/></a></p>
+<p>难得的是，许多地图都做到了“所见即所得”。玩家在前期探索时，常能从高处或远处瞥见后期场景，并在推进途中随时做进度参考。单论这种视野与空间互相对应的设计，放到如今的魂游赛道里也算得上高水平了。</p>
+<p>更令人惊讶的是，游戏还为前三章地图做了“黑化”版变体。每当玩家推进到新的主线地图，之前通过的旧地图就会依次遭到污染。篝火位置、怪物分布以及可拾取道具都会刷新。本质上就是为一张图做了两个版本，污染地图内的敌人更强，奖励也更丰厚。也算为早期地图做了某种意义上的等级平衡，即便打到中后期，玩家也能在老地图找到新鲜感。</p>
+<p><a href="https://www.gamersky.com/showimage/id_gamersky.shtml?https://img1.gamersky.com/image2026/12/20261217_hhy_486_2/59359.jpg"><img alt="游民星空" src="https://wsrv.nl/?url=https%3A%2F%2Fimg1.gamersky.com%2Fimage2026%2F12%2F20261217_hhy_486_2%2F59359_S.jpg&amp;n=-1&amp;output=webp&amp;q=85"/></a></p>
+<p>不过，地图在视觉差异和路线引导上还是差了点。部分场景缺乏辨识度，主线必经之路又常藏在多条岔路中的一条里。如果玩家记性不太好，就会一直在交错的岔路里绕圈子，找不到正路入口，这种情况还是挺烦人的。</p>
+<p>另外值得一提的还有本作的美术。维克多·安东诺夫擅长的冷峻工业建筑感，在游戏里与荒原融合成一套带点克苏鲁诡异色彩的工业西部风。粗犷的早期工业建筑、破败的西部聚落与不可名状的超自然体交织在一起，做出了不同于魂游常见中世纪古堡风格的体验，算是很妙的结合。</p>
+<p><a href="https://www.gamersky.com/showimage/id_gamersky.shtml?https://img1.gamersky.com/image2026/12/20261217_hhy_486_2/63492.jpg"><img alt="游民星空" src="https://wsrv.nl/?url=https%3A%2F%2Fimg1.gamersky.com%2Fimage2026%2F12%2F20261217_hhy_486_2%2F63492_S.jpg&amp;n=-1&amp;output=webp&amp;q=85"/></a></p>
+<h3>脑洞大开的枪械设计</h3>
+<p>如果说箱庭地图与美术撑起了探索欲望，那么自由度较高的Build构筑系统，则让中后期推进多了不少乐趣。各类技能、弹药与特殊装备，都能在一定程度上改变原本糟糕的战斗体验。</p>
+<p>玩家会在流程中逐步解锁6种主动技能，都是能直接改变打法的花活。例如像《Ultrakill》那样朝空中抛硬币并开枪，命中硬币的跳弹会自动击中敌人弱点，直接拒绝交互、强制出伤。也可以为特定枪膛内的子弹附魔，例如爆炸弹、再生弹、分裂弹等。或像西部片牛仔决斗那样进入特殊姿态，虽然无法主动射击，但能在格挡敌人子弹后打出高伤害反击，倍率高到可以无视“没有命中序列点”的影响。</p>
+<p><a href="https://www.gamersky.com/showimage/id_gamersky.shtml?https://img1.gamersky.com/image2026/12/20261217_hhy_486_2/65994.jpg"><img alt="游民星空" src="https://wsrv.nl/?url=https%3A%2F%2Fimg1.gamersky.com%2Fimage2026%2F12%2F20261217_hhy_486_2%2F65994_S.jpg&amp;n=-1&amp;output=webp&amp;q=85"/></a></p>
+<p>作为消耗品的子弹同样可自定义。游戏提供了效果各异的特殊弹药，并允许玩家决定子弹在膛内的位置。结合左轮弹膛可旋转的设计，玩家可以先打“辅助弹”削弱敌人，最后再打“高伤子弹”爆发输出，让6发子弹的射击顺序也成了一种策略。</p>
+<p>在此基础上，部分武器本身也自带特殊效果。例如提供类似“心眼”的机制，玩家可主动“闭眼”让屏幕全黑，但此时射出的子弹命中敌人会产生弹跳。此外还有击杀敌人触发爆炸，或命中序列点后枪膛获得祝福、可以祈祷回血等效果。配装成型后，玩家就能靠各种神奇子弹打出伤害，不必再考虑序列点顺序。</p>
+<p><a href="https://www.gamersky.com/showimage/id_gamersky.shtml?https://img1.gamersky.com/image2026/12/20261217_hhy_486_2/71596.jpg"><img alt="游民星空" src="https://wsrv.nl/?url=https%3A%2F%2Fimg1.gamersky.com%2Fimage2026%2F12%2F20261217_hhy_486_2%2F71596_S.jpg&amp;n=-1&amp;output=webp&amp;q=85"/></a></p>
+<p>众所周知，魂游的一大难点是死后敌人全部复活，一些堆怪战点会一直收玩家“过路费”。《末世神枪》其实设计了能彻底消灭敌人的道具，例如被“解脱弹”打死的敌人不会复活。另一个一劳永逸的方式是使用“银弹”。</p>
+<p>使用银弹后，角色会立即死亡并进入“幻象领域”，在该领域中击杀的敌人都不会复活。换句话说，进入这个“里世界”后，这款类魂射击游戏就变成了《影之刃零》那样的模式。只不过这套逃课打法也有代价，游戏养成资源比较紧缺，一旦敌人不再复活，也就没了刷魂攒资源的后路，玩家得权衡一下。</p>
+<p><a href="https://www.gamersky.com/showimage/id_gamersky.shtml?https://img1.gamersky.com/image2026/12/20261217_hhy_486_2/90668.jpg"><img alt="游民星空" src="https://wsrv.nl/?url=https%3A%2F%2Fimg1.gamersky.com%2Fimage2026%2F12%2F20261217_hhy_486_2%2F90668_S.jpg&amp;n=-1&amp;output=webp&amp;q=85"/></a></p>
+<h3>问题多多的游玩体验</h3>
+<p>丰富的构筑花活虽稍微挽回了中后期战斗乐趣，却仍遮掩不了《末世神枪》在细节打磨上的粗糙。实际游玩途中，我遇到无数影响体验的硬伤。</p>
+<p>举例来说，游戏中有一件名为“绅士酒壶”的饰品。单看效果，是在玩家即将受到攻击时自动闪避，属于变相减伤。可制作组只做了粗暴的自动闪避，没考虑地形和边缘保护。如果玩家站在桥上或高台边缘受击，自动回避大概率会让角色移出平台摔死，保命饰品就变成了把玩家送走的内鬼。</p>
+<div>
+<p><img alt="" src="https://wsrv.nl/?url=https%3A%2F%2Fimggif.gamersky.com%2Fupimg%2Fpic%2F2026%2F12%2F17%2Forigin_202612171843062645.gif&amp;n=-1&amp;default=https%3A%2F%2Fwsrv.nl%2F%3Furl%3Dhttps%253A%252F%252Fimggif.gamersky.com%252Fupimg%252Fpic%252F2026%252F12%252F17%252Forigin_202612171843062645.gif%26output%3Dwebp%26q%3D85"/></p>
+</div>
+<p>部分敌人的弱点位置也设计得过于离谱。有些敌人的弱点在背面，可单人游玩时敌人朝向会一直跟着玩家转，很难直接走位绕到身后。还有一些弱点隐藏在地下，在敌人使用特定招式露出弱点前无法击破，玩家只能在怪旁边团团转浪费时间。</p>
+<p>加上虚幻5引擎在本作中的性能优化难言理想，掉帧与闪退屡见不鲜。能明显感觉到制作组在实际内容打磨上，还存在大量问题。</p>
+<p><a href="https://www.gamersky.com/showimage/id_gamersky.shtml?https://img1.gamersky.com/image2026/12/20261217_hhy_486_2/92443.jpg"><img alt="游民星空" src="https://wsrv.nl/?url=https%3A%2F%2Fimg1.gamersky.com%2Fimage2026%2F12%2F20261217_hhy_486_2%2F92443_S.jpg&amp;n=-1&amp;output=webp&amp;q=85"/></a></p>
+<h3>结语</h3>
+<p>《末世神枪》是一部优缺点都格外分明的作品。无论是立体精巧的箱庭探索、独特的末日西部美学，还是自由度颇高的配装构筑，都能带来不少新鲜乐趣。但体验差的地方也着实折磨人，左右脑互搏的战斗机制、各种交互与优化硬伤，都让这段游玩过程并不那么愉快。如果你追求成熟的综合设计、流畅的战斗与稳定的游戏体验，最好还是谨慎考虑。</p>
+<a href="https://store.steampowered.com/app/3734220/?utm_source=gamersky">点击前往《末世神枪》Steam商城页面</a>
+<p><a href="https://www.gamersky.com/showimage/id_gamersky.shtml?https://img1.gamersky.com/image2022/09/20220905_hhy_486_1/20220905_hhy_486_1.jpg"><img alt="游民星空" src="https://wsrv.nl/?url=https%3A%2F%2Fimg1.gamersky.com%2Fimage2022%2F09%2F20220905_hhy_486_1%2F20220905_hhy_486_1.jpg&amp;n=-1&amp;output=webp&amp;q=85"/></a></p>
+<p><a href="https://item.jd.com/100276981459.html#crumb-wrap"><img alt="游民星空" src="https://wsrv.nl/?url=https%3A%2F%2Fimg1.gamersky.com%2Fupimg%2Fpic%2F2026%2F07%2F08%2Fsmall_202607081815248547.png&amp;n=-1&amp;output=webp&amp;q=85"/></a></p>
+<p>更多相关资讯请关注：<a href="https://www.gamersky.com/z/guns-of-eschaton/">末世神枪专区</a></p>
+
+</div>]]></description>
+      <media:thumbnail url="https://wsrv.nl/?url=https%3A%2F%2Fimgs.gamersky.com%2Fupimg%2Fnew_preview%2F2026%2F12%2F17%2Forigin_b_202612171911526211.jpg&amp;w=640&amp;output=jpg&amp;q=85"/>
+    </item>
     <item>
       <title>《狂热运输3》Xbox版评测8分：拿起手柄玩经营</title>
       <link>https://www.gamersky.com/news/202612/2266055.shtml</link>
@@ -2165,75 +2234,6 @@ Pro上的体验，基本上全程都是非常柔顺的30帧，帧时间非常固
 
 </div>]]></description>
       <media:thumbnail url="https://wsrv.nl/?url=https%3A%2F%2Fimgs.gamersky.com%2Fupimg%2Fnew_preview%2F2026%2F10%2F12%2Forigin_b_202610121201342559.jpg&amp;w=640&amp;output=jpg&amp;q=85"/>
-    </item>
-    <item>
-      <title>《龙之信条2》DLC“黑暗觉者”游民评测8分 善恶相抵</title>
-      <link>https://www.gamersky.com/news/202610/2226338.shtml</link>
-      <guid isPermaLink="true">https://www.gamersky.com/news/202610/2226338.shtml</guid>
-      <pubDate>Tue, 13 Oct 2026 04:17:19 GMT</pubDate>
-      <dc:creator>细拉</dc:creator>
-      <description><![CDATA[<p><strong>游民评分：8.0</strong></p>
-<p><img alt="" src="https://wsrv.nl/?url=https%3A%2F%2Fimg1.gamersky.com%2Fimage2026%2F10%2F20261011_qf_561_2%2F20261011_qf_561_07.jpg&amp;n=-1&amp;output=webp&amp;q=85"/></p>
-<div>
-
-<br/>
-
-<p>其实在玩到一半时，我本已准备好了用最恶毒的言语攻击龙信2的这部DLC，从而报答一下它带给我的痛苦。
-</p>
-<p>但在花费25小时通关后，我又感到释怀了——除了数值有点过分外，其他部分好像真挺好的。</p>
-<p>不出意外的是，这次的DLC依然将《龙之信条2》那种“香中带臭”的感觉传承了下来，只不过这次的负面体验，大多来源于过高的敌人难度，而原版中那些饱受玩家们诟病的机制，都已经逐步得到了优化，最重要的是，这次DLC真的是很有诚意。</p>
-<p>毕竟，上次见到体量这么大，内容密度这么高的DLC，可能还得追溯到《黄金树幽影》。</p>
-<p><a href="https://www.gamersky.com/showimage/id_gamersky.shtml?https://img1.gamersky.com/image2026/10/20261013_qf_561_1/13680.jpg"><img alt="游民星空" src="https://wsrv.nl/?url=https%3A%2F%2Fimg1.gamersky.com%2Fimage2026%2F10%2F20261013_qf_561_1%2F13680_S.jpg&amp;n=-1&amp;output=webp&amp;q=85"/></a></p>
-<h3><b>冰雪下的遍地珍宝</b></h3>
-<p>和温暖宜人的维尔蒙德相比，这片来自DLC的新区域诺根，则完全被冰雪覆盖，充满了严苛的生存挑战。</p>
-<p>最有代表性的，是这次新增的暴风雪区域。它们在大地图上零星分布，当你踏入其中时，会直接被屏蔽掉小地图功能，只能依靠特殊道具罗盘的提示来判断大致前进方向。而且，如果没有特殊御寒衣物或“温石”这类消耗品的保护，你就会陷入失温状态，持续损耗体力上限。</p>
-<p><a href="https://www.gamersky.com/showimage/id_gamersky.shtml?https://img1.gamersky.com/image2026/10/20261013_qf_561_1/19839.jpg"><img alt="游民星空" src="https://wsrv.nl/?url=https%3A%2F%2Fimg1.gamersky.com%2Fimage2026%2F10%2F20261013_qf_561_1%2F19839_S.jpg&amp;n=-1&amp;output=webp&amp;q=85"/></a></p>
-<p>所以无论是在暴风雪中找路、还是和敌人战斗，都要比起本体来更加艰辛。</p>
-<p>幸而在这些难关之外，诺根区域和发售初的本体相比，已经大幅提升了跑路时的便利度。它没有提供本体中的牛车，因为大地图上已经布满了非常多的传送基石，并且还会随着流程赠送给你几个可以随时部署的移动基石。再加上如今《龙之信条2》已经有了无限次使用的传送飞石，你可以完全不用像发售初那样，将绝大多数时间都花在无谓的跑路上了。</p>
-<p><a href="https://www.gamersky.com/showimage/id_gamersky.shtml?https://img1.gamersky.com/image2026/10/20261013_qf_561_1/21938.jpg"><img alt="游民星空" src="https://wsrv.nl/?url=https%3A%2F%2Fimg1.gamersky.com%2Fimage2026%2F10%2F20261013_qf_561_1%2F21938_S.jpg&amp;n=-1&amp;output=webp&amp;q=85"/></a></p>
-<p>而进一步提升探索效率的设计，则是战遗物系统的加入，无论你击败敌人、搜刮采集点、还是开宝箱时都可能会获得。它们和1代DLC中的未鉴定装备类似，分为不同部位，也有着等级、品级等区别，会影响成品装备属性和额外词条的质量。这无疑让探索中获得的奖励变得更加稳定了，但当你打了一路发现掉落的东西全是战遗物时……可能也难免会觉得有点单调。</p>
-<p><a href="https://www.gamersky.com/showimage/id_gamersky.shtml?https://img1.gamersky.com/image2026/10/20261013_qf_561_1/27070.jpg"><img alt="游民星空" src="https://wsrv.nl/?url=https%3A%2F%2Fimg1.gamersky.com%2Fimage2026%2F10%2F20261013_qf_561_1%2F27070_S.jpg&amp;n=-1&amp;output=webp&amp;q=85"/></a></p>
-<p>不过鉴定战遗物的环节，确实是DLC中最有乐趣的部分之一。每当你成功鉴定出稀有装备时，都会有特殊音效并弹出独立窗口提示，而装备附带的特性和EX技能，都可以极大程度上提高你的战力。比如魔弓手的返命魔弓EX版本，就可以同时救起最多3名队友，可以说是在DLC的高难度战斗下最重要的容错手段。</p>
-<p><a href="https://www.gamersky.com/showimage/id_gamersky.shtml?https://img1.gamersky.com/image2026/10/20261013_qf_561_1/35479.jpg"><img alt="游民星空" src="https://wsrv.nl/?url=https%3A%2F%2Fimg1.gamersky.com%2Fimage2026%2F10%2F20261013_qf_561_1%2F35479_S.jpg&amp;n=-1&amp;output=webp&amp;q=85"/></a></p>
-<p>也是因为这个原因，所以DLC中装备的更新换代非常频繁，直到中后期才逐渐慢下来。在搜索战遗物时，我最喜欢的其实是使用DLC中新增的狗子弗雷基。因为如果你不知道该去哪儿探索，又想获取战遗物时，就可以投喂它点兽肉（甚至腐烂的也可以），然后它就会在前方带路，引领你前往埋藏宝箱的区域，路上还能遇到些掉落战遗物的敌人集群。</p>
-<p><a href="https://www.gamersky.com/showimage/id_gamersky.shtml?https://img1.gamersky.com/image2026/10/20261013_qf_561_1/37185.jpg"><img alt="游民星空" src="https://wsrv.nl/?url=https%3A%2F%2Fimg1.gamersky.com%2Fimage2026%2F10%2F20261013_qf_561_1%2F37185_S.jpg&amp;n=-1&amp;output=webp&amp;q=85"/></a></p>
-<p>让人兴奋的一点是，DLC中也终于加入了装备的幻化功能，并且收费十分低廉。你终于可以让自己外派出去的追随者，在穿上好看装备的同时也能拥有顶级的数值强度了。</p>
-<h3><b>热诚而漫长的冒险</b></h3>
-<p>这次DLC的剧情并不复杂——你听说北方的诺根出现了新的觉醒者，又恰好梦到了维纶沃斯被毁灭的景象，于是便决定前去调查。</p>
-<p>诺根正在被一条奇特的、没有心脏的“理外之龙”肆虐，这条龙拥有恐怖的再生能力，几乎无法被杀死。而此时，一名神秘的女性艾尔现身了，她似乎知道这条龙的秘密并一直在追踪它，于是你便和她一同踏上了又一次的屠龙之旅……</p>
-<p><a href="https://www.gamersky.com/showimage/id_gamersky.shtml?https://img1.gamersky.com/image2026/10/20261013_qf_561_1/44031.jpg"><img alt="游民星空" src="https://wsrv.nl/?url=https%3A%2F%2Fimg1.gamersky.com%2Fimage2026%2F10%2F20261013_qf_561_1%2F44031_S.jpg&amp;n=-1&amp;output=webp&amp;q=85"/></a></p>
-<p>DLC的剧情结构其实和原版有些相似，甚至还有着不少既视感——比如你依然需要完成斯芬克斯布置的谜题，骑着它飞上天空；结局字幕后也依然藏着一个类似“无神佑的世界”。</p>
-<p><a href="https://www.gamersky.com/showimage/id_gamersky.shtml?https://img1.gamersky.com/image2026/10/20261013_qf_561_1/49556.jpg"><img alt="游民星空" src="https://wsrv.nl/?url=https%3A%2F%2Fimg1.gamersky.com%2Fimage2026%2F10%2F20261013_qf_561_1%2F49556_S.jpg&amp;n=-1&amp;output=webp&amp;q=85"/></a></p>
-<p>相比本体来说，DLC的人物塑造也更加优秀了。其中艾尔无疑是最令人印象深刻的一个，她在外貌讨喜的同时，也有着令人敬佩的坚定信念，而且从不吝惜对主角的溢美之词。和她一同作战时，你可以完全相信她的能力与判断——她甚至能做到单抗巨龙并全身而退。可能没几个人能在通关后，还硬撑着不对她大喊“老婆”了。</p>
-<p>而村庄中的NPC虽说人数不多，但任务密度极大，基本上你只要回来睡个觉，就能遇到NPC冲过来触发新的支线。凭借着更多的笔墨，他们的形象也同样变得相当立体。当你看到铁匠或鉴定婆婆时，想到的可能也不只是他们作为功能性NPC的一面，而是和你之间的各种言谈与交情。</p>
-<p><a href="https://www.gamersky.com/showimage/id_gamersky.shtml?https://img1.gamersky.com/image2026/10/20261013_qf_561_1/57707.jpg"><img alt="游民星空" src="https://wsrv.nl/?url=https%3A%2F%2Fimg1.gamersky.com%2Fimage2026%2F10%2F20261013_qf_561_1%2F57707_S.jpg&amp;n=-1&amp;output=webp&amp;q=85"/></a></p>
-<p>这些也构成了本次DLC那几乎可以用“绝不妥协”来形容的巨大体量。如果除去传送系统改良而大幅节约的跑路时间以外，那么它包括了剧情和洞窟探索等环节的内容量，其实已经达到了原版差别不大的水准，而实际体验则明显变得更加纯粹、精炼了。</p>
-<p>但相对的，当跑路环节大幅缩减之后，原版《龙之信条2》那种能够让玩家在路途上留下各种独特故事的体验，也不剩下多少了。几乎所有的任务目标旁边都有一个不太远的传送点，你不需要再在出远门时筹备好各种物资，甚至野营用具也变得不太必要。这固然令人感到可惜，但或许也是必要的牺牲了。</p>
-<h3><b>面对强敌需怀敬畏</b></h3>
-<p>战斗部分可能是这次DLC中争议最大的内容，因为诺根区域的数值真的很离谱，基本上路边小怪都有可能把你一脚踢死，打个BOSS刮痧30分钟也是常事。</p>
-<p>而且新增怪物的机制也非常霸道，比如有吞食追随者后会永久消失的雪巨人，一套连招不解释直接秒人的下级恶魔，或是拥有沉默、全屏秒杀和强力追踪魔弹的冰龙。龙之脉动和DLC中大量出产的“替死戒指”成了刚需，因为你肯定也不想忽然猝死导致白打了十几分钟BOSS。</p>
-
-<div>
-<p><img src="https://wsrv.nl/?url=https%3A%2F%2Fimggif.gamersky.com%2Fupimg%2Fpic%2F2026%2F10%2F13%2Forigin_202610131132478044.gif&amp;n=-1&amp;default=https%3A%2F%2Fwsrv.nl%2F%3Furl%3Dhttps%253A%252F%252Fimggif.gamersky.com%252Fupimg%252Fpic%252F2026%252F10%252F13%252Forigin_202610131132478044.gif%26output%3Dwebp%26q%3D85"/></p>
-</div>
-<br/>
-
-<p>在面对它们时，你可能也需要更加针对性的打法和队伍配置，比如准备好敌方弱点属性的法术和附魔，或是在面对冰龙这种有沉默手段的敌人时换掉队内需要长时间读条的巫师。所以即便是在本体里已经到了秒天秒地级别的玩家，到DLC里都需要变得谨小慎微。</p>
-<p>所幸玩家自身的强度，也有了一定增强。相比发售初的版本，如今你已经能同时装备6个主动技能，而诺根能兑换的书还能为你额外增加一个被动。另外，DLC中每个职业都增加了一个可购买的新技能，通关后还可以再解锁一个大师技能。</p>
-<p><a href="https://www.gamersky.com/showimage/id_gamersky.shtml?https://img1.gamersky.com/image2026/10/20261013_qf_561_1/64917.jpg"><img alt="游民星空" src="https://wsrv.nl/?url=https%3A%2F%2Fimg1.gamersky.com%2Fimage2026%2F10%2F20261013_qf_561_1%2F64917_S.jpg&amp;n=-1&amp;output=webp&amp;q=85"/></a></p>
-<p>至于追随者们的AI水准，你能感受到有了一定的提高，比如他们会自己移动躲避一些追踪型的技能，遇到全屏秒杀也会躲到石头后面，只不过距离真正可靠或许还有相当一段距离。许多时候法师的回血和施法都谈不上及时，你可能需要频繁按Help让他们来帮忙，而且追随者们依然不会躲一些类似冰锥的场地AOE，需要按Come召集他们来避免持续受伤。</p>
-<p><a href="https://www.gamersky.com/showimage/id_gamersky.shtml?https://img1.gamersky.com/image2026/10/20261013_qf_561_1/91575.jpg"><img alt="游民星空" src="https://wsrv.nl/?url=https%3A%2F%2Fimg1.gamersky.com%2Fimage2026%2F10%2F20261013_qf_561_1%2F91575_S.jpg&amp;n=-1&amp;output=webp&amp;q=85"/></a></p>
-<p>不过，要说战斗部分一个没什么争议的问题，就是DLC中后期的怪物换皮状况依然不容乐观。虽说数量上BOSS和小怪都增加了十余种，但有相当一部分BOSS都只会在主线中一次性出现，导致后期BOSS连战时经常是那两三只怪来回循环，以至于让人都感到有些打吐了。</p>
-<h3><b>总评</b></h3>
-<p>毫无疑问的是，《黑暗觉者》及《龙之信条2》发售后的一系列改动，都在让这个作品努力更迎合大众们的游玩习惯，而它真诚的大体量、高密度内容以及让人喜闻乐见的刷子要素，则很难让人在通关之后不给出好评。</p>
-<p>但正所谓有得必有失，任何改动在提供了正面效应的同时，也意味着它无法再复刻曾经有过的某些体验。况且这次的DLC，也并没有彻底改变本体传承下来的一些问题，诸如新增的技能其实并没有让战斗方式发生什么本质改变，怪物换皮状况依然严重等等。而且，我相信也不是每个人，都会喜欢这种被怪物当作路边一条一脚踢死的奇妙数值。</p>
-<a href="https://store.steampowered.com/app/2593290/Dragons_Dogma_2_Dark_Arisen_Expansion/?curator_clanid=44225443?utm_source=gamersky">点击前往《龙之信条2：黑暗觉者》Steam商城页面</a>
-<p><a href="https://www.gamersky.com/showimage/id_gamersky.shtml?https://img1.gamersky.com/upimg/pic/2022/08/20/origin_202208200922432415.jpg"><img alt="游民星空" src="https://wsrv.nl/?url=https%3A%2F%2Fimg1.gamersky.com%2Fupimg%2Fpic%2F2022%2F08%2F20%2Fsmall_202208200922432415.jpg&amp;n=-1&amp;output=webp&amp;q=85"/></a></p>
-<p><a href="https://item.jd.com/100276981459.html#crumb-wrap"><img alt="游民星空" src="https://wsrv.nl/?url=https%3A%2F%2Fimg1.gamersky.com%2Fupimg%2Fpic%2F2026%2F07%2F08%2Fsmall_202607081815248547.png&amp;n=-1&amp;output=webp&amp;q=85"/></a></p>
-<p>更多相关资讯请关注：<a href="https://www.gamersky.com/z/dd2/">龙之信条2专区</a></p>
-
-</div>]]></description>
-      <media:thumbnail url="https://wsrv.nl/?url=https%3A%2F%2Fimgs.gamersky.com%2Fupimg%2Fnew_preview%2F2026%2F10%2F12%2Forigin_b_202610121811334962.jpg&amp;w=640&amp;output=jpg&amp;q=85"/>
     </item>
   </channel>
 </rss>
