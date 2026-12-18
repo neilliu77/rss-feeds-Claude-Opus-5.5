@@ -8,7 +8,57 @@
     <atom:link href="https://raw.githubusercontent.com/neilliu77/rss-feeds-Claude-Opus-5.5/main/feeds/kmhgame.xml" rel="self" type="application/rss+xml"/>
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub"/>
     <generator>rssgen (GitHub Actions)</generator>
-    <lastBuildDate>Thu, 17 Dec 2026 07:08:14 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 00:43:30 GMT</lastBuildDate>
+    <item>
+      <title>20美元搓出3D游戏后，虚幻和Unity过时了吗？</title>
+      <link>https://www.kmhgame.com/20-mei-yuan-cuo-chu-3d-you-xi-hou-xu-huan-he-unity-guo-shi/</link>
+      <guid isPermaLink="true">https://www.kmhgame.com/20-mei-yuan-cuo-chu-3d-you-xi-hou-xu-huan-he-unity-guo-shi/</guid>
+      <pubDate>Fri, 18 Dec 2026 00:43:30 GMT</pubDate>
+      <category>游戏产业</category>
+      <category>行业杂谈</category>
+      <description><![CDATA[<p>前两天，X 上一段一分钟出头的实机视频在开发者圈子里传疯了。雨夜、翻涌的海浪、摇晃的探照灯，一艘小船顺着航道摸黑进港。开发者 @prasenx 贴出来的账单更让人坐不住：全程没导入一个现成的 3D 模型，没装 Unity，也没碰虚幻，花 20 美元 API 费，40 分钟，让 AI 纯用 Three.js 代码直接在浏览器里搓了出来。</p>
+<p>12 月 10 日，Epic 放出了虚幻引擎 5.9 正式版。比起常规的光照和性能更新，这次更新日志里最扎眼的是另外三件事：原生内置扩展版 Unreal MCP，让外部 AI 代码代理直接读写场景、接蓝图、调材质；加了编辑器内生图生模型的 Unreal Canvas；还硬着头皮放出了实验性的 WebGPU 网页打包。</p>
+<p>20 美元代码就能在浏览器里跑出 3D，重型引擎又自己把 AI 代理塞进了侧边栏。今年游戏圈反复冒头的那个老疑问又绕不开了：动辄几十个 G、要啃几个月蓝图和 C# 的传统游戏引擎，是不是已经成了旧时代的东西？</p>
+
+<h2>起手式变了，年轻人不再先下几十个 G</h2>
+<p>今年年初，Google 放出实验性的 Project Genie 世界模型，打几行字就能在网页里跑出可交互的 3D 画面，当时不少人觉得传统引擎到头了。</p>
+<p>妙游社跑 AI 线的同事陶肯，平时成天泡在各种模型和 API 账单里，对这种动不动就“某行业要亡”的说法一直不太感冒。他翻过 Project Genie 的实测底细：720p、24 帧，人物拐过街角再回头，墙上的贴图和字都可能变样，算力全靠机房硬顶。拿这么个还在实验室阶段的模型说 Unity 明天倒闭，跟几年前喊 AI 生图一出 Photoshop 要退场是一回事。</p>
+<p>真把游戏引擎地盘撬开一道口子的，是另一批习惯让 AI 直接写代码的开发者。</p>
+<p>放在两三年前，一个人脑子里冒出个游戏点子，起手动作几乎没有悬念：先下几十个 G 的 Unity 或虚幻，配开发环境、挑插件、买免费素材包、啃半个月节点教程。很多时候，屏幕里第一个能动的方块还没跑起来，一半热情先耗光了。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261218-0843-01-b1.webp"/></figure>
+<p>今年 X 和 GitHub 上冒出来的这批新玩法，直接把这一步跳过去了。除了前面提到的 20 美元暴风雨夜航，同期传得很广的还有用 Agent Skill 纯靠 Three.js 代码跑起来的 3D 武士格斗。这类实机看着还偏原型验证，陶肯上个月采访过的法国开发者 Ouziel，已经把这套做法跑进了正经运营的产品里。</p>
+<p>Ouziel 有 25 年后端底子，今年一个人挂着 Claude Code，35 天连更 86 个版本，上线了浏览器网页游戏《你知道卡牌吗》。里面塞进了 451.5 万张多语言卡牌、10 款单局一分钟的知识小游戏，还有带防狙击延时的拍卖行。从第一行代码到正式上线，他一次 Unity 或虚幻都没打开过。</p>
+<p>陶肯自己最近搭小工具、测交互原型也是这套习惯。能用浏览器、WebGPU 加上代码代理半小时点开玩的点子，他压根懒得去开重型编辑器，光等它编译一遍着色器，兴致就凉了一半。</p>
+<p>对这代开发者来说，传统引擎今年丢掉的是“入场券”。轻度肉鸽、网页卡牌、解谜和快速创意验证，已经不需要重型客户端伺候了。就算到了必须上大引擎的项目，干活的姿势也在翻篇。Epic 在虚幻 5.9 里急着打通原生 MCP，让 Claude Code 和 Codex 直接接管蓝图和材质，意思再直白不过：老引擎正在从开发者每天必须正面硬扛的“第一块屏幕”，往后退成被代码接口驱动的底层工具。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261218-0843-01-b2.webp"/></figure>
+<h2>跑通 30 秒视频不难，难的是卖两三百块还不崩</h2>
+<p>网页抽卡和创意小品绕开引擎完全说得通。可拿 40 分钟搓出来的夜航演示，去比正经卖两三百块、要扛住几十万玩家挑刺的商业游戏，中间隔着的坑比想象中多得多。</p>
+<p>跟做独游的、在大厂写底层的朋友聊下来，大家对 AI 接管游戏最头疼的其实就一件事：确定性。</p>
+<p>你让世界模型靠概率去猜下一帧长什么样，雨滴反光和霓虹倒影确实挺唬人。可落到真刀真枪做动作游戏，按一下跳跃键，角色跑一万次必须跳起一模一样的高度；格挡弹反的判定窗差上 2 帧，整个打击感就废了；昨天在山洞箱子里捡的那把钥匙，今天读档必须乖乖躺在背包第三个格子里。这些精确到毫秒和字节的死规矩，概率模型赌不出来。</p>
+<p>出了 Bug 怎么修，也是道坎。用传统引擎做游戏，玩家反馈某个角落会穿模、某条支线卡死，程序拉出日志下个断点，能顺着堆栈摸到具体哪一行碰撞体写歪了，改完重新打包推个几十兆的热修补丁就行。换到黑盒生成模型里怎么修？难道对着提示词烧香祈祷，求它把穿模的墙补上时，别顺手把旁边站着的 NPC 一起抹掉？</p>
+<p>退一步，不聊世界模型，单说陶肯提的纯代码加浏览器绕开引擎，项目体量稍微一大照样撞墙。正经卖钱的游戏，把核心玩法跑通只是开头。几十号美术、策划、程序怎么协同改同一个大关卡不冲突，上百 G 资产怎么压缩塞进主机和掌机的内存红线里，不同品牌手柄的震动和按键怎么适配，联机同步、反作弊以及发售后两年的长线补丁怎么维护——这些没人爱看宣传片的脏活累活，才是游戏引擎干了三十年攒下来的真家底。</p>
+<p>今年 10 月，Steam 单月新游上架冲到 3765 款，同期新品节一口气涌进 7240 多个试玩版，其中四到五成标了包含 AI 生成内容，直接把审核和推荐队列挤瘫。Valve 实在兜不住了，12 月初破天荒取消了 2027 年 2 月的 Steam 新品节，紧接着又立了道硬锁：新游上架前必须实跑至少 5 分钟并完整申报配置。那些号称三天搓出来的“无引擎奇迹”里，有多少连第二关都打不通，切一次桌面就直接闪退？</p>
+<p>前两天，有开发者用 Blender MCP 配合虚幻 5.9，让 AI 对着剧照一根根数墙砖，还原了《银翼杀手》里的德卡德公寓。AI 确实把枯燥的建模和摆件提速了好几倍，可折腾到最后，要跑实时光影、调镜头、落成能走进去逛的真实空间，不还是得老老实实倒进虚幻 5.9 里？</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261218-0843-01-b3.webp"/></figure>
+<p>11 月 GDC 公布的第 15 届行业调查访问了 2600 多名从业者，四成已经在日常工作里用上生成式 AI，但认为 AI 对行业整体带来负面影响的比例依然高达 55%。一线开发者当然欢迎干活变快，真正让人窝火的，是不少管钱拍板的人看了几十秒 AI 演示，就真以为引擎组和底层工程积累可以一刀砍掉。</p>
+<h2>走出开发者大会，玩家只认手柄、帧数和硬盘</h2>
+<p>开发者圈里为引擎吵得不可开交，到了每天下班只想打两小时游戏的玩家这头，其实压根没人关心后台跑的是虚幻 5.9、Unity 6 还是三号世界模型。</p>
+<p>在妙游社写外设评测、管商务的阮文浩（老阮），看这事的角度比我俩都实际。平时接商单该讲参数讲参数，下班掏自己腰包买游戏，他比谁都挑剔。</p>
+<p>在老阮看来，玩家花几百块换手柄微动、折腾低延迟接收器和显示器刷新率，无非是为了打格斗搓招、打 Boss 弹反的时候，按下去那一刻画面跟着动。真把游戏换成 24 帧再叠一层云端延迟，哪怕生成的画面再像电影，上手五分钟就得劝退。</p>
+<p>钱怎么花是另一笔账。传统引擎编译出来的单机游戏，花两三百块买断存在本地硬盘里，断了网、过十年照样能点开。如果真甩掉本地引擎，全靠云端模型按帧生成，机房的显卡和电费总得有人掏。陶肯之前顺手估算过，按眼下的云端推理价格，单人实时跑 1080p 60 帧，成本根本兜不住买断制，最后只能按时长计费或者收高价月卡。刚配齐显卡和固态硬盘的玩家，很难接受以后进游戏还得像打车一样按分钟跳表。</p>
+<p>不过老阮也没打算替商业大引擎说话。</p>
+<p>这两年用虚幻 5 做的 3A，刚进游戏先等十几二十分钟编译着色器，四五千块的显卡开中高画质照样掉帧，一个游戏动辄吃掉 150G 硬盘，今年冬促一堆读者跑来问老阮怎么挑 2T 固态扩容。前两天他刚拆过一个叫 Angelo 2.3 的魔改 Blender 项目，作者把花哨的 AI 插件全关了，直接动底层内核，硬生生提速 1913 倍。真到哪天玩家烦透了传统引擎，多半也怪不到 AI 头上，还是大厂和引擎方把东西越做越重，把优化的活全甩给玩家的显卡和 DLSS 补帧。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261218-0843-01-b4.webp"/></figure>
+<h2>手点菜单的老干法，确实快过时了</h2>
+<p>游戏引擎干了三十年的物理确定性、渲染管线和跨端工程底座，短时间内进不了博物馆。真正在显老的，是人守着几十个 G 的客户端，对着几百个菜单和节点手动敲一切的旧干法。</p>
+<p>轻度创意、网页游戏和早期原型大概率会继续绕开重型引擎，在浏览器和代码代理里越跑越快。至于动辄几十个小时内容、讲求精准手感的商业大作，底层依然得踩在 Unity 和虚幻的骨架上，只不过敲键盘、连蓝图、摆场景的苦活，以后会越来越多地交到 MCP 和 AI 代理手里。</p>
+<p>技术圈怎么吹都不算数，最后拍板的还是肯真金白银掏钱、愿意在电脑前多坐两小时的人。</p>
+<p>如果你正在做游戏，现在开新坑还会先装 Unity 或虚幻，还是已经在拿 AI 直接搓轻量化方案了？如果你只是下班想痛快打两小时游戏的玩家，你能接受按时长付算力费、偶尔会穿帮的“无引擎游戏”吗？评论区聊聊。</p>
+<p>本文为妙游社原创深度观察，文中提及的开源项目、引擎更新及行业调查核对自以下公开资料：</p>
+<ul><li><a href="https://www.unrealengine.com/">Unreal Engine 5.9 官方发布说明（Unreal MCP / Unreal Assistant / WebGPU）</a></li><li><a href="https://github.com/StarKnightt/world-taste">GitHub：StarKnightt/world-taste（纯 Three.js 代码暴风雨夜航演示）</a></li><li><a href="https://didyouknow.cards/zh/">《你知道卡牌吗》（Did you know Cards）官网中文版与更新日志</a></li><li><a href="https://gdconf.com/state-of-the-game-industry-november-2026/">GDC《State of the Game Industry: November 2026》行业调查报告</a></li></ul>
+<figure><img alt="妙游社编辑卡片：仙可布（总编）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/xiankebu-card-web.webp"/></figure>]]></description>
+      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261218-0843-01-768x432.webp"/>
+    </item>
     <item>
       <title>《少前2》三周年：散爆搬进8层大楼，双线押注TPS</title>
       <link>https://www.kmhgame.com/shao-qian-2-san-zhou-nian-san-bao-ban-jin-8-ceng-da-lou/</link>
@@ -988,33 +1038,6 @@
 <ul><li><a href="https://finance.sina.com.cn/wm/2026-12-14/doc-inkeahet4709913.shtml">新浪财经（南方都市报）《B站、抖音、小红书、虎牙，已禁播〈GTA6〉》</a></li><li><a href="https://www.guancha.cn/CaiJing/2026_12_13_911121.shtml">观察者网《《GTA6》被各大平台禁播，热潮持续不到一月》</a></li><li><a href="https://feng.ifeng.com/c/8yqKJsx3toc">凤凰网（快科技）《〈GTA 6〉国内被曝禁播！多个直播平台已执行：无进口版号不得直播》</a></li><li><a href="https://www.zaobao.com.sg/news/china/story20261214-10151609">联合早报《〈GTA 6〉被中国大陆多个直播平台禁播》</a></li></ul>
 <figure><img alt="妙游社编辑卡片：仙可布（总编）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/xiankebu-card-web.webp"/></figure>]]></description>
       <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/cn-20261214-03-768x432.webp"/>
-    </item>
-    <item>
-      <title>《红楼梦》16年老单机登Steam，AI戏份可跳过</title>
-      <link>https://www.kmhgame.com/hong-lou-meng-16-nian-lao-dan-ji-deng-steam-ai-xi-fen-ke/</link>
-      <guid isPermaLink="true">https://www.kmhgame.com/hong-lou-meng-16-nian-lao-dan-ji-deng-steam-ai-xi-fen-ke/</guid>
-      <pubDate>Mon, 14 Dec 2026 07:10:29 GMT</pubDate>
-      <category>游戏热点</category>
-      <category>游戏设计</category>
-      <description><![CDATA[<p>2010 年 1 月，北京娱乐通把《红楼梦：林黛玉与北静王》装进 DVD 盒子里摆上书报亭和软件店货架，买过当年初回限定版的玩家，手里还留着带剧情攻略的画册，以及单独那张由董贞演唱《三世缘》的音乐 CD。</p>
-<p>十六年过去，光碟还在，多数人的电脑早就没了光驱。2026 年 12 月 17 日，这款国产恋爱冒险单机将以经典复刻版的身份在 Steam 和互动平台 Yoroll 同步上线，国区定价 24.9 元，首发 8 折 19.9 元，同时支持 Windows、Mac、iOS 与 Android 四端。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/cn-20261214-02-b1.webp"/></figure>
-
-<h2>从“版权未知”到娱乐通盖章，先把正版身份洗清</h2>
-<p>这桩重制从立项露面到定档，中间其实折腾了一轮信任风波。</p>
-<p>今年 10 月底《红楼梦：林黛玉与北静王》的 Steam 页面刚上线时，发行方写着 LINEARGAME PTE. LTD.，这是一家主营 AI 互动内容平台 Yoroll 的新加坡公司，商店介绍里也挂着 AI 内容相关说明。信息没对齐之前，不少单机玩家第一反应是“哪家 AI 公司拿老国产盘偷摸套皮上 Steam”，其乐（Keylol）社区的搬运帖甚至直接标了“【版权未知】”。</p>
-<p>直到 12 月 10 日，北京娱乐通科技发展有限公司与 LINEARGAME 联合发出正式声明，才把来龙去脉交代清楚：北京娱乐通已正式授权 LINEARGAME 负责这次的技术移植、适配、重制与发行运营。Steam 商店页面随即将北京娱乐通补进了开发者名单，团队还请回当年的原版主美白婕老师，筹备了一支新的游戏宣传片。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/cn-20261214-02-b2.webp"/></figure>
-<h2>原版 47 小时剧本零改动，AI 只放到可选项里</h2>
-<p>国内玩家现在对单机游戏塞 AI 内容普遍敏感，上周刚发售的国产肉鸽《地渊珠宝匠》就因为 AI 文案质感问题在评测区吵成一团。北京娱乐通和 LinearGame 这次在声明里干脆把底牌摊在桌面上：2010 年原版的约 47 小时剧本、角色对白、立绘、静态 CG、原声配乐以及全部 10 种结局，没有用 AI 做任何修改。</p>
-<p>真正用到 AI 的只有两处新增模块，而且都被关进了隔离区。第一处是独立的角色自由聊天，玩家能和游戏里的两位角色自由对话，开发方在提示词里限定了人物性格、说话口吻和故事背景；这段功能完全独立于原版主线，哪怕从头到尾一次不点开，也照样打通全结局。第二处是穿插在部分章节之间的 7 段过场短片，每段大约 20 到 50 秒，加起来约 4 分 15 秒，由 AI 辅助制作，所有短片都可以直接跳过，原版的静态 CG 也全部留在原位。</p>
-<h2>19.9 元买一张情怀补票，老游戏移植还在摸边界</h2>
-<p>作为 2008 年初代《红楼梦》之后的正统外传，当年不少玩家买过实碟却没在 Win10、Win11 新系统上跑通兼容。LinearGame 这次花主要精力解决了高分屏、Mac 和手机双端的移植适配，把 16 年前的老作品以不到一顿快餐的 19.9 元摆上数字货架，还顺手在联合声明末尾警告未经授权破解或二次传播的行为。</p>
-<p>老牌国产文字游戏版权方缺移植人力、AI 平台方缺经过时间考验的好剧本，两边搭伙把冷饭端上 Steam 算是一次务实的合作。只要把“怀旧本体”和“AI 实验品”用开关彻底隔开，让冲着董贞主题曲和旧 CG 来补票的玩家不受打扰，这笔 19.9 元的买卖才不会砸了老招牌。</p>
-<p>本文为妙游社原创报道，产品规格、授权声明与定价信息核对自 Steam 商店页面、北京娱乐通与 LINEARGAME 联合公告（其乐 Keylol 转引）及 TapTap 公开动态。</p>
-<ul><li><a href="https://store.steampowered.com/app/5470850/">Steam 商店页面《红楼梦：林黛玉与北静王》</a></li><li><a href="https://keylol.com/t1057991-1-1">其乐 Keylol《【获北京娱乐通授权】〈红楼梦：林黛玉与北静王〉重制版将于12月17日发售》</a></li><li><a href="https://keylol.com/t1054072-1-1">其乐 Keylol《【版权未知】经典国产视觉小说〈红楼梦：林黛玉与北静王〉Steam 页面开放》</a></li><li><a href="https://www.taptap.cn/moment/881170084922395132?group_id=2150">TapTap 动态《〈红楼梦：林黛玉与北静王〉经典复刻版将于12月17日登陆Steam》</a></li></ul>
-<figure><img alt="妙游社编辑卡片：仙可布（总编）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/xiankebu-card-web.webp"/></figure>]]></description>
-      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/cn-20261214-02-768x432.webp"/>
     </item>
   </channel>
 </rss>
