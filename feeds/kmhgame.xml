@@ -8,7 +8,246 @@
     <atom:link href="https://raw.githubusercontent.com/neilliu77/rss-feeds-Claude-Opus-5.5/main/feeds/kmhgame.xml" rel="self" type="application/rss+xml"/>
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub"/>
     <generator>rssgen (GitHub Actions)</generator>
-    <lastBuildDate>Tue, 22 Dec 2026 07:08:22 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 02:10:28 GMT</lastBuildDate>
+    <item>
+      <title>Codex 默认让 MCP 裸跑？用沙箱锁死断网和 .env</title>
+      <link>https://www.kmhgame.com/codex-mo-ren-rang-mcp-luo-pao-yong-sha-xiang-suo-si-duan/</link>
+      <guid isPermaLink="true">https://www.kmhgame.com/codex-mo-ren-rang-mcp-luo-pao-yong-sha-xiang-suo-si-duan/</guid>
+      <pubDate>Wed, 23 Dec 2026 02:10:28 GMT</pubDate>
+      <category>AI</category>
+      <category>使用心得</category>
+      <description><![CDATA[<p>在 Codex CLI 里接好第三方 stdio MCP Server，很多人以为它和模型平时跑的 Shell 命令一样关在沙箱里。实际上，OpenAI 在 2026 年 11 月 18 日公开的《Inside the Codex sandbox》明确写过：Codex 对模型发起的命令套用 :workspace 策略（只写工作区、锁死 .git 与 .codex、默认断网），但因为无法预判每个 MCP 服务所需的路径和域名，默认不对 [mcp_servers] 启动命令加沙箱。</p>
+<p>用 npx -y 拉起的本地 MCP 进程直接继承当前用户全部读写与联网权限，一旦依赖包被投毒，就能把 .env 和 SSH 私钥发出去。腾讯云开发者社区作者「一个幽默的程序员」在 11 月 26 日结合 Apifox 文档（https://apifox.com/apiskills/sandbox-mcp-server-codex/）给出解法：用 codex sandbox 包装 MCP 启动命令，搭出断网读本地规格加沙箱外 CLI 同步的双区隔离。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261223-1010-03-b1.webp"/></figure>
+
+<h2>给 MCP Server 套上系统原生断网沙箱</h2>
+<p>Codex 的权限配置文件（permission profile）调用系统原生隔离：macOS 用 Seatbelt，Linux 用 bubblewrap 加 seccomp，Windows 兼容模式走 MXC，子进程自动继承限制。文件权限分 read、write 与 deny 三档，网络分断网、代理域名白名单与全放开三种模式。</p>
+<p>以 Apifox MCP Server（apifox-mcp-server@0.0.18）为例，不需要实时拉远端时，选读本地 OpenAPI 的 –oas 模式就能断网。在 ~/.codex/config.toml 建 apifox-mcp 配置：:root 设为 read，仅放行 ~/.npm 与 ~/.apifox-mcp-server 写入，:workspace_roots 下把 **/*.env 设为 deny，network.enabled 设为 false。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261223-1010-03-b2.webp"/></figure>
+<p>接着在 [mcp_servers.pets-api-docs] 里把 command 改成 “codex”，args 填入 [“sandbox”, “–permission-profile”, “apifox-mcp”, “-C”, “/Users/you/code/pets-api”, “–“, “npx”, “–offline”, “apifox-mcp-server@0.0.18”, “–oas=/Users/you/code/pets-api/openapi.json”]。npx 必须锁版本号加 –offline，目录全写绝对路径防波浪号失效。</p>
+<h2>先在沙箱外预缓存，再用四项探测验真伪</h2>
+<p>沙箱断网后启动前先在宿主机执行 mkdir -p ~/.apifox-mcp-server 和 npx -y –package=apifox-mcp-server@0.0.18 -c true 预缓存。接着在项目目录跑四条探测命令：读 .env 与写 /tmp 必须报 Operation not permitted；写 ~/.apifox-mcp-server 返回退出码 0；发公网 curl 必须报 Could not resolve host。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261223-1010-03-b3.webp"/></figure>
+<p>越界读写与外网封死后，向标准输入送 JSON-RPC 请求（initialize 与 tools/list）测断网握手。实测离线仍能返回读取 OpenAPI 规格、读取 $ref 引用与刷新缓存 3 个工具。macOS 排查拦截可加 –log-denials 看拒绝日志。</p>
+<h2>接口变更时沙箱外同步，留心代理白名单 403 坑</h2>
+<p>离线 MCP 不持 Token，远端接口改动后由沙箱外 Apifox CLI 导出 OpenAPI 3.1 到 ./openapi.json，回归测试跑 apifox run 产出 JUnit 报告。本地文件一覆盖，下次 MCP 调用就能见到新接口。</p>
+<p>必须连远端 API 时，开启 network_proxy = true 并加精确域名白名单。作者实测踩出一个坑：开着本地代理软件的 macOS 上，白名单域名仍可能返回 403 与 x-proxy-error: blocked-by-allowlist。配完先用 codex sandbox 跑 curl 测试，撞上拦截就退回断网 OAS 模式。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261223-1010-03-b4.webp"/></figure>
+<h2>一分钟速查</h2>
+<ul><li>隔离盲区：Codex 只沙箱化模型 Shell 命令，[mcp_servers] 默认以宿主机完整权限运行。</li><li>四项锁死：config.toml 配 :root 只读、**/*.env 为 deny、network.enabled = false、仅放行缓存写入。</li><li>包装写法：command 改为 codex，args 用 sandbox –permission-profile &lt;name&gt; -C &lt;绝对路径&gt; — npx –offline &lt;包@版本&gt;。</li><li>团队兜底：可用 requirements.toml 的 allowed_permission_profiles 锁定可选权限档位。</li></ul>
+<h2>常见问题</h2>
+<h3>加上 –offline 后首次启动怎么报错找不到包？</h3>
+<p>断网沙箱里没法下载依赖，本机 ~/.npm 缓存若缺该版本就会失败。每次升级版本前，先在沙箱外执行 npx -y –package=&lt;包名@版本&gt; -c true 预缓存。</p>
+<h3>把 :root 设为 read 后会影响 Codex 改代码吗？</h3>
+<p>不会。permission profile 只套在指定的 MCP Server 子进程上，Codex 主体写代码仍走工作区沙箱策略；MCP 服务只读 openapi.json，不给写权限更稳。</p>
+<h3>macOS 开网络白名单返回 blocked-by-allowlist 怎么办？</h3>
+<p>这是本地代理软件与 Codex 内置网络代理叠加引发的兼容拦截。遇到 403 别改全放开，切回断网沙箱 –oas 离线模式，由沙箱外 CLI 导出最新文档。</p>
+<h2>来源与编译</h2>
+<p>本文编译整理自腾讯云开发者社区作者「一个幽默的程序员」于 2026 年 11 月 26 日发布的《Codex 默认不对 MCP Server 启用沙箱？用 codex sandbox 实现断网隔离与 .env 零泄露实战》（参考 Apifox 文档与 OpenAI《Inside the Codex sandbox》）。具体参数以 Codex CLI 当期官方文档为准，系统级隔离提示以你本机为准。</p>
+<p>本文转载自腾讯云开发者社区（一个幽默的程序员） 《Codex 默认不对 MCP Server 启用沙箱？用 codex sandbox 实现断网隔离与 .env 零泄露实战》，原文链接：<a href="https://cloud.tencent.com/developer/article/2794301">https://cloud.tencent.com/developer/article/2794301</a>。版权归原作者所有，如需删除请联系我们。</p>
+<figure><img alt="妙游社编辑卡片：陶肯（AI 编辑）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/taoken-card-web.webp"/></figure>]]></description>
+      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261223-1010-03-768x432.webp"/>
+    </item>
+    <item>
+      <title>Claude Code 升完还在用 5.5？查这三层配置</title>
+      <link>https://www.kmhgame.com/claude-code-sheng-wan-hai-zai-yong-5-5-cha-zhe-san-ceng-pei/</link>
+      <guid isPermaLink="true">https://www.kmhgame.com/claude-code-sheng-wan-hai-zai-yong-5-5-cha-zhe-san-ceng-pei/</guid>
+      <pubDate>Wed, 23 Dec 2026 02:10:27 GMT</pubDate>
+      <category>AI</category>
+      <category>使用心得</category>
+      <description><![CDATA[<p>同事更新完 Claude Code 打开 /status 已显示 Opus 5.6，你的配置里写着 “model”: “opus”，启动后却还停在 5.5。重写一遍保存结果还是不动，多半是环境里留着 ANTHROPIC_DEFAULT_OPUS_MODEL=claude-opus-5-5。</p>
+<p>掘金作者用户268395150303 在 12 月 22 日针对 Claude Code 2.1.354（12 月 21 日加入 Opus 5.6 与 Sonnet 5.6，见 https://github.com/anthropics/claude-code/releases/tag/v2.1.354）整理了一套排障顺序：先验账号权限，再顺着优先级和别名映射抠出旧配置。</p>
+
+<h2>先拿完整模型 ID 开新会话验权限</h2>
+<p>翻配置前先跑 claude –version 确认客户端到 2.1.354 以上。低于该版本按安装方式更新：原生走 claude update，WinGet 走 winget upgrade Anthropic.ClaudeCode，Homebrew 用 brew upgrade claude-code，npm 则升 @latest。</p>
+<p>更新后别用 –resume 或 –continue 恢复旧会话，旧会话会保留创建时的模型。开新会话指定完整 ID 试跑：claude –model claude-opus-5-6（Sonnet 用 claude-sonnet-5-6）。进窗先看 /status，再发「只回复 OK，不读文件，不运行命令」测试请求能否跑通。我的习惯是先划清边界：完整 ID 能跑 5.6 而默认仍是 5.5，问题就在本机配置。</p>
+<h2>按五级优先级查是谁选了模型</h2>
+<p>在会话敲 /status，看 Setting sources 确认加载了哪些配置文件。没有组织限制时，模型按五级顺序依次覆盖，且当前仓库 .claude/settings.local.json 压过共享 settings.json 和全局设置。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261223-1010-02-b1.webp"/></figure>
+<p>常见翻车是在个人项目用 /model 保存了 5.6，切回公司仓库又退回 5.5。这是因为公司仓库的 settings.json 若写死了 “model”: “claude-opus-5-5″，会压过个人全局偏好。</p>
+<h2>检查别名映射和环境变量的隐形拦截</h2>
+<p>确认写着 “model”: “opus” 后再查别名映射。2.1.354 直连 API 时，opus 与 best 指向 Opus 5.6，sonnet 指向 Sonnet 5.6，opusplan 会在计划阶段用 opus、执行阶段切回 sonnet。账号保存的 5.5 选择会自动迁到 5.6，但设置文件里手写的 claude-opus-5-5 会原样保留。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261223-1010-02-b2.webp"/></figure>
+<p>以前在终端或配置 env 里留过 ANTHROPIC_DEFAULT_OPUS_MODEL，就会把 opus 锁死在 5.5。在 Bash 用 unset ANTHROPIC_DEFAULT_OPUS_MODEL 配 claude –model opus 在子 Shell 试跑，若 /status 变成 5.6 就找到原因了。排查时别把整份 settings.json 截进群，模型名旁可能挨着密钥。</p>
+<h2>升级后常见另一个变化：之前给 5.5 调好的 high 思考强度退回 medium，500k 压缩窗口也在 400K 左右触发自动压缩。因为 modelSettings 按完整模型 ID 独立存偏好，5.6 不会继承 5.5 的设置，默认从 medium 与 400K auto 起步（模型本身支持 1M 上下文）。</h2>
+<p>进会话敲 /effort status 和 /autocompact 看生效值，恢复高档敲 /effort high，改回 500k 敲 /autocompact 500k。Opus 5.6 与 Sonnet 5.6 不能关思考，最低调到 low；Sonnet 5.6 默认成本高约 10%，用同一份 Git diff 试跑 medium 与 low 再决定。</p>
+<p>进会话依次输入 /effort status 和 /autocompact 看当前生效值，恢复高档敲 /effort high，改回 500k 窗口敲 /autocompact 500k。Opus 5.6 与 Sonnet 5.6 不能彻底关闭思考，最低只能降到 low。官方说明也指出 Sonnet 5.6 默认会带入更多工具，任务成本比 5.5 高约 10%，拿同一份 Git diff 对比 medium 和 low 再决定是否降档更稳。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261223-1010-02-b3.webp"/></figure>
+<h2>一分钟速查</h2>
+<ul><li>先验客户端：claude –version 需到 2.1.354，排查安装方式用 claude doctor。</li><li>新会话验证：别带 –resume，运行 claude –model claude-opus-5-6 后看 /status。</li><li>查三层覆盖：依次查启动参数、ANTHROPIC_MODEL、settings.local.json 与 ANTHROPIC_DEFAULT_OPUS_MODEL。</li><li>恢复思考档位：跑 /effort high 与 /autocompact 500k 重新写入 5.6 配置。</li></ul>
+<h2>常见问题</h2>
+<h3>会话里用 /model 切完 5.6，下次打开怎么又回到 5.5？</h3>
+<p>先看当时按的是 s 还是 Enter，s 只作用于当前会话。按了 Enter 仍回退，多半是项目内的 settings.local.json 或环境变量压过了个人偏好。</p>
+<h3>开着快速模式启动新会话为什么没拿到 5.6？</h3>
+<p>按 2.1.354 说明，在 Opus 5.6 暂不支持快速模式的环境下，新会话走默认值或 opus 会从 5.5 起步；手动指定 5.6 后会按标准速度运行。</p>
+<h3>改了 ~/.claude/settings.json 顶层的 effortLevel 怎么没反应？</h3>
+<p>从 5.5 开始，Claude Code 会忽略用户设置文件顶层的 effortLevel 字段。需要改用 /effort 命令或写进对应模型名下的 modelSettings，并检查 CLAUDE_CODE_EFFORT_LEVEL。</p>
+<h2>来源与编译</h2>
+<p>本文编译整理自掘金作者用户268395150303 于 2026 年 12 月 22 日发布的《Claude Code 已支持 Opus 5.6，为什么更新后还在用 5.5？》，保留五级优先级、环境变量排查、平台回落说明与 modelSettings 切换细节。以 Claude Code 2.1.354 当期官方文档为准，界面文案与平台开放范围以你本机为准。</p>
+<p>本文转载自掘金（用户268395150303） 《Claude Code 已支持 Opus 5.6，为什么更新后还在用 5.5？》，原文链接：<a href="https://juejin.cn/post/7721669814129426447">https://juejin.cn/post/7721669814129426447</a>。版权归原作者所有，如需删除请联系我们。</p>
+<figure><img alt="妙游社编辑卡片：陶肯（AI 编辑）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/taoken-card-web.webp"/></figure>]]></description>
+      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261223-1010-02-768x432.webp"/>
+    </item>
+    <item>
+      <title>Grok Build 查报错不敢贴日志？挂层本地脱敏网关</title>
+      <link>https://www.kmhgame.com/grok-build-zha-bao-cuo-bu-gan-tie-ri-zhi-gua-ceng-ben-di/</link>
+      <guid isPermaLink="true">https://www.kmhgame.com/grok-build-zha-bao-cuo-bu-gan-tie-ri-zhi-gua-ceng-ben-di/</guid>
+      <pubDate>Wed, 23 Dec 2026 02:10:26 GMT</pubDate>
+      <category>AI</category>
+      <category>使用心得</category>
+      <description><![CDATA[<p>把线上报错堆栈和 Webhook JSON 复制进剪贴板，光标停在 Grok Build（原 Cursor）输入框前，很多人都会犹豫两秒。日志里经常混着阿里云 AccessKeyId（LTAI5t 开头）、OpenAI 的 sk-proj 密钥、带密码的 postgres 和 redis 连接串，还有用户的手机号与身份证号。手动逐行打码太慢，直接贴出去又担心密钥出网。</p>
+<p>掘金作者 Harvey在掘金在 12 月 19 日开源了一套「0.5B 本地脱敏模型 + 7MB Go 透明网关」（项目地址：https://github.com/yuterigele/local-pii-redactor），并在 12 月 20 日更新的 v0.2.0 里接通了 Grok Build、Codex CLI、Claude Code 和 Gemini CLI 四套原生协议。只要改一行接口地址，敏感字段在离开电脑前会被自动替换成占位符，云端流式回复回来后再原样还原，全程零落盘。</p>
+
+<h2>现成开源识别模型为什么直接卡在开发日志上</h2>
+<p>不少人最先想到用现成零样本 NER 模型顶上，比如 urchade/gliner_multi_pii-v1。作者拿它在本地 RX 7900 XT 跑了 20 条包含 51 个黄金实体的对抗样本，结果暴露出三个硬伤：开发日志与云密钥严格召回率只有 50.0%（12 个只抓到 6 个），漏掉了数据库连接串、AKIA、sk-live 与 JWT；嵌套 JSON 的键名 user 被当成人名替换，整段结构直接报废；困难负样本又误杀了 6 处正常技术词，连 127.0.0.1、localhost:5432 和 Qwen2.5-0.5B-Instruct 都标成了敏感词。</p>
+<p>作者干脆自己合了 30,000 条训练集与 1,000 条验证集，在 Colab L4 上对 Qwen2.5-0.5B-Instruct 做了 3 轮全量 bf16 微调，约 1 小时 39 分钟把 eval_loss 压到 0.000465，量化成 GGUF Q4_K_M 后仅 379.38 MiB。模型只负责在内联位置打 XML 标签，非敏感字符与括号要求一字不差。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261223-1010-01-b1.webp"/></figure>
+<h2>紧凑 JSON 召回跌到 0%，Go 网关层三招补齐</h2>
+<p>模型刚量化完跑那 20 条对抗样本时，总严格召回率却只有 49.0%（25/51），其中嵌套 JSON 22 个实体 0/22 全漏。原因出在一个空格上：训练集里的 JSON 由 Python 默认 json.dumps() 生成，冒号和逗号后面带空格；测试集里是无空格紧凑格式，0.5B 小模型对格式偏移极度敏感，看到没空格就直接原样放行了。</p>
+<p>作者没有重训模型，直接在 Go 脱敏网关里加了三层确定性兜底。遇到紧凑 JSON 先用 json.Indent 临时格式化再进模型，把抓到的实体偏移通过字节映射表投回原紧凑串，键顺序与浮点字面量不动；接着用平衡解析器拦截未闭合或标签外多余空格的漂移，回退原文逐字定位；最后叠加正则覆盖云密钥前缀、JWT、数据库连接串和带 ISO 7064 校验位的 18 位身份证。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261223-1010-01-b2.webp"/></figure>
+<p>补齐三层后，端到端严格召回率升到 96.1%（49/51），开发日志密钥和嵌套 JSON 做到 100% 命中，困难负样本误杀降到 0，20 条样本全部字节级可逆还原，单条平均耗时 275.1 毫秒。</p>
+<h2>四步把网关接到 Grok Build 与多条 CLI 工具</h2>
+<p>我自己的习惯是先在本地演示台用几段日志试跑一遍，再把编辑器接口切过去。v0.2.0 已经把工具返回值里的 function_call_output 与 tool_result 纳入脱敏还原，并带了小于 36 字符的尖括号前瞻缓冲区，避免流式输出把占位符劈开后还原失败。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261223-1010-01-b3.webp"/></figure>
+<p>在 Grok Build 里，把设置中的 Override OpenAI Base URL（apiBase）改成 http://127.0.0.1:8080/v1 即可接入；同机跑 Codex CLI、Claude Code 或 Gemini CLI，也只需改对应的 Base URL 环境变量。浏览器打开 8080 端口还能进演示台开关 12 类脱敏实体。</p>
+<h2>一分钟速查</h2>
+<ul><li>本地权重体积：GGUF Q4_K_M 约 379.38 MiB（配 llama-server 或 Ollama），ONNX INT4 约 313.77 MiB。</li><li>网关隐私机制：只用 SHA-256 缓存历史实体跨度，请求级内存字典在请求结束时随 GC 销毁，零落盘。</li><li>四套原生接口：v0.2.0 支持 /v1/chat/completions（Grok Build）、/v1/responses（Codex CLI）、/v1/messages（Claude Code）与 Gemini 原生端点。</li><li>Grok Build 接入：将 Override OpenAI Base URL 指向 http://127.0.0.1:8080/v1。</li></ul>
+<h2>常见问题</h2>
+<h3>流式输出时如果模型把占位符拆成两个 chunk 怎么办？</h3>
+<p>Go 网关在 SSE 输出路径做了尖括号前瞻缓冲区。遇到左尖括号先暂存，只放行大写字母、数字和下划线且长度小于 36，凑齐右尖括号查字典还原后立刻 Flush；如果中间出现空格、小写字母或第二个左尖括号，会马上原样输出，不阻塞代码标签。</p>
+<h3>多轮对话历史里的占位符编号会前后打架吗？</h3>
+<p>不会。网关不缓存硬编码编号，只用 SHA-256 缓存识别过的实体文本跨度，历史消息命中缓存就跳过本地 0.5B 推理，再在当次请求内统一重新分配编号。</p>
+<h3>目前还有哪些类型容易漏检？</h3>
+<p>作者公开的 20 条对抗评测里，51 个实体仅漏召 2 个较长的中文地址。冷门密钥前缀可以直接加进网关配置和正则兜底规则。</p>
+<h2>来源与编译</h2>
+<p>本文编译整理自掘金作者 Harvey在掘金 于 2026 年 12 月 19 日发布、12 月 20 日更新 v0.2.0 的《用 Grok Build、Claude Code 查报错不敢贴日志？0.5B 本地脱敏模型 + 7MB Go 透明网关》，保留了架构流程、空格格式排查及 20 条对抗评测数字。具体参数以 local-pii-redactor v0.2.0 说明与 Grok Build 当期文档为准，界面文案以你本机为准。</p>
+<p>本文转载自掘金（Harvey在掘金） 《用 Grok Build、Claude Code 查报错不敢贴日志？0.5B 本地脱敏模型 + 7MB Go 透明网关（v0.2.0 四大工具全适配）》，原文链接：<a href="https://juejin.cn/post/7720567791032713251">https://juejin.cn/post/7720567791032713251</a>。版权归原作者所有，如需删除请联系我们。</p>
+<figure><img alt="妙游社编辑卡片：陶肯（AI 编辑）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/taoken-card-web.webp"/></figure>]]></description>
+      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261223-1010-01-768x432.webp"/>
+    </item>
+    <item>
+      <title>6人做的软体人质谈判FPS火了，Steam好评93%</title>
+      <link>https://www.kmhgame.com/6-ren-zuo-de-ruan-ti-ren-zhi-tan-pan-fps-huo-le-steam-hao/</link>
+      <guid isPermaLink="true">https://www.kmhgame.com/6-ren-zuo-de-ruan-ti-ren-zhi-tan-pan-fps-huo-le-steam-hao/</guid>
+      <pubDate>Wed, 23 Dec 2026 01:37:27 GMT</pubDate>
+      <category>游戏热点</category>
+      <category>游戏设计</category>
+      <description><![CDATA[<p>年底假期前夕，Steam 上冒出一款画风粗糙却让不少主播和玩家笑到打鸣的联机小品《Standard Procedures》。这款由 6 人独立工作室 Hipton 开发并发行的新作在 12 月 14 日上架，截至 12 月 23 日发稿，Steam 商店页显示它在 2334 条玩家评测里拿下了 93% 的好评率（特别好评）；PC Gamer 报道则提到算上更多口径，评测总数已经突破 4000 条，每天都有数千名玩家挤在服务器里开黑。</p>
+<p>游戏美区定价 9.99 美元（首发折后 8.99 美元），国区定价 35 元，目前 9 折首发优惠后只要 31.50 元，优惠期持续到 12 月 26 日。现在入手最大的门槛主要在语言上，商店页显示游戏目前仅支持英文。</p>
+
+<h2>先翻人质钱包再报价，把警匪攻防做成经济谈判</h2>
+<p>《Standard Procedures》把战场摆在一座 1990 年代风格的俄式工业城里。4v4 对抗的两支队伍设定相当直白：一方是源于“泽列诺马什工厂”的犯罪前工人帮派 Zelenomash，另一方是专门奉命用暴力手段清剿有组织犯罪的特警队 SMOG。虽然它也塞了团队死斗、竞技场自由混战、护送或抓捕帮派头目的 VIP 模式，以及 1 至 2 名卧底混入帮派搞暗杀的社交推理模式 Undercover，但真正把这款游戏推火的，还是主推的人质谈判（Hostage）玩法。</p>
+<p>传统警匪 FPS 里，匪徒蹲点、警察突屋救人，最后基本靠枪法说话。但在这里，人质是可以按价卖给警察的活资产。警察可以用无线电、传呼机或者近距离语音喊话，直接跟屋里的绑匪讨价还价花钱赎人；劫匪那边也不含糊，能直接上手翻查人质的钱包和随身证件，看看这名倒霉市民在城里有多有钱、对警方来说有多重要，然后再照着身价狮子大开口。</p>
+<p>谈判赚来的现金会实打实存进下一回合的买装备预算里，用来购置 20 多种远程枪械以及火箭筒、圆锯、燃烧瓶和各类陷阱。只不过这种建立在口头承诺上的脆弱交易随时可能谈崩，交易还没交割清楚，窗外或门缝里往往已经先飞进来一颗闪光弹。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ov-20261223-03-b1.webp"/></figure>
+<h2>三键换弹加软体物理，想耍帅往往先摔下楼梯</h2>
+<p>玩法底子偏战术博弈，实际玩起来却像一群喝多了的软脚虾在硬演警匪片。开发组给角色套了一整套程序化动画和全身物理模拟，并且故意把日常枪械操作做得像硬核军迷拟真游戏一样折磨人：想换一次弹匣得连续按三个键，想把枪举起来进入瞄准姿态得往下滚动鼠标滚轮，左右手还能分开单独操控甚至强行双持。</p>
+<p>游戏还带有一套动态部位受伤系统，每个部位都有独立反馈，比如腿伤了只能一路瘸着走，胳膊被炸脱臼了就只能单手勉强应付。PC Gamer 编辑 Morgan Park 实测了 45 分钟随机匹配局，结果笑料比枪战还密集：他先是在过门时一脚踢到门框，屏幕底部的身体状态图里脚趾部位直接变黄；接着拿着没装弹匣的枪冲上去点射警察，慌乱中一个失手，直接把自己装满子弹的枪朝队友脑袋砸了过去，把队友砸翻滚着摔下楼梯；好不容易挺过混战站起身想补枪，又立刻被远处的狙击手一枪放倒。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ov-20261223-03-b2.webp"/></figure>
+<h2>外围细节很足，开黑前先过语言和上手门槛</h2>
+<p>别看团队只有 6 个人，游戏外围的氛围细节塞得非常扎实。每回合结束时，画面会切出一份 90 年代风格的俄文报纸《ОРГАН》，把刚打完的人质营救结果做成头版新闻，顺带结算两支队伍的声望与赏金倍率；对局里用相机拍下或报纸上登出的画面，还能存进主菜单画廊留念。除此之外，房主可以直接切出自由摄影机（Cinecam）拍实机镜头，阵亡玩家则通过关卡墙角挂着的监控摄像头观战。</p>
+<p>自 12 月 14 日上线以来，Hipton 的修补节奏相当勤快，短短几天已经一路更新到了 v1.0.7。不过 PC Gamer 也提醒了一句，这款游戏虽然节目效果很炸，但本质上依然是带武器经济和对抗胜负的竞技玩法，上手曲线比《Peak》这类纯粹靠友情互坑的欢乐派对游戏更陡一些。趁着 31.5 元的折扣还在，拉上几个英语勉强够用、又不怕前几把把枪甩队友脸上的熟人开黑，比单排随机房更有意思。</p>
+<p>本文为妙游社原创编译报道，试玩细节、定价与玩家评测数据核对自 PC Gamer 及 Steam 官方商店页面。</p>
+<ul><li><a href="https://www.pcgamer.com/games/fps/steam-mini-hit-standard-procedures-is-a-hostage-negotiation-fps-with-floppy-ragdolls/">PC Gamer：Steam mini-hit Standard Procedures is a hostage negotiation FPS with floppy ragdolls</a></li><li><a href="https://store.steampowered.com/app/3585490/Standard_Procedures/">Steam 官方商店页：Standard Procedures</a></li><li><a href="https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463752846">Steam 社区更新公告：Small Update (v1.0.7)</a></li></ul>
+<figure><img alt="妙游社编辑卡片：仙可布（总编）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/xiankebu-card-web.webp"/></figure>]]></description>
+      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/ov-20261223-03-768x432.webp"/>
+    </item>
+    <item>
+      <title>《塞尔达》真人电影首支预告公布，定档2027年4月30日</title>
+      <link>https://www.kmhgame.com/sai-er-da-zhen-ren-dian-ying-shou-zhi-yu-gao-gong-bu-ding/</link>
+      <guid isPermaLink="true">https://www.kmhgame.com/sai-er-da-zhen-ren-dian-ying-shou-zhi-yu-gao-gong-bu-ding/</guid>
+      <pubDate>Wed, 23 Dec 2026 01:37:26 GMT</pubDate>
+      <category>游戏热点</category>
+      <category>行业杂谈</category>
+      <description><![CDATA[<p>12 月 22 日晚，任天堂专门开了一场名为“The Legend of Zelda (Movie) Direct”的直面会，正式放出《塞尔达传说》真人电影的首支官方预告片。整部电影的全球院线上映日期也随之定在 2027 年 4 月 30 日，比今年年初外媒报道过的 2027 年 5 月 7 日档期提前了整整一周。</p>
+<p>2026 年恰好是 1986 年初代《塞尔达传说》发售 40 周年。这部真人改编电影由任天堂与索尼影业、哥伦比亚影业联合出品，《猩球崛起：新世界》导演 Wes Ball 执导，系列缔造者宫本茂亲自担任制片人，任天堂内部也有多名游戏开发人员深度参与了制作。按任天堂英国官网在直面会后的介绍，电影目前已进入后期剪辑阶段。</p>
+
+<h2>预告片塞满近作元素，只是全片没一句台词</h2>
+<p>播放预告片之前，宫本茂先点出了他在立项阶段交给电影团队的命题：“智慧、力量与勇气，分别由塞尔达、加农多夫和林克代表。这部电影讲述三者各自的觉醒故事，一切故事由此开始。”这也是《塞尔达传说》系列 40 年来围绕三角神力（Triforce）最核心的三组意象。</p>
+<p>从预告画面来看，电影里的海拉鲁王国明显吸收了《旷野之息》与《王国之泪》的美术基调和生物设定。开场几组奇幻地貌空镜之后，画面很快转入动作场面，塞尔达与林克先后登场，游戏玩家熟悉的血月、克洛格、鼓隆族以及利特族都有露脸，中间还穿插了吹奏陶笛与林克、塞尔达拉弓战斗的镜头。三角神力在片中占了核心戏份，预告片尾则是林克一路厮杀，逼近那把插在石座里的大师之剑。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ov-20261223-02-b1.webp"/></figure>
+<p>不过整支预告看下来，老玩家们最关心的那个梗依然没给答案：在游戏里一向沉默的林克，到了真人电影里到底会不会说话？英国《卫报》在观后报道里调侃了一句，林克在这支预告里确实一句台词都没讲，但话又说回来，整支预告片里其实所有角色都没开口说话。</p>
+<h2>加农多夫与英帕亮相，宫本茂开场悼念 Sam Neill</h2>
+<p>此前 2025 年 11 月剧组在新西兰取景期间，年轻演员 Benjamin Evan Ainsworth 饰演林克、Bo Bragason 饰演塞尔达公主的消息和片场视频就已经传开。这次直面会上，导演 Wes Ball 终于把另外几位重要角色的人选摆上了台面：曾在美剧《巨石强森：年轻时代》中出演的 Uli Latukefu 扮演大反派加农多夫；《人生切割术》演员 Dichen Lachman 饰演塞尔达的守护者英帕；《生活大爆炸》里的 Simon Helberg 出演旅行商人泰利（Beedle）。</p>
+<p>演职表里最受关注的名字是老戏骨 Sam Neill，他在片中饰演海拉鲁国王、塞尔达的父亲罗姆国王（King Rhoam）。Sam Neill 已于 2026 年 7 月 13 日因肺炎在悉尼逝世，享年 78 岁，好在他是在完成《塞尔达传说》电影拍摄之后才离世，这部作品也将成为他生前最后的银幕演出之一。</p>
+<p>宫本茂在直面会一开场就专门留出篇幅向他致意：“我长期关注他的演艺生涯，非常高兴他能参与这部电影。得知他在杀青一段时间后离世，我深感悲痛。我要向他非凡的职业生涯致以最深切的敬意，并致以诚挚哀悼。”他随后补充道，制作团队会怀着对 Sam Neill 的感激之心认真打磨影片直到最后，把作品呈现给每一位观众。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ov-20261223-02-b2.webp"/></figure>
+<h2>院线窗口期后直通 Netflix，老任的影游节奏越来越稳</h2>
+<p>在发行路线上，这部电影同样早已铺好后路。依据索尼影业与 Netflix 此前达成的“Pay-1”独家合作协议，《塞尔达传说》真人电影在结束全球院线公映及家庭娱乐发行窗口期后，将由 Netflix 独家上线流媒体平台。</p>
+<p>前几年《超级马力欧兄弟大电影》在全球市场大卖之后，任天堂对旗下第一方招牌 IP 走上大银幕这件事明显更有底气，节奏也稳了不少。过去一年多里，玩家对这部真人电影只看到过片名、几张新西兰树林里的远景路透和一轮又一轮的猜测；这次赶在 40 周年年底专门单开一场直面会，把三角神力主题、正反派主力卡司和明年 4 月 30 日的最终档期一并交底，也算是给等了一年多的粉丝吃下一颗定心丸。至于林克究竟开不开金口，估计得等明年春天下一支正式长预告才能听个响了。</p>
+<p>本文为妙游社原创编译报道，预告详情、主创引言与上映信息核对自 Eurogamer、任天堂英国官网及《卫报》。</p>
+<ul><li><a href="https://www.eurogamer.net/legend-of-zelda-movie-trailer-nintendo-direct-sam-neill">Eurogamer：Legend of Zelda movie gets a proper trailer, cast reveals, and Nintendo’s Miyamoto pays tribute to actor Sam Neill</a></li><li><a href="https://www.nintendo.com/en-gb/Misc-/The-Legend-of-Zelda-3186349.html">任天堂英国官网：The Legend of Zelda (Movie) Direct – 22/12/2026</a></li><li><a href="https://www.theguardian.com/games/2026/dec/22/first-trailer-for-the-legend-of-zelda-movie-released">The Guardian：First trailer for The Legend of Zelda movie released</a></li><li><a href="https://www.youtube.com/watch?v=8_8XxPhEukA">Nintendo UK 官方预告片（YouTube）：The Legend of Zelda – Official trailer</a></li></ul>
+<figure><img alt="妙游社编辑卡片：仙可布（总编）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/xiankebu-card-web.webp"/></figure>]]></description>
+      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/ov-20261223-02-768x432.webp"/>
+    </item>
+    <item>
+      <title>FTC联手两州起诉Roblox，连CEO也被点名追责</title>
+      <link>https://www.kmhgame.com/ftc-lian-shou-liang-zhou-qi-su-roblox-lian-ceo-ye-bei-dian/</link>
+      <guid isPermaLink="true">https://www.kmhgame.com/ftc-lian-shou-liang-zhou-qi-su-roblox-lian-ceo-ye-bei-dian/</guid>
+      <pubDate>Wed, 23 Dec 2026 01:37:25 GMT</pubDate>
+      <category>游戏产业</category>
+      <category>行业杂谈</category>
+      <description><![CDATA[<p>2026 年 12 月 21 日，美国联邦贸易委员会（FTC）联手宾夕法尼亚州与犹他州，在犹他州联邦地区法院把 Roblox 公司以及联合创始人兼 CEO David Baszucki 一同告上了法庭。诉状里的措辞相当不客气，直接把这家常年主打“安全虚拟游乐场”形象的游戏平台对外的安全宣传称作“空头支票”。</p>
+<p>根据已公开的诉状文本，监管方指控 Roblox 故意在产品设计上把用户互动和营收放在儿童安全之前，误导家长以为平台真能拦住陌生人接触未成年人，并涉嫌违反美国《儿童在线隐私保护法》（COPPA）及相关州法。诉状指称，平台宣传的“安全默认设置、防止泄露个人信息的聊天过滤、家长控制”并未落到实处，很多区域的文字聊天根本没有有效过滤，语音聊天不仅同样缺乏过滤，还在未通知家长或征得同意的情况下对年幼青少年开放，甚至没有给家长留出关闭开关。</p>
+<p>在监管方看来，这些设计漏洞已经给儿童带来实打实的伤害，包括性骚扰、诱骗、性剥削、勒索乃至绑架和性侵风险。诉状列举了两起儿童在平台上遭不法分子锁定的具体案例，出于隐私保护对后续段落做了涂黑保密处理，同时明确写明“这些绝非孤立事件”。FTC 主席 Andrew N. Ferguson 在声明中直接表态：“多年来，Roblox 明知未能提供有意义的家长监管机制会将儿童暴露在性侵掠食者面前，却始终没有采取基本措施来解决这一严重问题。”他还强调，在特朗普政府下的 FTC，保护儿童上网安全将继续是最高优先级。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ov-20261223-01-b1.webp"/></figure>
+
+<h2>多州围堵升级，此前刚被总检察长联盟夸过</h2>
+<p>这并不是 Roblox 第一次因为儿童安全问题吃官司，却是美国联邦层面首次正式加入起诉行列。在此之前，路易斯安那、肯塔基、佛罗里达、得克萨斯等多个美国州以及洛杉矶县，都已经陆续对 Roblox 发起过起诉或刑事调查。今年 8 月，美国参议院也启动了专门调查。</p>
+<p>政界前后的态度反差也很明显。就在前一阵子，成员名单里还包含其中两个起诉过 Roblox 的州总检察长的“美国总检察长联盟”，才公开表扬过平台“愿意直接与政策制定者合作并回应社区关切”。结果没隔多久，联邦机构和两州的起诉书就直接递进了法院。</p>
+<p>平台管理层过去的公开言论也被媒体顺手翻了出来。尽管 Roblox 近几年陆续上线过一轮又一轮安全功能和账号限制，CEO David Baszucki 自己在 2025 年却曾公开设想把平台做成一个约会交友中心；几个月后他在一次采访里谈到平台上的掠食者问题时，甚至说过那“不一定只是个问题，也是一种机会”。在如今的诉讼语境下，这类旧账很难帮公司加分。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ov-20261223-01-b2.webp"/></figure>
+<h2>CEO 发长文反击：逼太紧会把孩子赶去更危险的地方</h2>
+<p>面对起诉，Roblox 第一时间给 TechCrunch 发声明表态，称公司“不同意这些存在缺陷的指控”。官方在声明里搬出两块挡箭牌：一是自己多年来一直持有 FTC 认可的儿童在线隐私认证项目资质；二是 Roblox 算得上全行业最早一批强制要求用户在聊天前先过真人年龄核验（支持身份证件、家长同意或人脸年龄估算）的平台，并且限制成年人与未成年人之间的聊天，对不当内容持续做过滤和监控。</p>
+<p>Baszucki 本人则在 X 平台发长文直接回怼，把这次起诉形容为“不符合 FTC 一贯做法”。他的核心逻辑是“围堵无效论”：目前美国大量热门社交和游戏应用只要孩子自己勾一个选框自称“青少年或成人”，就能毫无限制地聊天、直播或游玩；如果 FTC 只盯着 Roblox 强加更严苛的限制，只会把青少年玩家推向那些没有门槛的平台，反而让孩子更不安全。</p>
+<p>为了证明单点封堵管不住青少年，Baszucki 在长文里列了三段案例：澳大利亚禁止 16 岁以下青少年使用社交媒体后，应用商店数据显示孩子们迅速转移到了其他平台，澳大利亚电子安全专员统计称 80% 的 13 至 16 岁青少年仍通过未登录浏览或秘密账号回流原平台，家长反而更难监管；2025 年 12 月俄罗斯封禁 Roblox 后，当地一款竞品游戏的活跃度几乎翻倍；2021 年 Roblox 曾经宕机 73 小时，期间大批玩家也直接涌进了其他游戏。</p>
+<h2>想要行业统一标准，先得过法院这一关</h2>
+<p>长文结尾，Baszucki 顺势提出了一套“全行业统一标准”的替代方案，核心就两条：所有平台在开放陌生人聊天或成人向内容等高风险功能前，必须做主动年龄核验；同时全部落实限制成人与未成年人私聊的保护措施。他认为行业自律标准比走国会立法更快，呼吁 FTC 牵头把这套规矩立起来，省得选择性执法在各个平台之间留下漏洞。</p>
+<p>“别光抓着我一家管，大家一起定标准”是欧美科技巨头应对监管时的常见话术。但联邦法院接下来要查清楚的，是另一件具体的事：过去几年里，Roblox 对家长宣传的层层安全防护，和平台实际跑起来的文字、语音聊天开关之间，到底存在多大落差。这场官司怎么落槌，恐怕会直接重划欧美青少年 UGC 平台的合规红线。</p>
+<p>本文为妙游社原创编译报道，诉状细节、监管表态及官方回应核对自 PC Gamer 与 TechCrunch。</p>
+<ul><li><a href="https://www.pcgamer.com/software/platforms/ftc-sues-roblox-over-empty-promises-about-child-safety/">PC Gamer：FTC sues Roblox over ’empty promises’ about child safety</a></li><li><a href="https://techcrunch.com/2026/12/22/ftc-sues-roblox-for-allegedly-deceiving-parents-about-child-safety/">TechCrunch：FTC sues Roblox for allegedly deceiving parents about child safety</a></li><li><a href="https://www.pcgamer.com/uk/games/louisiana-sues-roblox-over-child-safety-concerns-its-basically-open-season-for-sex-predators-on-this-platform/">PC Gamer：Louisiana sues Roblox over child safety concerns</a></li><li><a href="https://www.pcgamer.com/uk/software/platforms/us-senate-launches-investigation-into-roblox-children-on-your-platform-are-hurting-congress-will-not-look-the-other-way/">PC Gamer：US Senate launches investigation into Roblox</a></li></ul>
+<figure><img alt="妙游社编辑卡片：仙可布（总编）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/xiankebu-card-web.webp"/></figure>]]></description>
+      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/ov-20261223-01-768x432.webp"/>
+    </item>
+    <item>
+      <title>5年心血被AI半小时“复刻”后，独立游戏正在藏起来开发</title>
+      <link>https://www.kmhgame.com/5-nian-xin-xue-bei-ai-ban-xiao-shi-fu-ke-hou-du-li-you-xi/</link>
+      <guid isPermaLink="true">https://www.kmhgame.com/5-nian-xin-xue-bei-ai-ban-xiao-shi-fu-ke-hou-du-li-you-xi/</guid>
+      <pubDate>Wed, 23 Dec 2026 00:13:55 GMT</pubDate>
+      <category>游戏产业</category>
+      <category>行业杂谈</category>
+      <description><![CDATA[<p>12 月 14 日，独立开发者 Rozz Games 在社交平台上发了一段 8 秒的实机视频。</p>
+<p>这是他一个人磨了五年的复古低多边形赛车游戏《SPGP: Super Polygon Grand Prix》，48 条赛道、20 辆车，在 Steam 抢先体验阶段攒下了特别好评。配文说，游戏做了五年，准备按老派方式把最后的版本收尾，不碰氛围编程，不烧 Token，全靠苦干和热爱。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261223-0813-01-b1.webp"/></figure>
+<p>这句话惹毛了一个叫 Dustin Hightower 的 AI 拥趸。他把这 8 秒视频丢进 ChatGPT，花了二三十分钟和几美元的 Token 费用，拼出一个单赛道的粗糙山寨版，免费挂上 GitHub，随后还在领英发帖说要给坚持纯手工开发的人“上一课”，觉得花五年时间不用 AI 做游戏根本不是什么好策略。</p>
+<p>那个半小时搓出来的克隆货，在玩法和完成度上压根没法跟五年磨出来的原作比。Rozz Games 还是被这波操作，加上紧随其后的私信嘲讽和一连串版权投诉折腾垮了。一周后，他宣布明年 1 月把《SPGP》1.0 正式版交出来，2 月彻底离开游戏开发。</p>
+
+<h2>8 秒视频也能抄，Demo 不敢随便发了</h2>
+<p>过去十年，独立团队攒愿望单基本都走同一套路子：早开商店页，早发开发日志，早放免费 Demo，借社媒视频和 Steam 新品节滚流量。</p>
+<p>今年 3 月，技术美术出身的开发者 Freya Holmér 随手在 X 和 Bluesky 发了段小原型：俄罗斯方块每落定一块，整个棋盘跟着旋转 90 度。视频很快破百万播放，不到 5 个小时，网上就冒出了用 AI 提示词搓出来的克隆版，几天内各种仿品和山寨手游铺了一地。</p>
+<p>8 月，开发者 Nas Nakarus 贴出《大海捞针模拟器》的原型，让玩家在 500 万根干草里翻找一根针，短视频播放冲破千万。几周之内，Steam 涌出几十款 AI 辅助赶工的同题材仿品，有团队抢在原作者前头挂出试玩、冲进新品节。闹到后面，几家山寨游戏甚至互相指控抄代码，有人被扒出拿 AI 反编译闭源包改写，连函数名和报错提示都一模一样。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261223-0813-01-b2.webp"/></figure>
+<p>创意刚露个头就被按小时复刻，中小团队开始往回缩。10 月，发行商 Alliance Arts 干脆撤掉了《酒鬼女神的酒诡》原本排进 Steam 新品节的公开试玩，改做严审名额的封闭测试，防的就是被 AI 扒皮克隆。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261223-0813-01-b3.webp"/></figure>
+<h2>连正常撞车，第一反应都是怀疑 AI 偷家</h2>
+<p>今年 7 月的 GMTK Game Jam 上，独立开发者 Rado Klasa 做了款苏联仓库背景的物理削土豆原型《1,000,000 Potatoes》，打算闷头打磨好再开 Steam 页面。到了 9 月，Golden Horn Studios 突然在 Steam 上架了一款题材几乎撞脸的《Potato Please》。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261223-0813-01-b4.webp"/></figure>
+<p>Rado 当场炸了，发长推指控对方偷走自己的 Game Jam 创意，拿 AI 极速套壳抢跑。帖子在圈里转疯了，结果 Golden Horn Studios 很快甩出完整的手工工程文件和开发进度记录自证没用 AI，还顺带反驳“苏联土豆梗”并不是哪家的独家专利。《Potato Please》后来照样在 Steam 卖成了爆款。</p>
+<p>差不多的时间，9 月底到 10 月，《Iron Pilgrim》作者 Weasel Pit 等多家独游团队又收到同一批勒索邮件。发件人声称已经拿 AI 1:1 克隆了他们的游戏，24 小时内不交 200 美元的 Steam 饰品就抢先上架。圈内不少人一眼看出这是群发碰瓷，事后还冒出个别开发者借题炒作的争议，可这封邮件照样在独立游戏社群里传得人心惶惶。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261223-0813-01-b5.webp"/></figure>
+<p>谁也不知道下一个找上门的，到底是吹牛的骗子，还是真把代码扒干净的克隆厂。</p>
+<h2>新品节塞爆之后，谁在替独游搭台</h2>
+<p>按 SteamDB 和 Alinea Analytics 的统计，2026 年 11 月单月冲上 Steam 的新游突破 5,800 款，几乎是去年同期的三倍；全年官方标注含 AI 内容的作品超过 12,500 款，比 2024 年涨了近五倍。同一批月度新发游戏、Demo 和 DLC 里，大约 83% 的作品峰值同时在线连 10 人都凑不齐。</p>
+<p>12 月初，Valve 罕见宣布取消原定 2027 年 2 月举办的 Steam 新品节，把精力挪回去清积压。但在面向开发者的活动上，Valve 代表的表态依然保守，明确说平台不想当决定开发者该用什么工具的把关人，给中小团队的建议还是老一套：把玩法做得更难抄，靠发售后持续更新甩开山寨货。</p>
+<p>新品节取消刚过 48 小时，日本单人开发者 Takahiro Migi 自己写代码搭出个免费草根展会“The Lost Fest”。不收钱，不搞算法排名，连还没过 Steam 审核的游戏都能先拿标题和简介占位。12 天内，68 个国家和地区的 430 多款未发售独游挤了进去，99% 来自日本以外。</p>
+<p>几乎同一时间，另一个打着纯人类手作旗号的第三方 Steam 展会“Games Without AI”翻了车。参展的近百款独游老老实实交了无 AI 制作证明，结果主办方 Dev Land Marketing 被业内人抓包：给反 AI 展会配的宣传图和推广邮件，本身就是 AI 生成的，还顺手向焦虑曝光的作者兜售 100 到 500 美元不等的推广套餐。</p>
+<p>目前来看，AI 造成的冲击还没有彻底展开，类似 Rozz Games 的故事还会不断上演。大模型隔几个月就会更新，从看视频拼个粗糙外壳，到更顺手地复刻玩法和美术，仿制一个点子的成本只会继续往下掉。平台这头的审核机制和版权界定却迟迟没跟上，真碰上山寨抢跑或者恶意骚扰，单人作者和小团队靠发帖自证、走漫长的投诉流程，往往先把自己的精力耗干了。明年 1 月交完《SPGP》1.0 正式版，Rozz Games 就要离开这个圈子，留下来的独立开发者，往后恐怕很难再像过去那样放心把半成品摊在阳光底下了。</p>
+<p>本文为妙游社原创深度观察，文中提及的事件、数据与游戏信息核对自以下公开报道及商店页面：</p>
+<ul><li><a href="https://store.steampowered.com/app/2459860/SPGP_Super_Polygon_Grand_Prix/">IGN / PC Gamer：Rozz Games《SPGP》遭遇 AI 克隆与退圈报道（2026 年 12 月）</a></li><li><a href="https://store.steampowered.com/app/5159870/Needle_In_A_Haystack_Simulator/">Steam 商店：《Needle In A Haystack Simulator》官方页面</a></li><li><a href="https://store.steampowered.com/app/4150720/Drunken_Goddess_Reflux/">Steam 商店：《Drunken Goddess Reflux》（酒鬼女神的酒诡）官方页面</a></li><li><a href="https://store.steampowered.com/app/5027010/1000000_POTATOES/">Steam 商店：《1,000,000 POTATOES》与《Potato Please》官方页面</a></li><li><a href="https://store.steampowered.com/app/4960060/Iron_Pilgrim/">Steam 商店：《Iron Pilgrim》官方页面</a></li></ul>
+<figure><img alt="妙游社编辑卡片：仙可布（总编）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/xiankebu-card-web.webp"/></figure>]]></description>
+      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261223-0813-01-768x432.webp"/>
+    </item>
     <item>
       <title>《原神》官宣新角色萍末：等了六年，萍姥姥终于能抽了</title>
       <link>https://www.kmhgame.com/yuan-shen-guan-xuan-xin-jue-se-ping-mo-deng-le-liu-nian/</link>
@@ -844,223 +1083,6 @@ description: 用户要写周报或整理本周工作时，把工作记录归入�
 <p>本文转载自Game8 《All Meditation Spot Locations》，原文链接：<a href="https://game8.co/games/GTA-6/archives/638819">https://game8.co/games/GTA-6/archives/638819</a>。版权归原作者所有，如需删除请联系我们。</p>
 <figure><img alt="妙游社编辑卡片：仙可布（总编）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/xiankebu-card-web.webp"/></figure>]]></description>
       <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261220-1955-07-b1.webp"/>
-    </item>
-    <item>
-      <title>GTA6 Kenton 水下宝藏全潜水点位置</title>
-      <link>https://www.kmhgame.com/gta6-kenton-shui-xia-bao-zang-quan-qian-shui-dian-wei-zhi/</link>
-      <guid isPermaLink="true">https://www.kmhgame.com/gta6-kenton-shui-xia-bao-zang-quan-qian-shui-dian-wei-zhi/</guid>
-      <pubDate>Sun, 20 Dec 2026 11:55:12 GMT</pubDate>
-      <category>游戏攻略</category>
-      <description><![CDATA[<p>《GTA6》不仅陆地藏满秘密，里奥尼达周边的海底同样埋着不少沉船财宝。游戏里的「水下发现（Underwater Discoveries）」其实就是 Kenton 委托的「Kenton’s Treasures / Search the Dive Sites」深海寻宝系列，捞上来的古董宝物可以直接卖给 Kenton 换现金。</p>
-<p>不少玩家在第 1 章摸了几个潜水点后，进了第 2 章发现任务突然断线消失，以为出了 Bug。其实这是正常的章节节奏锁。下面把解锁条件、海底操作要点和目前已确认的 6 处核心潜水点一次列全。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261220-1955-06-b1.webp"/></figure>
-
-<h2>一分钟速查表</h2>
-<ul><li>解锁节点：第 1 章完成主线任务「Island Dreams」后，开启可选系列「Search the Dive Sites」</li><li>必备工具：潜入沉船区域后开启金属探测器（Metal Detector）定位海底藏宝点</li><li>变现方式：收集到的水下宝藏全部可以带回去卖给 Kenton 换钱</li><li>章节暂停提醒：捞完前 6 处后 Kenton 会发短信说需要时间找新点位；且整个第 2 章期间潜水点任务会暂时不可访问，推进到第 3 章即自动恢复</li></ul>
-<h2>Kenton 首批 6 处水下沉船点位</h2>
-<p>跟随「Search the Dive Sites」推进时，系统会在海图上分批标出沉船大致水域，前两批共 6 处位置如下：</p>
-<ul><li>1. Nuestra Senora Del Ocio —— 位于 Leonida Straits（里奥尼达海峡）沿线、Jason 住所正东方的海域，属首批「Search the Dive Sites」目标。</li><li>2. Nuestra Senora De La Etica Laxa —— 位于 Key Lento 主岛东南方、靠近通往 Abismo Key 边界的水域，属首批目标。</li><li>3. Nuestra Senora De La Noche —— 位于 Key Lento 主岛东南方、紧邻 Leonida Straits 边界处，属首批目标。</li><li>4. Urca De Cinco Torres —— 位于 Key Lento 东南侧的东部小岛群之间，在 Kenton 发来第二批潜水点坐标后即可追踪。</li><li>5. Nuestra Senora Lujuriosa —— 同样位于 Key Lento 东南方东部小岛群之间，随第二批潜水点开放追踪。</li><li>6. Urca De Santa Sierra —— 位于 Leonida Straits 海峡内、紧靠 Key Lento 东南边界水域。</li></ul>
-<h2>深海寻宝实操与进度说明</h2>
-<p>开船抵达标点水域后，下潜到海底沉船残骸附近，务必切出金属探测器（Metal Detector）扫过沙地和船体缝隙，顺着信号提示就能精准挖出宝藏。单凭肉眼在浑浊海水里瞎找很容易漏掉。</p>
-<p>当你清完上述 6 处水下宝藏后，Kenton 会给你发消息称眼下暂时没新线索，等他摸出更多沉船坐标再联系你。千万别在海上干等，先回去推主线就行；尤其是推进到第 2 章时，整个「Search the Dive Sites」支线会被暂时冻结，直到进入第 3 章后才会重新开放后续水域。</p>
-<h2>常见问题（FAQ）</h2>
-<h3>刚开局能直接去捞水下宝藏吗？</h3>
-<p>不行，必须先完成第 1 章主线「Island Dreams」正式解锁 Kenton 的潜水寻宝委托。</p>
-<h3>第 2 章里潜水点全消失了，是不是错过了？</h3>
-<p>不是错过，也不是 Bug。该系列任务在第 2 章期间会被剧情暂时锁定，打到第 3 章就能继续接续探索。</p>
-<h3>水下沉船里翻半天找不到箱子怎么办？</h3>
-<p>一定要掏出金属探测器（Metal Detector）在沉船周边来回扫描，跟着信号强度找才能定位隐藏宝物。</p>
-<p>本文转载自Game8 《Kenton’s Treasures: All Underwater Discoveries》，原文链接：<a href="https://game8.co/games/GTA-6/archives/639092">https://game8.co/games/GTA-6/archives/639092</a>。版权归原作者所有，如需删除请联系我们。</p>
-<figure><img alt="妙游社编辑卡片：仙可布（总编）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/xiankebu-card-web.webp"/></figure>]]></description>
-      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261220-1955-06-b1.webp"/>
-    </item>
-    <item>
-      <title>GTA6 红浩克 Kyle 杀还是放 隐藏2万大礼</title>
-      <link>https://www.kmhgame.com/gta6-hong-hao-ke-kyle-sha-hai-shi-fang-yin-cang-2-wan-da-li/</link>
-      <guid isPermaLink="true">https://www.kmhgame.com/gta6-hong-hao-ke-kyle-sha-hai-shi-fang-yin-cang-2-wan-da-li/</guid>
-      <pubDate>Sun, 20 Dec 2026 11:55:11 GMT</pubDate>
-      <category>游戏攻略</category>
-      <description><![CDATA[<p>在《GTA6》第 2 章开启的 McKittrick 农场系列支线里，种草莓的怪人 Kyle 最终会把自己折腾成一尊浑身通红的巨型「红浩克（Red Hulk）」。到了终章支线「… Buddy?」，大批全副武装的士兵和防化服人员包围了农场，你必须在杀掉 Kyle 和保住他之间二选一。</p>
-<p>很多玩家看到杀掉 Kyle 立马给 5,000 美元、救他当场一分钱没有，还以为救人亏了——其实大错特错！救下 Kyle 后藏着一处地图不给提示的隐藏肥差，能零战斗白捡总价值超过两万美元的钱、车和独特武器。下面把从开线省钱到终局捞钱的全流程讲透。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261220-1955-05-b1.webp"/></figure>
-
-<h2>一分钟速查表</h2>
-<ul><li>开启方法：第 2 章开头查看 Starlet Motel 前台门上的招募海报，前往 Kelly County（Frogswater 正南）的 McKittrick 农场见 Kyle 并开飞机喷药</li><li>买化学品避坑：第 2 阶段去 Leonard County 取货时卖家要 $5,000，而 Kyle 只报销 $1,000；不想倒贴钱就硬抢厢货，或按顺序选「negotiate（讨价还价）→ pay later（回头付）→ give collateral（押抵押品）」</li><li>永久属性福利：交完货吃掉 Kyle 递来的变异草莓，永久小幅提升体力上限</li><li>终局抉择「… Buddy?」：收到乱码短信「liiooi ihuertt」后回农场；杀 Kyle 仅得 $5,000（切勿试图搬他尸体，会被压死）；救 Kyle 帮打士兵或旁观（他稳赢）再走上前抱他一下（掉一点血不会死）</li><li>隐藏巨奖位置：救完人立刻去 Belville 正北的 Farm Fix Meth Lab（之前取货点），Kyle 已替你清光所有敌人，白嫖 Throttler Verro 独特霰弹枪 + Searing Zombie Bobber 独特摩托 + 保险箱 $9,000（密码 2121）+ 约 $13,000 货品</li></ul>
-<h2>前期防亏钱与永久体力加成</h2>
-<p>第 2 章刚入住 Starlet Motel 时，在前台办公室门上能看到一张招募海报，互动即可接到去 McKittrick 农场找 Kyle 的目标。头一次见面只要开飞机帮他给庄稼撒药就行；等过几天他再联系你，会派你去 Leonard County 取一批化学品。</p>
-<p>这里藏着第一个坑：卖家张口就要 5,000 美元现金，而 Kyle 回头只给你 1,000 美元报酬，老实掏钱直接血亏四千。不想当冤大头的话，要么直接把货车抢走，要么在对话里依次选择「negotiate → pay later → give collateral」空手套走。送完货别忘了吃下 Kyle 给你的变异草莓，能白拿一点永久体力上限提升。</p>
-<h2>「… Buddy?」杀 Kyle 还是救 Kyle</h2>
-<p>再等上几天，手机会收到一条意义不明的乱码短信「liiooi ihuertt」并附带农场标点。赶到现场发现农场已被士兵和穿防化服的人团团围住。门口面对士兵的四个应对选项（直接开火、强闯谷仓、假装帮忙安抚、冒充工人）最终都拦不住已经变成红浩克的 Kyle 冲出谷仓大开杀戒。</p>
-<p>真正决定结局的是混战开启后的站队：</p>
-<ul><li>杀掉 Kyle：用枪集火把他放倒（血很厚，要打很多枪），立领 $5,000 奖金。注意千万别手贱去搬他的尸体，会被直接压死。</li><li>救下 Kyle（强烈推荐）：帮他干掉士兵，或者干脆站旁边看戏也行——哪怕你不帮忙，红浩克也能稳稳把士兵全拆了。打完后走近他触发拥抱互动（会被勒掉一截血量但绝不会死），随后他会自行离去。</li></ul>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261220-1955-05-b2.webp"/></figure>
-<h2>隐藏彩蛋收益：Farm Fix 零战斗清仓</h2>
-<p>拥抱完看似两手空空，其实是 Kyle 替你去算总账了。立刻驱车前往 Leonard County、Belville 正北的黄色非法行动点「Farm Fix Meth Lab」（正是之前你去拿化学品的黑窝）。到达后会发现 Kyle 已经把里头的帮派分子屠了个精光，见你来了就自己跑掉。你可以一枪不开，慢悠悠把全场战利品打包带走：</p>
-<ul><li>独特武器：Throttler Verro 霰弹枪（就在 Kyle 身后的二层走廊/看台上）。</li><li>独特载具：Searing Zombie Bobber 摩托车（价值 $8,750，停在谷仓一楼地面）。</li><li>保险箱现金：约 $9,000，在楼上办公室的保险箱内，密码为 2121（楼下房间纸条有写）。</li><li>成堆违禁品货款：总值约 $13,000，第一堆在谷仓一楼正中央，其余堆在后方房间里，旁边还有大批弹药、手雷与防弹衣。</li></ul>
-<h2>常见问题（FAQ）</h2>
-<h3>拥抱红浩克 Kyle 的时候血量很残，会被他活活抱死吗？</h3>
-<p>实测拥抱互动只会扣掉一部分生命值，不会把你抱死，放心触发即可。</p>
-<h3>如果我之前已经自己打过 Farm Fix Meth Lab 了，救 Kyle 还有用吗？</h3>
-<p>救 Kyle 最大的好处在于免去高强度枪战并直接送你白拿全屋资产（外加剧情好结局）；若先前没清过这个据点，这一趟净收益稳稳突破两万美元，完爆杀 Kyle 给的五千。</p>
-<h3>第 2 阶段去拿化学品不小心付了 5,000 美元怎么办？</h3>
-<p>付了钱不影响后续触发变异草莓和终局任务，只是前期亏了四千差价；所以提前知道对话选「讨价还价 → 回头付 → 给抵押品」或直接抢车最划算。</p>
-<p>本文转载自Polygon 《Should you kill or spare Kyle in GTA 6?》，原文链接：<a href="https://www.polygon.com/gta-6-kill-or-spare-kyle-mckittrick-hulk/">https://www.polygon.com/gta-6-kill-or-spare-kyle-mckittrick-hulk/</a>。版权归原作者所有，如需删除请联系我们。</p>
-<figure><img alt="妙游社编辑卡片：仙可布（总编）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/xiankebu-card-web.webp"/></figure>]]></description>
-      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261220-1955-05-b1.webp"/>
-    </item>
-    <item>
-      <title>GTA6 Felipe 杀还是放 Bad Driver攻略</title>
-      <link>https://www.kmhgame.com/gta6-felipe-sha-hai-shi-fang-bad-driver-gong-lyue/</link>
-      <guid isPermaLink="true">https://www.kmhgame.com/gta6-felipe-sha-hai-shi-fang-bad-driver-gong-lyue/</guid>
-      <pubDate>Sun, 20 Dec 2026 11:55:10 GMT</pubDate>
-      <category>游戏攻略</category>
-      <description><![CDATA[<p>第 3 章尾声「The Cartel Heist（卡特尔劫案）」里，Raul 雇来的接应司机 Felipe 是全队最不稳的一环——只要抢劫执行得不够完美，这哥们就会丢下你们自己溜之大吉。等进入第 4 章打完「Party Hard」，Andrea 会打来电话让你去清理门户，正式开启「Bad Driver!」支线。</p>
-<p>注意：如果你在第 3 章卡特尔劫案里完美护住赃物袋、Felipe 乖乖准时来接应了，那这条追杀支线压根不会触发。下面说明去哪抓他，以及杀还是放各自能拿什么回报。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261220-1955-04-b1.webp"/></figure>
-
-<h2>一分钟速查表</h2>
-<ul><li>触发前置：第 3 章「The Cartel Heist」中 Felipe 弃你而逃 → 第 4 章完成「Party Hard」后接 Andrea 电话</li><li>追踪位置：Lummox County 东南角 Millport 的 Jacob’s Tavern 酒馆后部台球桌旁</li><li>选择杀掉 Felipe：向 Andrea 复命立得 $20,000 现金，且不影响犯罪档案（但切忌先放过再反手开枪，那样会直接涨「疯子」值）</li><li>选择放过 Felipe：算作「克制」行为，提升「专业（Professional）」犯罪档案；之后他会给你发一辆留下的普通 Declasse ’80 Impaler 位置，卖掉只值 $2,450（非特色名车）</li><li>最终推荐：缺钱直接杀（净赚 2 万）；冲专业犯罪档案选放过</li></ul>
-<h2>去哪找 Felipe 以及怎么活捉听对话</h2>
-<p>接完 Andrea 电话后，地图上会挂出「Find Felipe」可选目标。Karim 追踪到他一次性手机的信号就在 Lummox County 东南角 Millport 的 Jacob’s Tavern 酒馆里。</p>
-<p>推门进酒馆往里走，台球桌旁边那个一见你就尖叫拔腿狂奔的男人就是 Felipe。如果你想在动手前先听听他临阵脱逃的苦衷，别一见面就爆头——可以扑倒他、朝非致命部位打一枪让他停步，或者一路追到一间旧棚屋前，他跑不动了会自动投降让你给个痛快。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261220-1955-04-b2.webp"/></figure>
-<h2>杀掉 vs 放过：收益与档案对照</h2>
-<ul><li>放过他：会被判定为「克制」行为，犯罪档案向「专业」靠拢。Jason 和 Lucia 会敷衍 Andrea 说没找到人。过一阵子 Felipe 会给你发短信报一辆留给你的车的位置——但别抱太大希望，那只是一辆普通的 Declasse ’80 Impaler，既不是特色名车，拉去卖也只给 $2,450。</li><li>杀掉他：干脆利落解决掉并不会拉偏你的犯罪档案，但前提是别玩「先假意放走、转身背后打黑枪」的套路（那样会被算进「疯子」档案）。通知 Andrea 事情办妥后，她会直接打给你 $20,000 赏金。</li></ul>
-<p>算经济账的话，杀掉 Felipe 完胜（20,000 美元对 2,450 美元，而且普通车毫无收藏价值）；唯独正在刻意刷「专业」犯罪档案的玩家，才值得留他一命。</p>
-<h2>常见问题（FAQ）</h2>
-<h3>为什么我打到第 4 章过了 Party Hard，却没接到 Andrea 的电话？</h3>
-<p>说明你在第 3 章「The Cartel Heist」打得很稳，Felipe 并没有丢下你们逃跑，既然他没背叛，自然也就不会出现这条追杀任务。</p>
-<h3>放过 Felipe 送的那辆 Declasse ’80 Impaler 算收集品吗？</h3>
-<p>不算。它只是一台普通量产车，并不计入 WAiNK 特色名车（Standout Vehicles）清单，不影响 100% 收集。</p>
-<h3>在酒馆里直接开枪打死他，也能拿全额 2 万赏金吗？</h3>
-<p>可以，只要确认击杀并向 Andrea 复命就能拿满 2 万美元，不强求先追到棚屋听完对话。</p>
-<p>本文转载自Polygon 《Should you kill or spare Felipe in GTA 6?》，原文链接：<a href="https://www.polygon.com/gta-6-should-you-kill-spare-felipe-bad-driver/">https://www.polygon.com/gta-6-should-you-kill-spare-felipe-bad-driver/</a>。版权归原作者所有，如需删除请联系我们。</p>
-<figure><img alt="妙游社编辑卡片：仙可布（总编）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/xiankebu-card-web.webp"/></figure>]]></description>
-      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261220-1955-04-b1.webp"/>
-    </item>
-    <item>
-      <title>GTA6 Mattia 抉择：帮还是拒、开枪吗</title>
-      <link>https://www.kmhgame.com/gta6-mattia-jue-ze-bang-hai-shi-ju-kai-qiang-ma/</link>
-      <guid isPermaLink="true">https://www.kmhgame.com/gta6-mattia-jue-ze-bang-hai-shi-ju-kai-qiang-ma/</guid>
-      <pubDate>Sun, 20 Dec 2026 11:55:09 GMT</pubDate>
-      <category>游戏攻略</category>
-      <description><![CDATA[<p>Mattia Tauro 是《GTA6》里最让人牙痒痒的角色之一——从第 1 章「Coming Home」露面开始就没少给两位主角添堵。整条主线里，游戏先后三次把和 Mattia 有关的抉择摆到你面前，不仅牵扯他的个人收尾，还会直接左右 Jason 和 Lucia 的犯罪档案倾向。</p>
-<p>以下按第 1 章、第 4 章、第 5 章的时间顺序逐一拆解全部选项与真实后果（含剧透提醒：还没打到第 5 章的话，看完对应章节即可停手）。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261220-1955-03-b1.webp"/></figure>
-
-<h2>一分钟速查表</h2>
-<ul><li>第 1 章「Tourist Trap」：没有真分支，拿不拿包裹都只有唯一剧情结果</li><li>第 4 章「Starting from Zero」：Giorgio 递给你的枪根本没子弹！朝 Mattia 扣扳机偏向「疯子（Psycho）」，朝 Giorgio 开枪毫无影响，全程忍住不开枪偏向「专业（Professional）」</li><li>第 5 章「VC Baby」帮他：4 分钟内偷 Giorgio 超跑送 Mattia 去医院看老婆生孩子，完成后加「专业」犯罪档案值</li><li>第 5 章「VC Baby」拒绝：Mattia 直接从阳台跳下去故意摔断腿，逼 Giorgio 派人把他送进同一家医院，最省事且结果不变</li><li>最终结局归宿：无论帮不帮，Katerina 和孩子都会平安，他之后都会发来报平安短信；若你打出坏结局，字幕还能看到他一家三口在海滩度假</li></ul>
-<h2>第 1 章「Tourist Trap」：能拒绝替他干活吗</h2>
-<p>在这关主线里，Jason 和 Lucia 答应替 Mattia 从储物柜取走一只神秘包裹。很多玩家试过想磨洋工或者故意不拿包裹看有没有隐藏支线，但实测这里属于纯线性主线——无论你怎么操作，最终都只有唯一的任务结果，安心按流程走完即可。</p>
-<h2>第 4 章「Starting from Zero」：开枪还是放过</h2>
-<p>打到第 4 章尾声，Giorgio 会亲手把一把枪递到你手里，明着给你一次崩掉 Mattia 的机会。此时共有三种操作，各自效果如下：</p>
-<ul><li>朝 Mattia 开枪：被判定为「冷酷（Ruthless）」举动，犯罪档案往「疯子（Psycho）」方向偏移。</li><li>调转枪口朝 Giorgio 开枪：没有任何效果，Giorgio 连气都不会生。</li><li>一枪不开（等到 Giorgio 把枪收回去）：被判定为「克制（Restrained）」举动，犯罪档案往「专业（Professional）」方向偏移。</li></ul>
-<p>真相其实是 Giorgio 递过来的手枪压根没装子弹——不管你多想当场送 Mattia 上路，这一关谁都不会死，最多把 Mattia 吓得魂飞魄散。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261220-1955-03-b2.webp"/></figure>
-<h2>第 5 章「VC Baby」：帮他去医院还是拒绝</h2>
-<p>到了第 5 章可以自由探索 Giorgio 的顶层豪宅时，你会撞见慌乱的 Mattia 和 Katerina，触发「VC Baby」任务。两人正忙着向你们道歉，Katerina 突然临盆被 Giorgio 的手下急送医院。被软禁在顶楼的 Mattia 苦苦哀求你帮他溜出去赶去陪产，这里才是真正有玩法差异的岔路口：</p>
-<ul><li>选择帮忙：Lucia 负责引开守卫，你操控 Jason 偷门禁卡并抢走 Giorgio 一辆超跑，载着 Mattia 狂飙赶往医院。只要在 4 分钟倒计时内抵达就算成功，不仅能多体验一段刺激飙车，还会作为善举把你的犯罪档案推向「专业」。临别时 Mattia 会伸手道谢，握不握手不影响后续。如果超时失败，可以重来也可以改选拒绝。</li><li>选择拒绝：想图省事的话拒绝最痛快——Mattia 一咬牙直接翻阳台跳下去故意摔断一条腿，Giorgio 迫于无奈只得把他一并送去医院。你连手都不用动，他照样如愿见到老婆。</li></ul>
-<p>至于 Mattia 的最终下场：不管第 5 章你帮没帮他，事后他都会发短信告诉你 Katerina 母子平安。如果你主线打出了偏悲剧的「坏结局」，制作人名单里甚至会播一段 Mattia 一家三口在海滩惬意晒太阳的过场；打出好结局则不再露面。除了第 4 章拿空枪吓唬他和第 5 章逼他跳楼摔断腿之外，本作确实没有彻底干掉他的办法。</p>
-<h2>常见问题（FAQ）</h2>
-<h3>想把犯罪档案往「专业」堆，这几处怎么选最稳？</h3>
-<p>第 4 章「Starting from Zero」全程忍住不开枪，第 5 章「VC Baby」选择帮忙并在 4 分钟内安全送达医院，两次都能稳定拿到「专业」档案加分。</p>
-<h3>第 5 章帮忙送医超时了，会直接错过任务吗？</h3>
-<p>不会。超过 4 分钟任务失败后会直接退回到做出抉择的那一刻，你可以重新挑战飙车，或者干脆改选拒绝看他跳阳台。</p>
-<h3>第 5 章最后和 Mattia 握不握手有区别吗？</h3>
-<p>没有任何剧情、金钱或结局影响，纯粹按你对他的好恶来选就行。</p>
-<p>本文转载自Polygon 《Should you help Mattia in GTA 6?》，原文链接：<a href="https://www.polygon.com/gta-6-mattia-help-or-refuse-shoot-spare/">https://www.polygon.com/gta-6-mattia-help-or-refuse-shoot-spare/</a>。版权归原作者所有，如需删除请联系我们。</p>
-<figure><img alt="妙游社编辑卡片：仙可布（总编）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/xiankebu-card-web.webp"/></figure>]]></description>
-      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261220-1955-03-b1.webp"/>
-    </item>
-    <item>
-      <title>GTA6 Vice City 南区21辆名车全位置</title>
-      <link>https://www.kmhgame.com/gta6-vice-city-nan-qu-21-liang-ming-che-quan-wei-zhi/</link>
-      <guid isPermaLink="true">https://www.kmhgame.com/gta6-vice-city-nan-qu-21-liang-ming-che-quan-wei-zhi/</guid>
-      <pubDate>Sun, 20 Dec 2026 11:55:08 GMT</pubDate>
-      <category>游戏攻略</category>
-      <description><![CDATA[<p>Vice City 南半城覆盖了国际机场（VCIA）、Downtown 市中心、Tequesta、Salton、Little Cuba、Southside 和 Peacock Bay 等建筑密集区，一共藏着 21 辆特色名车（Standout Vehicles）。这里不仅有停在机库里的复古客机和直升机，还藏着多台顶级超跑与藏在楼顶停机坪的豪华座驾。</p>
-<p>同样只需靠近载具打开手机 WAiNK 扫描即可收录。下面结合两张南区编号分布图，逐辆标清 1–21 号精确位置，并提前帮你避开一处游戏官方描述写错楼名的坑。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261220-1955-02-b1.webp"/></figure>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261220-1955-02-b2.webp"/></figure>
-
-<h2>一分钟速查表</h2>
-<ul><li>覆盖片区与总数：VCIA 国际机场、Little Cuba、Downtown、Tequesta、Salton、Southside 与 Peacock Bay，共 21 辆</li><li>官方描述纠错：#11 Dragonfly Volatus 游戏内文案错写成了 New Quay Plaza，实际在 Leonida Point 大楼顶层停机坪</li><li>任务与彩蛋解锁：#5 Yago’s Elegy 在「Bumper to Bumper」任务自动解锁；#16 Gentrifier Comet 需在 Salton 电话塔顶扔下彩蛋并摧毁旅馆猫砂实验室后才刷出</li><li>版本独占提醒：#19 Tropical Manchez 仅限终极版（Ultimate Edition）玩家获取</li><li>必抢极品载具：#20 Tsunami Zorrusso（全作综合最强防弹超跑）、#8 Nightlight Schafter（无追踪器）都在南区</li></ul>
-<h2>1–11 号：VCIA 机场、Little Cuba 与 Downtown</h2>
-<ul><li>1. Booty Bang Nimbus（Clout Chaser）—— 停在 Vice City 国际机场北侧、紧邻主跑道上方的一座机库内。</li><li>2. Love Fist Shamal（Throwback）—— 同样位于国际机场北侧主跑道上方机库，就在 #1 Booty Bang Nimbus 所在机库东侧。</li><li>3. Love Fist Youga（Throwback）—— 与 #2 同处国际机场北侧主跑道上方偏东的机库内。</li><li>4. Atlantic Volatus（Ultra-Luxe）—— 停在国际机场东侧一座正门上方标着「HSV」的直升机机库内，位置在 Fleeca VCIA 银行西北方。</li><li>5. Yago’s Elegy（Street Racer）—— 无需专门找点，推进任务「Bumper to Bumper」（Jason 与 Yago 飙车桥段）后默认解锁。</li><li>6. Cherry Bomb Chino（Ripped &amp; Shredded）—— 停在 Little Cuba 河东侧的 Saber Shipping Yard 航运堆场抢劫据点内。</li><li>7. Millionaire BMX（Pedal Power）—— 藏在 Little Cuba 发薪日贷款店（Payday Loans）后方车库卷帘门里面。</li><li>8. Nightlight Schafter（Street Racer）—— 停在 Little Cuba 的 Casa Guardia 抢劫点后方，位于 Super Friki Inc. 电子店东北侧（无追踪器）。</li><li>9. Speedy Boomazoom（Leonida Man）—— 位于 Little Cuba 的 NW 3rd Ave 一栋民宅车库内，就在 Yasmani 和 El Rincon Notorio 餐厅拐角处。</li><li>10. Narcos Cavalcade（Clout Chaser）—— 停在 Sahara Arena 体育馆地下停车场最深处角落的「VIP 03」车位。</li><li>11. Dragonfly Volatus（Ultra-Luxe）—— 停在 Leonida Point 大楼顶层停机坪（注意游戏内文字说明写成了 New Quay Plaza，那是写错了）。从 Catalan Blvd 一侧的大楼东门进去，乘电梯直达顶楼即可。</li></ul>
-<h2>12–21 号：Tequesta、Salton、Southside 与 Peacock Bay</h2>
-<ul><li>12. Avalanche Supervolito（Ultra-Luxe）—— 停在 Tequesta 的 Neo Paloma 公寓顶层停机坪上。</li><li>13. Booty FCR 1000（Blinged Up）—— 藏在国际机场东侧、主航站楼东南方向的一间车库内。</li><li>14. Ocean Pearl CB69（Girlypop）—— 一艘亮粉色快艇，停泊在 Tequesta 的 The Oarhouse 门外、Akio Hotel 正对面水域。</li><li>15. Mojito Tempesta（Street Racer）—— 停在 Tequesta Retreat 路上的 Akio Hotel 酒店正门前。</li><li>16. Gentrifier Comet（Ultra-Luxe）—— 刷新条件特殊：需要先在 Salton 一座电话塔顶把彩蛋扔下去，并摧毁旅馆里的猫砂实验室，之后它才会出现在 Salton 汽车旅馆门外。</li><li>17. Bloodbath Phoenix（Ripped &amp; Shredded）—— 停在 Salton 的 Slator Towing Inc. 拖车公司抢劫据点内。</li><li>18. Thicc Esskey（All-Terrain）—— 停在 Southside 的 El Joven Blvd 路上 Ron Stop ‘N’ Snack 便利店车库内，隔壁就是 PTT Youngin$ 违禁品商店抢劫点。</li><li>19. Tropical Manchez（Race Bikes）—— 藏在北 Southside 的 El Joven Blvd 上 PTT Youngin$ 违禁品商店抢劫点内，属于核心高价赃物之一（仅限终极版玩家拥有）。</li><li>20. Tsunami Zorrusso（Street Racer）—— 位于 Peacock Estates 一栋豪宅的车库内（全游戏综合性能最好的防弹超跑）。</li><li>21. Booty Bang Cavalcade（Clout Chaser）—— 停在 Peacock Estates 一栋豪宅的侧面车道旁。</li></ul>
-<h2>常见问题（FAQ）</h2>
-<h3>为什么我去 New Quay Plaza 楼顶找不到 Dragonfly Volatus？</h3>
-<p>这是游戏内载具描述文本的错误，实际位置在 Leonida Point 大楼顶楼停机坪，从 Catalan Blvd 东门搭电梯上去就能看到。</p>
-<h3>进 VCIA 国际机场扫 1–4 号飞机和直升机会吃警星吗？</h3>
-<p>机场停机坪与机库属于安保敏感区域，动作尽量麻利，扫完 WAiNK 立刻溜走，或者提前开快车从外围绕进去。</p>
-<h3>南区 16 号车 Gentrifier Comet 为什么门前一直空的？</h3>
-<p>它不是直接常驻刷新的普通名车，必须先触发电话塔顶扔彩蛋并炸毁对应汽车旅馆里的猫砂实验室，之后才会刷在旅馆外。</p>
-<p>本文转载自Polygon 《All south Vice City standout vehicles in GTA 6》，原文链接：<a href="https://www.polygon.com/gta-6-standout-vehicles-vice-city-south-locations-list-grand-theft-auto/">https://www.polygon.com/gta-6-standout-vehicles-vice-city-south-locations-list-grand-theft-auto/</a>。版权归原作者所有，如需删除请联系我们。</p>
-<figure><img alt="妙游社编辑卡片：仙可布（总编）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/xiankebu-card-web.webp"/></figure>]]></description>
-      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261220-1955-02-768x432.webp"/>
-    </item>
-    <item>
-      <title>GTA6 Vice City 北区21辆名车全位置</title>
-      <link>https://www.kmhgame.com/gta6-vice-city-bei-qu-21-liang-ming-che-quan-wei-zhi/</link>
-      <guid isPermaLink="true">https://www.kmhgame.com/gta6-vice-city-bei-qu-21-liang-ming-che-quan-wei-zhi/</guid>
-      <pubDate>Sun, 20 Dec 2026 11:55:07 GMT</pubDate>
-      <category>游戏攻略</category>
-      <description><![CDATA[<p>以贯穿东西的高速公路为界，《GTA6》里的 Vice City 北区涵盖 Crosstown、Rockridge、Balsero、La Perle、Bayside、Stockyard 和 Decor District 七大片街区，一共藏着 21 辆特色名车（Standout Vehicles），是整张地图里名车密度最高的片区之一。</p>
-<p>收集方法照旧：走到目标车辆旁掏出手机打开 WAiNK 应用扫描即可收录。由于部分点位并非永久常驻，甚至有两辆只在夜间刷出，第一次扑空时不妨换个时间段再回来转一圈。下面配合三张区域编号图，把全部 21 辆车的位置和前置门槛一次列出。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261220-1955-01-b1.webp"/></figure>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261220-1955-01-b2.webp"/></figure>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261220-1955-01-b3.webp"/></figure>
-
-<h2>一分钟速查表</h2>
-<ul><li>覆盖片区与总数：东西高速以北的 Stockyard、Bayside、La Perle、Rockridge、Crosstown、Balsero 与 Decor District，共 21 辆</li><li>会员与支线门槛：#7 Venturas BLVD Elegy 仅限 GTA+ 订阅用户；#8 Vanessa’s Growler 需先在第 3 章解开笔记本密码才能进车库</li><li>切割工具需求：#9 Oubliette Coquette 与 #19 Donk Verus 锁在 Scoop 集装箱内，须先完成第 3 章「Meet the Heders」拿到切割工具</li><li>仅夜间实测刷新：#12 Kinetic Dominator 与 #16 Pop Art Cypher 实测只在夜晚出现</li><li>顺手白嫖极品：#1 Bourbon Windsor（防弹+无追踪器）与 #15 Honeycomb Emerus（全图并列第二快超跑，极速 8.9）都在本区</li></ul>
-<h2>1–11 号：Stockyard、Bayside 与 La Perle</h2>
-<ul><li>1. Bourbon Windsor（Donks）—— 停在 Coral Ave 旁、Dr Froogal 复古店拐角处的 San4San 录音棚抢劫点内（同时自带防弹且无追踪器）。</li><li>2. Sunrise Emperor（Lowriders）—— 停在 Stockyard 的一条小巷里，紧挨着 Chido! 和 Clip &amp; Fade 店铺。</li><li>3. Anarchist Dominator（Ripped &amp; Shredded）—— 位于 Bayside 一座立体停车场顶层，下方是 247 超市，位置在 Perkins Deli 西侧。</li><li>4. Charred Toros（Donks）—— 停在 La Perle 一栋 San4San 帮派屋门外，紧邻消防站（同样无追踪器）。</li><li>5. Blood Fever Sovereign（Hot Rods）—— 藏在 La Perle 消防站后方相连的车库里，靠近 Del Rio Blvd。</li><li>6. DIY Chavos（Leonida Man）—— 停在 La Perle 的 Tyrone 公寓楼外，旁边就是 I-97 公路。</li><li>7. Venturas BLVD Elegy（Street Racer）—— GTA+ 订阅会员专属载具；打开位于 Crosstown、紧邻 Caledonia Blvd 的指定车库后自动归入名下。</li><li>8. Vanessa’s Growler（Girlypop）—— 藏在 Rockridge 一间车库内，必须先在第 3 章破解公寓笔记本密码才会解锁进入权限。</li><li>9. Oubliette Coquette（Retro）—— 锁在 La Perle 的 Scoop 集装箱里，位置在 NW 11th St 的 Aunt Zola’s Soul Food 餐馆旁。须完成第 3 章「Meet the Heders」获得切割工具。</li><li>10. Peppermint Stanier（Donks）—— 停在南 La Perle 的 Meli Melo 迷你超市门外，距离 Del Rio Blvd 西侧的 Palmis Liquor 酒行只隔一间铺面。</li><li>11. Pink Gin Tulip（Donks）—— 位于西南 La Perle 的 Janjak’s Garage（San4San 抢劫据点），就在 Del Rio Blvd 与 NW 11th St 路口、Chez Lovelie 餐厅隔壁。</li></ul>
-<h2>12–21 号：Rockridge、Crosstown 与 Balsero</h2>
-<ul><li>12. Kinetic Dominator（Street Racer）—— 停在 Rockridge 的 Rialto Cswy 路边 Synergy Plaza 立体停车库内；实测仅在夜间刷新。</li><li>13. Bareback Cypher（Street Racer）—— 停在 Crosstown 的 Thicket Ln 尽头一栋小楼外，就在 XYZ Market 正北方。</li><li>14. Lipgloss Vitello（Girlypop）—— 停在 Crosstown 的 Dolos Exotic Car Rental 豪车租赁行（NW 9th St 与 North Vice Ave 路口，紧邻 Down Town Pawn 当铺）。</li><li>15. Honeycomb Emerus（Ultra-Luxe）—— 与 #14 在同一处点位（Crosstown 的 Dolos Exotic Car Rental 豪车租赁行），速度高达 8.9。</li><li>16. Pop Art Cypher（Fine Art）—— 停在 Panos Plaza 停车场，也就是 Catalan Blvd 旁容纳 Future Leonida Art Museum 艺术馆的那栋大楼外；实测仅夜间刷新。</li><li>17. Emilio’s Lectro（Race Bikes）—— 藏在 Rockridge 的 NW 8th St 上 Emilio’s Auto Center 汽修中心车库内，正对 Dorado Pawn Shop 东侧。</li><li>18. Blue Silk Walton（Donks）—— 停在北 Rockridge 地铁站旁的一处停车场，位于 Janjak’s Garage 西侧、Del Rio Blvd 北侧。</li><li>19. Donk Verus（Leonida Man）—— 锁在 NW 4th Ave 水边一处废车场的 Scoop 集装箱里，需要第 3 章「Meet the Heders」解锁的切割工具。</li><li>20. Cultist Nightblade（Chopper）—— 停在南 Balsero 一座仓库的卷帘门旁，紧靠 SR-25 公路，与 Pay ‘N’ Spray 喷漆店隔街相望。</li><li>21. Gunrunner Kamacho（All-Terrain）—— 停在 Balsero 的 NW 27th St 上 Leonida Carrier Warehouse 抢劫据点仓库内。</li></ul>
-<h2>常见问题（FAQ）</h2>
-<h3>白天去 Synergy Plaza 和 Panos Plaza 没见到车是怎么回事？</h3>
-<p>#12 Kinetic Dominator 和 #16 Pop Art Cypher 经实测只在夜晚出现，白天过去车位会是空的，把时间切到夜间再来扫描即可。</p>
-<h3>第 8 号车 Vanessa’s Growler 进不去车库怎么办？</h3>
-<p>这辆车和第 3 章公寓笔记本密码彩蛋绑定，必须先完成对应笔记本解密步骤解锁车库，且注意该车库在打完第 3 章卡特尔劫案后会错过，建议第 3 章内尽早拿到。</p>
-<h3>北区哪几辆车最值得顺路收进个人车库？</h3>
-<p>#15 Honeycomb Emerus 极速 8.9 排进全图前三；#1 Bourbon Windsor 则是全游戏仅有的四辆防弹车之一且不带追踪器，都非常实用。</p>
-<p>本文转载自Polygon 《All north Vice City standout vehicles in GTA 6》，原文链接：<a href="https://www.polygon.com/gta-6-standout-vehicles-vice-city-north-locations-list-grand-theft-auto/">https://www.polygon.com/gta-6-standout-vehicles-vice-city-north-locations-list-grand-theft-auto/</a>。版权归原作者所有，如需删除请联系我们。</p>
-<figure><img alt="妙游社编辑卡片：仙可布（总编）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/xiankebu-card-web.webp"/></figure>]]></description>
-      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261220-1955-01-768x432.webp"/>
-    </item>
-    <item>
-      <title>GTA6 通关后还能玩什么 解锁与回档机制</title>
-      <link>https://www.kmhgame.com/gta6-tong-guan-hou-hai-neng-wan-shen-me-jie-suo-yu-hui-dang/</link>
-      <guid isPermaLink="true">https://www.kmhgame.com/gta6-tong-guan-hou-hai-neng-wan-shen-me-jie-suo-yu-hui-dang/</guid>
-      <pubDate>Sun, 20 Dec 2026 11:48:18 GMT</pubDate>
-      <category>游戏攻略</category>
-      <description><![CDATA[<p>打通《GTA6》最终章「The End of the Road」看完字幕后，很多玩家第一反应是愣一下：怎么画面一转，Jason 和 Lucia 又站回进 Abe 办公室之前了？这是 Rockstar 为兼容本作多达 14 种不同结局分支而设计的通关后回退机制。</p>
-<p>通关后到底解锁了哪些新功能、有哪些限制会坑到想刷多结局和白金的玩家？下面把 4 项核心变化与防坑提醒一次讲清。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261220-1948-09-b1.webp"/></figure>
-
-<h2>一分钟速查表</h2>
-<ul><li>自动回档机制：通关后存档自动回到进 Abe 办公室前的节点，无法在「The End of the Road」结局后的时间线继续自由漫游</li><li>关系等级锁定（关键坑点）：通关回档后，Jason 与 Lucia 的恋爱关系等级会被彻底锁死；想靠改关系刷其他结局，只能读见 Abe 之前的旧手动存档</li><li>新增作弊码菜单：通关后正式开放作弊码列表（部分作弊码仍需完成对应挑战才显示按键）；启用作弊会禁用奖杯与存档，玩前务必手动存档</li><li>100% 完成度追踪：存档百分比从「主线进度」切换为「全游戏总完成度」，可在统计菜单查看距离 100% 和白金奖杯还差哪些细项</li></ul>
-<h2>1. 自动回退到见 Abe 之前</h2>
-<p>因为《GTA6》的结局分支变动极大（涉及不同角色生死、脱逃与资产归属），游戏并没有制作「结局之后」的统一开放世界。通关结算完毕后，系统会把时间倒回 Jason 和 Lucia 踏进 Abe 办公室之前的那一刻，让你能继续在里奥尼达补完漏掉的支线任务、收集品、名车和彩蛋。</p>
-<h2>2. 双主角关系等级会被锁死</h2>
-<p>这是通关后最容易踩的一颗雷：回到 Abe 办公室外之后，Jason 和 Lucia 当前的恋爱关系等级（Relationship Level）会直接锁定，无法再通过约会、同伙抢劫或互动继续升降。</p>
-<p>由于关系等级直接决定终局能触发哪几条结局线，如果你打算一档看遍不同结局，绝对不能只靠通关自动回档——必须在进 Abe 办公室前的更早节点（甚至第 4–5 章关键分支前）单独留好手动存档槽，需要改关系时读旧档重新培养。</p>
-<h2>3. 正式解锁作弊码菜单</h2>
-<p>作弊码菜单（Cheats Menu）是本作通关后少有的硬核新解锁项。打开后可以直接查看已解锁作弊码对应的手柄按键组合，不必再去网上死记硬背。不过并非所有作弊码都会一上来全亮，其中一部分仍需要你完成游戏内的特定挑战才会显示输入方式。</p>
-<p>切记一条老规矩：只要激活了任意一条作弊码，当前游玩的奖杯/成就解锁以及存档功能都会立即禁用。想开作弊码上街狂欢之前，先老老实实手动存个档，玩爽了再读档恢复正常进度。</p>
-<h2>4. 100% 完成度与白金追踪器</h2>
-<p>主线全清之后，存档界面显示的百分比会从原本的「剧情进度」正式切换为「游戏总完成度」。此时打开菜单里的 Stats（统计）页面，就能看到清晰的逐项清单，准确核对自己距离 100% 完成度和白金奖杯还缺哪几类任务、收集品或随机事件，查漏补缺比主线期间方便得多。</p>
-<h2>常见问题（FAQ）</h2>
-<h3>通关后有没有二周目（New Game Plus）继承金钱装备？</h3>
-<p>没有常规意义上的继承二周目。通关后是直接回退到进 Abe 办公室之前，保留你已有的全部资产、武器和车库，方便继续自由探索冲 100%。</p>
-<h3>通关回档后怎么还能触发别的结局？</h3>
-<p>只要不需要改动双主角关系等级的结局分支，可以直接重进 Abe 办公室打终局做不同选择；但涉及更高或更低关系门槛的结局，因为关系等级已锁，必须读取更早期的手动存档重新调整。</p>
-<h3>开了作弊码之后忘记存新档，会把原存档弄废吗？</h3>
-<p>开启作弊后会直接禁用保存功能，所以不会覆盖你之前的正常存档；但也意味着你在开作弊期间做的一切进度都不会被记下来，玩完直接读档即可恢复拿奖杯资格。</p>
-<p>本文转载自Game8 《All Post Game Content》，原文链接：<a href="https://game8.co/games/GTA-6/archives/639759">https://game8.co/games/GTA-6/archives/639759</a>。版权归原作者所有，如需删除请联系我们。</p>
-<figure><img alt="妙游社编辑卡片：仙可布（总编）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/xiankebu-card-web.webp"/></figure>]]></description>
-      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261220-1948-09-b1.webp"/>
     </item>
   </channel>
 </rss>
