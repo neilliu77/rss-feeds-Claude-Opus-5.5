@@ -6,7 +6,7 @@
   "error": null,
   "items": 21,
   "newest": "2026-12-16T16:00:00Z",
-  "checked_at": "2026-12-24T11:41:41Z"
+  "checked_at": "2026-12-24T18:56:12Z"
  },
  {
   "id": "lol-dev",
@@ -15,7 +15,7 @@
   "error": null,
   "items": 24,
   "newest": "2026-12-18T16:00:00Z",
-  "checked_at": "2026-12-24T11:41:41Z"
+  "checked_at": "2026-12-24T18:56:12Z"
  },
  {
   "id": "gameres-25",
@@ -24,7 +24,7 @@
   "error": null,
   "items": 30,
   "newest": "2026-12-20T00:11:00Z",
-  "checked_at": "2026-12-24T11:41:41Z"
+  "checked_at": "2026-12-24T18:56:12Z"
  },
  {
   "id": "thepaper-tag-1909025",
@@ -33,7 +33,7 @@
   "error": null,
   "items": 10,
   "newest": "2026-08-22T03:48:13Z",
-  "checked_at": "2026-12-24T11:41:41Z"
+  "checked_at": "2026-12-24T18:56:12Z"
  },
  {
   "id": "kmhgame",
@@ -42,16 +42,16 @@
   "error": null,
   "items": 30,
   "newest": "2026-12-24T07:08:14Z",
-  "checked_at": "2026-12-24T11:41:41Z"
+  "checked_at": "2026-12-24T18:56:12Z"
  },
  {
   "id": "jamesclear-3-2-1",
   "title": "James Clear · 3-2-1 Newsletter",
   "ok": true,
   "error": null,
-  "items": 23,
-  "newest": "2026-12-17T14:00:00Z",
-  "checked_at": "2026-12-24T11:41:41Z"
+  "items": 24,
+  "newest": "2026-12-24T14:00:00Z",
+  "checked_at": "2026-12-24T18:56:12Z"
  },
  {
   "id": "gamersky-review",
@@ -60,6 +60,6 @@
   "error": null,
   "items": 30,
   "newest": "2026-12-17T14:00:00Z",
-  "checked_at": "2026-12-24T11:41:41Z"
+  "checked_at": "2026-12-24T18:56:12Z"
  }
 ]
