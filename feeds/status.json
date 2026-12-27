@@ -6,7 +6,7 @@
   "error": null,
   "items": 21,
   "newest": "2026-12-16T16:00:00Z",
-  "checked_at": "2026-12-27T05:59:35Z"
+  "checked_at": "2026-12-27T13:37:22Z"
  },
  {
   "id": "lol-dev",
@@ -15,7 +15,7 @@
   "error": null,
   "items": 24,
   "newest": "2026-12-18T16:00:00Z",
-  "checked_at": "2026-12-27T05:59:35Z"
+  "checked_at": "2026-12-27T13:37:22Z"
  },
  {
   "id": "gameres-25",
@@ -24,7 +24,7 @@
   "error": null,
   "items": 30,
   "newest": "2026-12-20T00:11:00Z",
-  "checked_at": "2026-12-27T05:59:35Z"
+  "checked_at": "2026-12-27T13:37:22Z"
  },
  {
   "id": "thepaper-tag-1909025",
@@ -33,7 +33,7 @@
   "error": null,
   "items": 10,
   "newest": "2026-08-22T03:48:13Z",
-  "checked_at": "2026-12-27T05:59:35Z"
+  "checked_at": "2026-12-27T13:37:22Z"
  },
  {
   "id": "kmhgame",
@@ -41,17 +41,17 @@
   "ok": true,
   "error": null,
   "items": 30,
-  "newest": "2026-12-26T07:10:06Z",
-  "checked_at": "2026-12-27T05:59:35Z"
+  "newest": "2026-12-27T07:07:22Z",
+  "checked_at": "2026-12-27T13:37:22Z"
  },
  {
   "id": "jamesclear-3-2-1",
   "title": "James Clear · 3-2-1 Newsletter",
-  "ok": false,
-  "error": "list: FetchError: HTTP 500 for https://jamesclear.com/3-2-1",
+  "ok": true,
+  "error": null,
   "items": 24,
   "newest": "2026-12-24T14:00:00Z",
-  "checked_at": "2026-12-27T05:59:35Z"
+  "checked_at": "2026-12-27T13:37:22Z"
  },
  {
   "id": "gamersky-review",
@@ -60,6 +60,6 @@
   "error": null,
   "items": 30,
   "newest": "2026-12-17T14:00:00Z",
-  "checked_at": "2026-12-27T05:59:35Z"
+  "checked_at": "2026-12-27T13:37:22Z"
  }
 ]

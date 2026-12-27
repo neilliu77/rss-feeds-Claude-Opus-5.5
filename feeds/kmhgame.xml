@@ -8,7 +8,93 @@
     <atom:link href="https://raw.githubusercontent.com/neilliu77/rss-feeds-Claude-Opus-5.5/main/feeds/kmhgame.xml" rel="self" type="application/rss+xml"/>
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub"/>
     <generator>rssgen (GitHub Actions)</generator>
-    <lastBuildDate>Sat, 26 Dec 2026 07:10:06 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 07:07:22 GMT</lastBuildDate>
+    <item>
+      <title>华为鸿蒙PC开放侧载：光环与魔兽3上线开源网站</title>
+      <link>https://www.kmhgame.com/hua-wei-hong-meng-pc-kai-fang-ce-zai-guang-huan-yu-mo-shou/</link>
+      <guid isPermaLink="true">https://www.kmhgame.com/hua-wei-hong-meng-pc-kai-fang-ce-zai-guang-huan-yu-mo-shou/</guid>
+      <pubDate>Sun, 27 Dec 2026 07:07:22 GMT</pubDate>
+      <category>游戏产业</category>
+      <category>游戏热点</category>
+      <description><![CDATA[<p>12 月 27 日，IT之家披露了一批鸿蒙 PC 生态的新进展：华为陆续向 MateBook Pro、MateBook Fold 非凡大师、MateBook 14 鸿蒙版及 MateBook Pro S 等电脑推送了 HarmonyOS 7.0.0.136SP7 升级，正式放开非应用市场应用的本地侧载。同一时间，鸿蒙 PC 开源软件网站也挂出了第一批经典 PC 游戏移植包，《光环：战役进化》《英雄无敌 3》《魔兽争霸 3》《暗黑 1》《暗黑 2》赫然在列。</p>
+<p>这等于把 11 月 5 日 2026 鸿蒙办公产业峰会上华为终端 BG 平板与 PC 产品线总裁朱懂东定下的“年内支持侧载”承诺兑现了。对于游戏和工具生态还处于早期爬坡阶段的鸿蒙桌面来说，社区移植通道终于有了一个能落地的口子。</p>
+
+<h2>开放侧载不等于直接跑 .exe，门槛卡在认证和签名</h2>
+<p>看到《魔兽争霸 3》和《光环》出现在开源软件网站上，不少玩家的第一反应是鸿蒙 PC 终于能像 Windows 那样随便下载安装包双击运行了。从实际系统规则看，这次开放走的路线其实更接近苹果 macOS 的 Gatekeeper 机制。</p>
+<p>用户在升级系统并将应用市场更新到最新版后，需要在“设置 &gt; 隐私和安全 &gt; 高级”里手动打开“允许来自非应用市场的应用”开关，安装前系统会执行安全扫描。但开放的对象依然是专为鸿蒙电脑开发的 .app 格式应用，并不意味着直接兼容 Windows 的 .exe 程序。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/cn-20261227-03-b1.webp"/></figure>
+<p>按照华为 HarmonyOS 开发者文档说明，不走应用市场分发的本地应用，必须使用华为官方颁发的 Developer ID 证书签名才能在鸿蒙 PC 上正常运行。这套证书目前采用受限开放策略，开发者要完成实名认证并通过审核后才能申请，每个开发者账号最多创建 5 个，还要提供包名、业务场景和未上架应用市场的声明。换句话说，侧载把“官方商店外分发”的闸门抬高了一档，但签名实名和包体安全依然掐在华为手里。</p>
+<h2>首批上架都是开源移植版，先解“有没有”的渴</h2>
+<p>回头看开源软件网站这次上架的游戏清单，选品逻辑就很清楚了。无论是《光环：战役进化》《魔兽争霸 3》，还是《英雄无敌 3》《暗黑 1》《暗黑 2》，再加上页面里同批列出的《植物大战僵尸》移植版等作品，全都是基于 GPL、LGPL 或 MIT 等开源协议在社区长年维护的复刻或引擎重制项目。</p>
+<p>这类项目的共同点是源代码公开、早年跨平台积累深，社区开发者可以把开源引擎编译适配成鸿蒙 PC 原生包体再通过签名分发，玩家通常还需要自行准备正版原版资源文件才能跑通。靠这一批怀旧名作打头阵，确实能让手头已经用上鸿蒙笔记本的用户先解决“下班想打两局老游戏”的问题，但距离主流商业新作与跨平台客户端原生登陆，中间还隔着引擎工具链和发行商适配成本那道坎。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/cn-20261227-03-b2.webp"/></figure>
+<h2>130 万台还不够大厂动心，500 万台才是分水岭</h2>
+<p>巧合的是，就在同一天（12 月 27 日），华为董事、终端 BG CEO 何刚在《长谈》节目里也把鸿蒙 PC 的底细说得很直白。他坦言鸿蒙手机的应用体验已经达到消费者期望的八九成水平，但 PC 端差距还蛮大，不少应用仍在开发，近期消费者反馈功能欠缺的问题单也不少。</p>
+<p>何刚同时给出了一组硬指标：鸿蒙 PC 目前累计发货量大约在 130 万台上下，而11 月 5 日峰会现场披露的独立应用数量为 21000 多款。在他看来，一百多万的桌面用户基数依然太小，起码要做到 500 万台以上，PC 生态才有可能跑出跟手机端几千万、上亿设备接近的正循环。</p>
+<p>把“开放侧载”和“500 万台预期”放在一起看，这次动作的意图就很务实了。在大厂商业游戏短期内还不愿把预算砸进移植的阶段，先借着 Developer ID 侧载和开源社区把经典老游戏、行业工具与极客软件拉进桌面生态，先把现有一百多万台设备的日常可玩性和可用性垫起来，再去熬那个 500 万台的装机门槛。</p>
+<p>本文为妙游社原创报道，系统版本号、侧载安全机制与发货量数据核对自华为开发者文档及以下 IT之家公开报道。</p>
+<ul><li><a href="https://www.ithome.com/1/048/110.htm">IT之家：华为鸿蒙 PC 开放侧载，《光环：战役进化》《魔兽争霸 3》等经典游戏上线开源软件网站</a></li><li><a href="https://www.ithome.com/1/048/101.htm">IT之家：华为何刚称 PC 体验过关是鸿蒙下个里程碑，预期发货超 500 万台才能达到相对手机几千万、上亿水平</a></li><li><a href="https://www.ithome.com/1/022/741.htm">IT之家：华为鸿蒙电脑官宣年内支持侧载，开放本地安装应用</a></li></ul>
+<figure><img alt="妙游社编辑卡片：仙可布（总编）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/xiankebu-card-web.webp"/></figure>]]></description>
+      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/cn-20261227-03-768x432.webp"/>
+    </item>
+    <item>
+      <title>《执柄：帝业春秋》曝光海战线：能打到美洲立藩</title>
+      <link>https://www.kmhgame.com/zhi-bing-di-ye-chun-qiu-pu-guang-hai-zhan-xian-neng-da-dao/</link>
+      <guid isPermaLink="true">https://www.kmhgame.com/zhi-bing-di-ye-chun-qiu-pu-guang-hai-zhan-xian-neng-da-dao/</guid>
+      <pubDate>Sun, 27 Dec 2026 07:07:21 GMT</pubDate>
+      <category>游戏热点</category>
+      <category>游戏设计</category>
+      <description><![CDATA[<p>“贼巢在海上，我朝无水师，纵收复城池，亦不能追亡逐北。”12 月 26 日，即将在 2027 年 1 月登陆 Steam 的国产历史模拟独游《执柄：帝业春秋》，在机核发了一篇长开发日志，用兵部大臣的这句开局台词，直接摊开了游戏里藏得最深的一整条大航海与海战长线。</p>
+<p>这款由 Bakuteh Games 独立开发并发行的新作，以明朝为蓝本做开放式王朝模拟。玩家可以从少年、壮年或暮年三段序幕切入，平时在朝堂廷辩、批奏折、处理宗室权臣博弈，还要管一座住着一百多位自主生活百姓的小城“古狮县”。出海原本只是可选支线，但开发组把它做成了一条能横跨好几代皇帝的完整系统。</p>
+
+<h2>从巢湖老船匠起步，打一场带内鬼的靖海谍战</h2>
+<p>游戏开局前几代最憋屈的体验往往来自东南沿海。陆上接壤的邻国可以大军出关平推，隔着海的岛国和海寇却随时能渡海劫掠府库，等玩家平乱收城后又扬帆退回海上。想造自己的水师，还得先靠微服私访去江淮湖边找祖上出自巢湖水师的虚构老船匠廖老舵，几番诚意相请（甚至可能跨越一位皇帝的任期），才能拿到《水师建设纲要》，组建以本朝国号命名的大魏水师等舰队。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/cn-20261227-02-b1.webp"/></figure>
+<p>水师下水后，游戏里每场海战都可以在沙盘上直接观战：己方的楼船、广船和沙船列阵出战，对面可能是日本安宅船，也可能是朝鲜龟船或西洋盖伦船，炮火、鸟铳与火箭打到近距离会进入接舷肉搏，远征船队也得扛台风风险。而真正难缠的对手是海寇首领“五峰船主”王直。开发组直接把“真倭不过十之三”的史料做进了势力构成里，王直手下混着汉人、日本浪人、朝鲜逃吏和卖炮的葡萄牙商人，各有盘算。</p>
+<p>追剿这条线几乎被做成了谍战剧。玩家要顺着舟山群岛、台湾海峡一路向东洋排查贼巢，常会撞见目标早一步转移甚至友军战船阵前倒戈。真把王直抓住后，摆在皇帝面前的只有两个选项：斩首正法会让余众散成乱局，招安则能接管他的钱财、船队和航路，条件是你得敢重用他。这个决定会直接改变往后几十年的海上格局。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/cn-20261227-02-b2.webp"/></figure>
+<h2>拨开《坤舆万国全图》迷雾，还能去美洲抢地盘立藩</h2>
+<p>打通近海只是前半段。展开世界海图后，除了本朝沿海和周边邻居，其余海域全盖在战争迷雾里。玩家派出官员领航远洋，有时半年一年才带回一个新地名，也有船队一去不回。地图上从南洋香料群岛、东非港口一路延展到欧逻巴商埠和美洲新大陆，地名统一采用明人习惯的佛郎机、以西把尼亚、和兰与墨瓦蜡泥加，鼠标悬停才会提示现代地名。</p>
+<p>海上的竞争也不止天朝一家。当玩家往南洋设商馆织航线时，佛郎机、和兰与英吉利船队已经开始挤占势力；船队横渡太平洋抵达美洲时，以西把尼亚（西班牙）往往已经先到一步，双方得比谁先扎根立国，慢一步就只剩做生意的份，抢先在美洲建立奉本朝正朔的藩国甚至被做进了 Steam 成就“墨国藩王”。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/cn-20261227-02-b3.webp"/></figure>
+<h2>哪怕京师失守，还能切到海外“前朝遗藩”北伐复国</h2>
+<p>整篇日志里最抓模拟玩家的一招，落在“改朝换代”之后。在海外立藩时，玩家可以派功臣赐国姓出镇，也可以派无缘东宫的皇子或远嫁公主做一国之君，几代传承后海外会自然长出一张本朝家谱。</p>
+<p>一旦中原发生义军破城或权臣篡位，海外藩国会全部拒绝承认新朝，转为“前朝遗藩”。这时玩家手里还有第二条路：不当新朝皇帝，直接接管海外宗亲藩王的身份，招兵筹钱、串联散落各地的兄弟之邦，再渡海北伐打回中原。如果第一代藩王老死在异乡，还能顺着家谱里的皇子、公主或赐姓老臣接过旗帜继续打。</p>
+<p>根据 Steam 页面信息，《执柄：帝业春秋》支持简繁中文与纯鼠标操作，无 QTE 也不吃独显，最低仅需 4GB 内存和核显即可运行，计划 2027 年 1 月正式发售。Bakuteh Games 也提前列出了发售后的更新清单：第一季先补神秘铁钱来客、徐海与王翠翘剧情，后续还会陆续加上郑成功线、陈东线、东印度公司以及调查民间怪事的“志怪录”剧本。</p>
+<p>本文为妙游社原创报道，海战机制、开发规划与系统规格核对自机核开发者日志及 Steam 官方商店页。</p>
+<ul><li><a href="https://www.gcores.com/articles/224036">机核 GCORES：从巢湖到新大陆：《执柄：帝业春秋》的大航海时代</a></li><li><a href="https://store.steampowered.com/app/5677930/">Steam 商店页：《执柄：帝业春秋》（Reins of Heaven）</a></li></ul>
+<figure><img alt="妙游社编辑卡片：仙可布（总编）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/xiankebu-card-web.webp"/></figure>]]></description>
+      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/cn-20261227-02-768x432.webp"/>
+    </item>
+    <item>
+      <title>《明末2》砸1.66亿立项：买断IP后505再找夏思源</title>
+      <link>https://www.kmhgame.com/ming-mo-2-za-1-66-yi-li-xiang-mai-duan-ip-hou-505-zai-zhao/</link>
+      <guid isPermaLink="true">https://www.kmhgame.com/ming-mo-2-za-1-66-yi-li-xiang-mai-duan-ip-hou-505-zai-zhao/</guid>
+      <pubDate>Sun, 27 Dec 2026 07:07:20 GMT</pubDate>
+      <category>游戏产业</category>
+      <category>行业杂谈</category>
+      <description><![CDATA[<p>12 月下旬，《明末：渊虚之羽》官方账号连续发了两条过节动态。先是在冬至日抽送标准版激活码，24 日又发了节日祝福，祝愿冒险者休整之后再回到蜀地迎接后续冒险。12 月 26 日，游民星空等媒体借着这波动作，把续作的立项和资金盘子又拎出来盘了一遍。</p>
+<p>把时间线拉回到今年年初至今，国产单机圈很少有一款作品在商业和人事上兜过这么大一个圈子。初代发售后毁誉参半，原团队走散，IP 被海外发行商整体买断，最后发行商又带着 2150 万欧元（约合人民币 1.66 亿元）的初始预算，找回了离开原公司的初代制作人重开一局。</p>
+
+<h2>从团队散伙到 3200 万买断，发行商把 IP 攥在了自己手里</h2>
+<p>《明末：渊虚之羽》最初由成都灵泽科技开发、505 Games 负责全球发行，2025 年 7 月 23 日正式登陆 Steam 与主机平台。上线后，游戏的市场表现和玩家口碑出现了明显撕裂。商业账面上，作品发售前八个月全球累计收入超过 3000 万欧元，到一周年节点官方披露全球玩家总量突破 500 万，目前在 Steam 冬季特卖期间仍维持 7 折、173.60 元的促销热度。</p>
+<p>但发售初期的优化问题、部分剧情编排与宣发节奏曾引发大面积差评，开发组后来连续推送多轮补丁才把 Steam 当日好评率逐步拉回 50% 以上。风波余震延续到今年，原制作人夏思源在 2026 年 1 月先在成都注册成立了新公司“成都递归海豚科技有限公司”，随后在 4 月正式离开灵泽科技，原班开发团队也随之解散。</p>
+<p>团队散了，IP 却没跟着停摆。2026 年 4 月 27 日，505 Games 母公司 Digital Bros 发布公告，确认以约 3200 万元人民币（约合 400 万欧元）的价格，从灵泽科技手中全资收购《明末：渊虚之羽》的全部知识产权。对国内大型单机项目而言，把完整 IP 一次性卖断给海外发行方并彻底退出后续版税分成，在过去几年并不多见。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/cn-20261227-01-b1.webp"/></figure>
+<h2>1.66 亿初始投资重回夏思源，发行和开发换了新分工</h2>
+<p>买断 IP 三个月后，真正的后手才浮出水面。2026 年 7 月 29 日，505 Games 与夏思源新创立的成都递归海豚联合宣布达成合作，正式立项开发《明末》系列续作（“无常”系列新篇章）。</p>
+<p>按照 Digital Bros 披露的合作框架，这次双方把权责切得很干脆：Digital Bros 拥有完整 IP 产权，并为续作开出 2150 万欧元（约 1.66 亿元人民币）的初始开发投资，继续由 505 Games 负责全球独家发行；创意和研发主导权交给夏思源带领的递归海豚，Digital Bros 同时还在成都设立了全资子公司用于本地协同。</p>
+<p>这笔交易相当于跳过了一代公司股权与历史遗留纠纷，由海外发行商出钱、出产权底座，直接把核心主创拉回牌桌重新搭班子。按单机项目体量来算，1.66 亿元的初始预算已经足够支撑一轮规模更大的动作 RPG 研发周期，也能让新工作室从一开始就绕开不少早期资金紧巴巴的掣肘。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/cn-20261227-01-b2.webp"/></figure>
+<h2>钱到位了，玩家还在等实机和改进清单</h2>
+<p>从 12 月下旬官方连发冬至与节日文案的动向来看，运营侧明显想在续作筹备期维持住社区温度。不过游民星空在 12 月 26 日的报道中也明确提到，目前《明末2》仍处于早期筹备阶段，核心玩法改动、剧情时间线和发售窗口一律没有公布。</p>
+<p>玩家评论区的态度也分得很清楚。一部分人觉得有钱有发行商兜底，至少蜀地动作这条线没断，希望续作能把武器流派手感、Boss 战节奏和剧情叙事补齐；另一部分谨慎的玩家则直接提醒，新团队磨合与项目管理才是初代栽跟头的地方，早期立项和 1.66 亿数字本身并不能自动换来好口碑。</p>
+<p>买断 IP 再重投原主创，505 Games 在商业上把风险和主导权都握在了自己手里。接下来玩家愿不愿意再给一次机会，还得等递归海豚真正拿出首支实机演示来说话。</p>
+<p>本文为妙游社原创编译报道，项目投资金额、IP 交易时间线与近期动态核对自公开商业披露、Steam 商店页及以下媒体报道。</p>
+<ul><li><a href="https://www.gamersky.com/news/202612/2280432.shtml">游民星空：《明末2》投1.66亿立项开发！续作能逆转口碑吗</a></li><li><a href="https://www.gamersky.com/news/202612/2279326.shtml">游民星空：《明末》官方期待玩家回归！《明末2》已经立项开发</a></li><li><a href="https://store.steampowered.com/app/2277560/">Steam 商店页：《明末：渊虚之羽》</a></li></ul>
+<figure><img alt="妙游社编辑卡片：仙可布（总编）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/xiankebu-card-web.webp"/></figure>]]></description>
+      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/cn-20261227-01-768x432.webp"/>
+    </item>
     <item>
       <title>腾讯《虚环》二测开服先炸服，V圈“神游”能出圈吗</title>
       <link>https://www.kmhgame.com/teng-xun-xu-huan-er-ce-kai-fu-xian-zha-fu-v-quan-shen-you/</link>
@@ -902,94 +988,6 @@
 <ul><li><a href="https://store.steampowered.com/app/1942280/Brotato/">Steam 官方公告：Brotato《A word about the Workshop》（2026 年 12 月 23 日）</a></li><li><a href="https://www.pcgamer.com/software/ai/brotato-suspends-steam-workshop-support-because-of-malicious-mods-being-made-with-ai-we-feared-for-the-safety-of-brotato-modded-players/">PC Gamer：Brotato suspends Steam Workshop support because of malicious mods being made with AI</a></li><li><a href="https://store.steampowered.com/app/1118200/People_Playground/">Steam 商店：《People Playground》（人类游乐场）官方页面</a></li><li><a href="https://store.steampowered.com/app/1599600/PlateUp/">Steam 商店：《PlateUp!》（速速上菜）官方页面</a></li></ul>
 <figure><img alt="妙游社编辑卡片：仙可布（总编）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/xiankebu-card-web.webp"/></figure>]]></description>
       <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261224-0846-01-768x432.webp"/>
-    </item>
-    <item>
-      <title>米哈游新作定名《雨之城》，巡警纱雪中配Vlog首曝</title>
-      <link>https://www.kmhgame.com/mi-ha-you-xin-zuo-ding-ming-yu-zhi-cheng-xun-jing-sha-xue/</link>
-      <guid isPermaLink="true">https://www.kmhgame.com/mi-ha-you-xin-zuo-ding-ming-yu-zhi-cheng-xun-jing-sha-xue/</guid>
-      <pubDate>Wed, 23 Dec 2026 07:12:12 GMT</pubDate>
-      <category>游戏产业</category>
-      <category>游戏热点</category>
-      <description><![CDATA[<p>叫了一年多英文代号《Varsapura》的米哈游 UE5 写实都市新作，今天终于有了正式中文名：《雨之城》。</p>
-<p>12 月 22 日前后，该项目在国内各主流平台的官方认证账号陆续将名称统一改为《雨之城》。12 月 23 日中午，官方在 B 站等渠道放出了定名后的首支视频——《（临时标题）纱雪的一天》，上线一小时内 B 站播放量即突破 15 万，米哈游旗下多款游戏官号也在评论区集体以“捡到了纱雪的手机”接梗刷屏。</p>
-
-<h2>不打架改拍街头探店，甜品店员以为来查许可证</h2>
-<p>跟此前冷峻悬疑的战斗演示不同，这支角色短片走了完全相反的轻喜剧路线，而且全程配备了中文配音。</p>
-<p>视频主角“纱雪”是控制局（SEAL）阴影巡逻队的巡警，也是玩家在早期剧情里就会认识的搭档。片中她正经八百列了一张生活专栏拍摄计划表，打算挨个打卡探店、吃播和街拍。结果穿着制服一进街角甜品店，店员还以为来了核查食品经营许可证的执法人员；好不容易点上甜品，她拿设备细致测量又把甜品生生放融化了。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/cn-20261223-03-b1.webp"/></figure>
-<p>临近收尾，街头突然窜出一辆违规车辆，纱雪拔腿就追，慌乱间连架在桌边直播录像的手机都忘了拿走——正好接上了评论区各路官方号“捡手机”的互动彩蛋。片尾她还顺势向观众征集下一期 Vlog 想看什么，把这座湿润现代都市的烟火气先立住了。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/cn-20261223-03-b2.webp"/></figure>
-<h2>从 31 分钟冷峻实机，到贴地气的本地化长线预热</h2>
-<p>把时间倒回 2025 年 11 月，当时还叫《Varsapura》的这个项目首度曝光就甩出了一支长达 31 分钟的实机演示 Demo。由米哈游联合创始人蔡浩宇带队、米哈游与 HoYoverse 联合研发的这套 UE5 方案，一改《原神》《绝区零》的高饱和二次元渲染，搭出了一座以亚洲都市为蓝本的潮湿阴雨城市。</p>
-<p>在那支首曝演示里，主角从走进控制局（SEAL）接受测试、步入“里世界”，再到和纱雪并肩对抗“沼泽化”异常现象，整体节奏偏心理悬疑和硬核动作演出，海外讨论热度一度盖过国内玩家圈的日常体感。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/cn-20261223-03-b3.webp"/></figure>
-<p>一年过去，国内二次元和写实开放世界大作扎堆进测试期，单纯秀一套 UE5 雨夜光影已经很难持续锁住玩家注意力。米哈游这次先敲定好记好搜的中文名《雨之城》，再拿控制局巡警的中配生活 Vlog 试水，把原本偏硬冷的预研项目往有血有肉的城市日常拉了一把。目前《雨之城》仍处于预研阶段，尚未公布测试与发售时间表，不过从片尾公开征集专栏选题的动作来看，这类偏向日常切片的轻量预热大概率还会继续放出来。</p>
-<p>本文为妙游社原创编译与整理，官方定名与视频内容核对自机核 GCORES、游戏陀螺及中关村在线公开报道。</p>
-<ul><li><a href="https://www.gcores.com/articles/223885">机核 GCORES：《Varsapura》官方中文名确认为《雨之城》，角色纱雪Vlog上线</a></li><li><a href="https://www.youxituoluo.com/535181.html">游戏陀螺：定名《雨之城》！米哈游旗舰新作发布首支角色Vlog短片</a></li><li><a href="https://game.zol.com.cn/1287/12878191.html">中关村在线：《雨之城》发布角色纱雪首支Vlog 展现都市生活质感</a></li></ul>
-<figure><img alt="妙游社编辑卡片：仙可布（总编）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/xiankebu-card-web.webp"/></figure>]]></description>
-      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/cn-20261223-03-768x432.webp"/>
-    </item>
-    <item>
-      <title>香港独游《黄金星漩》大换血：免费资料片重做60%</title>
-      <link>https://www.kmhgame.com/xiang-gang-du-you-huang-jin-xing-xuan-da-huan-xue-mian-fei/</link>
-      <guid isPermaLink="true">https://www.kmhgame.com/xiang-gang-du-you-huang-jin-xing-xuan-da-huan-xue-mian-fei/</guid>
-      <pubDate>Wed, 23 Dec 2026 07:12:11 GMT</pubDate>
-      <category>游戏热点</category>
-      <category>游戏设计</category>
-      <description><![CDATA[<p>2026 年 9 月 9 日才在 Steam 发售的暗黑奇幻半即时卡牌肉鸽《黄金星漩》，只用了三个多月就把自己翻修了一遍。</p>
-<p>12 月 23 日，这款由中国香港独立团队 Snako Production 开发、Infini Fun 发行的作品正式推出首个大型免费资料片「异界回响」（1.1 版本），重做约 60% 核心内容，可玩内容接近翻倍，并同步借 Steam 冬季特卖给出 6 折新史低——原价 68 元，目前国区折后 40.8 元，商店页 204 篇玩家评测里好评率稳定在 89%。</p>
-<p>比起单纯加两张新卡、塞个新 Boss 的常规售后补丁，1.1 版本更像一次对着老问题动大手术的重制。</p>
-
-<h2>砍掉无脑起始移动牌，三大新战灵补齐极端流派</h2>
-<p>玩过早期版本的玩家大概都吐槽过一件事：几名初始角色牌池高度重合，手感拉不开差距，尤其初始自带的“移动”牌只要触发一次战意联动，强度就能压过中途捡到的大半幻影牌，打到后面几乎懒得换牌。</p>
-<p>开发组这次在公告里直接认了账。1.1 版本给起始移动牌抬高了灵力消耗，还直接删掉了它的战意联动效果，逼着玩家在局内通过抓新牌完成强度跃迁；同时圣杯骑士、恶杀者、星辰猎人、大地法师四名老战灵全部重做了初始卡组与起始遗物，把各自的特色流派彻底拆开。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/cn-20261223-02-b1.webp"/></figure>
-<p>同步登场的还有三名机制完全不同的新战灵：</p>
-<ul><li>「秘境游侠」（Realmwalker）：专为老手准备的高风险角色，开局只有 1 点生命值且无法提升生命上限，作为补偿可以使用全部六种战意卡牌，战斗开始和每次重抽都能拿到 2 张跳步牌。</li><li>「幽冥公子」（Prince of Silence）：主打召唤物围攻的召唤系战灵，每次打出召唤牌就能获得跳步，边拉扯走位边铺场。</li><li>「耀阳者」（Solar Blade）：围绕全新【雷霆】机制构建，雷击会在随机敌人周边引发范围伤害，起始遗物直接给每次雷击额外加 10 点伤害，但重复劈到同一名敌人时后续伤害会减半。</li></ul>
-<h2>67 张梦蚀变体牌上线，第三章还能刷好感度进新结局</h2>
-<p>由于《黄金星漩》不是纯回合制站桩打牌，每张牌都要配合实时走位调整攻击角度，单局变数一旦不够，刷几把就会觉得套路固定。为此 1.1 版本一次性塞进了 67 张【梦蚀】变体牌。随玩家逐步打通堕落等级，每局第一条走廊就能翻牌抽取至多 3 张当场“变异”的卡牌——它们的战意颜色、灵力消耗或联动触发条件都会改头换面，代价是每次打出带蚀刻词条的牌要扣掉 1 点黄金意志。官方也顺手补上了「自订种子」功能，高难开局可以直接丢代码给群友抄作业。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/cn-20261223-02-b2.webp"/></figure>
-<p>走廊事件也跟着做了减法。以前遍地都是强制卡组检定，玩家见到带厄兆标记的牌根本不敢拿；新版本删减了大量走廊事件频率，把卡组检定改成直接的资源交易，而在高堕落等级下还会塞入两张不可移除的厄兆诅咒牌，搭配精英与 Boss 身上新增的干扰机制，直接打乱手牌和重抽节奏。</p>
-<p>战斗之外，两位人气 NPC 伊芙娜与拉莉丝终于实装了 6 级好感度约会系统。玩家打到第三章 Boss 前的走廊可以收集「恒梦水晶」回去送礼，好感度升到 1、3、5、6 级会在觉醒祭坛解锁新装备，2、4、6 级则解锁共 3 段带全配音和专属插图的剧情事件，最终导向 2 个全新结局。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/cn-20261223-02-b3.webp"/></figure>
-<h2>顺手塞了一款免费网页割草小游戏，摸鱼都能打两局</h2>
-<p>随大资料片一同放出的，还有一个让人有些意外的免费网页衍生作《黄金星漩·幸存者》。研发组把本体的暗黑美术、角色和配乐直接拆出来重做成了“吸血鬼幸存者”式的自动施法割草游戏：不用管手牌费用，在弹幕里走位吃经验升级选法术，凑齐战意颜色连锁就能进化法术清场。手机和电脑打开浏览器就能直接开玩，倒像是团队给摸鱼玩家顺手准备的一份圣诞甜点。</p>
-<p>本文为妙游社原创报道，更新细目、定价及评测数据核对自 Steam 官方 1.1 版本公告与 3DM 单机资讯。</p>
-<ul><li><a href="https://www.3dmgame.com/news/202612/3964022.html">3DM单机：肉鸽卡牌《黄金星漩》免费资料片重做 60% 核心内容</a></li><li><a href="https://store.steampowered.com/app/3353800/Golden_Swirl/?l=schinese&amp;cc=cn">Steam 商店页：《黄金星漩》（Golden Swirl）</a></li><li><a href="https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463732340">Steam 官方 1.1 更新日志：Echoes of the Otherspace</a></li></ul>
-<figure><img alt="妙游社编辑卡片：仙可布（总编）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/xiankebu-card-web.webp"/></figure>]]></description>
-      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/cn-20261223-02-768x432.webp"/>
-    </item>
-    <item>
-      <title>砸3000万做《卫青传》：AVG团队硬闯3D RPG</title>
-      <link>https://www.kmhgame.com/za-3000-wan-zuo-wei-qing-chuan-avg-tuan-dui-ying-chuang-3d/</link>
-      <guid isPermaLink="true">https://www.kmhgame.com/za-3000-wan-zuo-wei-qing-chuan-avg-tuan-dui-ying-chuang-3d/</guid>
-      <pubDate>Wed, 23 Dec 2026 07:12:10 GMT</pubDate>
-      <category>游戏产业</category>
-      <category>行业杂谈</category>
-      <description><![CDATA[<p>做完两款口碑不错的 2D 文字冒险游戏后，不到 40 人的成都异美科技往一款 3D 历史 RPG 里砸进了大约 3000 万元。</p>
-<p>这部名叫《卫青传》的新作于 2026 年 12 月 15 日刚公开 Steam 商店页与首曝实机 PV。前作《海沙风云》曾以硬派黑色幽默拿下超 20 万份销量，《梦灯花》也稳住了双女主美术口碑，但团队这回偏偏把最拿手的 2D 美少女和视觉小说壳子全放下了。研发负责人、在《卫青传》担任主策划的谣最近在接受触乐专访时丢下一句很直白的话：“开公司、做产品不是为了赚钱，是为了什么梦想吗？”</p>
-<p>话虽现实，成都异美的立项流程却多少带着社团时期留下的野路子。</p>
-
-<h2>群里投出来的新坑，却押上一年一千万的开销</h2>
-<p>2023 年中旬做完《梦灯花》后，团队在公司群里发了一次公开投票，选项只有三个：做《梦灯花》DLC、把《海沙风云》3D 化，还是开全新项目。几乎所有人都选了第三个，尽管当时谁也不知道新游戏要做什么题材。</p>
-<p>据谣回忆，制作人大师在会上随口提议“做一款国风 RPG 吧”，大家觉得行得通就拍板了。异美内部甚至习惯在纠结两天还没结果时，用抽签、投硬币或扔骰子做决定。经过半年多预研和工具准备，《卫青传》在 2024 年 4 月正式立项，早年还曾用过《大游侠》这个代号。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/cn-20261223-01-b1.webp"/></figure>
-<p>题材看着随意，落到西汉与卫青身上却经过了一轮排除法。团队想保住最擅长的网状叙事，同时把体量撑到 2A 级 RPG；主角得让玩家能代入、有发挥空间，还不能自带太大舆论争议。霍去病性格太鲜明，而青年卫青从平阳公主府骑奴起步、历经七次出塞成为大将军，中间留着大量史料空白，正好拿来填游戏分支。团队也一度想过架空朝代避嫌，后来干脆放弃——“玩家没那么傻，肯定知道原型是谁”，架空一样躲不开 OOC 争议，还得白白多做一套世界观设定。</p>
-<p>真正卡脖子的还是账本。异美身处成都银泰 IN99 商圈，一年开发成本约 1000 万元，其中人力成本至少占到一半，还不包括场地、设备和职能部门。《海沙风云》当年因为团队分居国内外线上开发，靠一笔预付款在上线前就实现了盈利；到了落地成都线下开发的《梦灯花》，虽然搭起了 3D 战斗管线和发行部门，但加上公司整体开销其实并没有收回成本。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/cn-20261223-01-b2.webp"/></figure>
-<p>好在团队 2023 年拿过双币基金 XVC 的一笔投资，目前在《卫青传》上已投入约 3000 万元，但谣明确表态不会奔着 5000 万去烧钱。在成本和交付的边界上，他的态度非常清醒：“做产品不是你能做多久，而是你知道什么时候该停，收益达到边际了就停了。”</p>
-<h2>用草粉布包代替玉瓶，连催办软件都自己写</h2>
-<p>《卫青传》把核心循环拆成“受命、行动、汇报”三段。游戏大地图覆盖南至番禺、北至单于庭、西至居延、东至蓬莱的广袤区域，玩家在外历练获得的线索、人物、物资会转成卡牌，回朝后还得权衡哪些成果呈报给汉武帝刘彻，在庇护地方义士和完成帝王使命之间走钢丝，最终指向超过 21 个天命结局。</p>
-<p>为了做足西汉历史感又把钱花在刀刃上，团队跑了茂陵、自贡、邛崃盐井和陕西省博物馆秦汉馆采风。考据落地时，他们没有按常见古风游戏的套路硬塞高饱和特效。西汉还没有精致玻璃和青花瓷，所以游戏里找不到羊脂玉净瓶当回血药，只用布包着草粉；当时纸张尚未普及，竖排竹简字体放在 UI 里又不好认，研发组就果断砍掉了实物化界面包装。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/cn-20261223-01-b3.webp"/></figure>
-<p>在美术和文本开销上，异美抠得更细。3D 资产主要由团队原来的 2D 画师转型制作，他们放弃和 3A 大作卷建模精度，把预算留给 2D 立绘、UI 识别度和服装线条描边；剧本字数也被死死卡在 35 万到 40 万字之间，因为多写一段，后面就多出一笔本地化翻译和配音费。就连团队内部的任务催办软件，异美都没有买市面上的现成商业服务，而是自己搭了一套 AI 管理系统记录会议纪要并定时派发任务，理由就是外部软件又老又接不进 AI，“还能省一笔订阅费”。</p>
-<h2>保留社团作息的商业公司，先求“把东西做出来”</h2>
-<p>虽然公司平时不搞团建、员工满嘴聊的都是成本和项目，异美在作息上仍留着同人社团的习惯：核心工作时间只划在下午 13:30 到 18:30，多数人下午到岗、晚上 9 点左右才陆续收工。从《海沙风云》时的跨国网友协作，到《梦灯花》拉起 3D 管线，再到如今挑战 3000 万体量的《卫青传》，谣给团队当下的进化打了“1.5”分。</p>
-<p>面对二次元和 AVG 老受众之外的硬核历史 RPG 市场，谣没有画大饼，甚至提前预判《卫青传》上市后可能只拿得到“多半好评”，一旦销量和评价不及预期，“技不如人，愿赌服输”。但对一家还没在单款产品上实现公司级盈利的中小团队而言，他说得很坦白：“能把游戏做出来算吗？我们已经做了两款游戏。还需要第三款证明，可能还需要第十款。”</p>
-<p>本文为妙游社原创编译与产业观察，研发成本、团队访谈与游戏机制核对自触乐专访及公开商店页资料。</p>
-<ul><li><a href="https://www.chuapp.com/article/291850.html">触乐：不到40人、3000万成本，当一家AVG团队偏要挑战3D RPG</a></li><li><a href="https://www.ithome.com/1/042/199.htm">IT之家：国产历史推演 RPG《卫青传》公布，Steam 页面同步上线</a></li><li><a href="https://store.steampowered.com/app/4583600/">Steam 商店页：《卫青传》</a></li></ul>
-<figure><img alt="妙游社编辑卡片：仙可布（总编）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/xiankebu-card-web.webp"/></figure>]]></description>
-      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/cn-20261223-01-768x432.webp"/>
     </item>
   </channel>
 </rss>
