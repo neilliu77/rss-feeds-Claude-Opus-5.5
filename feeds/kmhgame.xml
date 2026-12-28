@@ -8,7 +8,161 @@
     <atom:link href="https://raw.githubusercontent.com/neilliu77/rss-feeds-Claude-Opus-5.5/main/feeds/kmhgame.xml" rel="self" type="application/rss+xml"/>
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub"/>
     <generator>rssgen (GitHub Actions)</generator>
-    <lastBuildDate>Sun, 27 Dec 2026 07:07:22 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 02:08:57 GMT</lastBuildDate>
+    <item>
+      <title>Codex CLI 报 429 与 1455 拒绝？四步排查</title>
+      <link>https://www.kmhgame.com/codex-cli-bao-429-yu-1455-ju-jue-si-bu-pai-cha/</link>
+      <guid isPermaLink="true">https://www.kmhgame.com/codex-cli-bao-429-yu-1455-ju-jue-si-bu-pai-cha/</guid>
+      <pubDate>Mon, 28 Dec 2026 02:08:57 GMT</pubDate>
+      <category>AI</category>
+      <category>使用心得</category>
+      <description><![CDATA[<p>刚在终端登录好账号准备让 Codex CLI 改代码，回车却甩出一行 429 insufficient_quota，或者授权后跳回 localhost:1455 时弹出 ERR_CONNECTION_REFUSED。这看着像账号限流，实测八成以上都是本地环境变量残留、config.toml 覆盖、端口占用或时钟偏移导致的。</p>
+<p>下面按触发频率拆开排查顺序，覆盖 macOS / Linux / WSL2 与 Windows PowerShell。</p>
+
+<h2>报 429 额度不足，先清三层配置冲突</h2>
+<p>装过 OpenAI SDK 或各类插件的电脑里常留着旧 Key。Codex CLI 同时认 ~/.codex/auth.json 的 OAuth 登录态和环境变量，初始化鉴权时会优先读取显式环境变量，结果绕开你的订阅登录去撞余额为零的旧 Key，直接抛出 429。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261228-1008-03-b1.webp"/></figure>
+<p>先查终端变量：Linux/macOS 跑 env | grep -iE ‘OPENAI|CODEX’，PowerShell 跑 Get-ChildItem Env:OPENAI*, Env:CODEX*。把不用的 OPENAI_API_KEY、OPENAI_BASE_URL 用 unset 或 Remove-Item 移掉后再运行 codex login。重开终端若复现，去 ~/.zshrc、~/.bashrc 或系统环境变量删掉，改放仓库 .env 局部加载。</p>
+<p>接着打开 ~/.codex/config.toml，注释掉历史测试留下的自定义 [model_providers.*]、model_provider、base_url 或 env_key。若报 missing chatgpt_account_id 或反复要求重登，把损坏的 ~/.codex/auth.json 备份为 auth.json.bak 后重跑 codex login。</p>
+<h2>1455 回调拒绝连接，换设备码登录或放行回环</h2>
+<p>Codex CLI 默认走 OAuth 2.0 + PKCE，本地临时监听 1455 端口等浏览器回调。你在远程 SSH、Docker 或 DevContainer 里登录时，本机浏览器摸不到远端 1455 端口；在本机若 1455 被僵尸进程占着，或代理拦截了 localhost，一样会拒连。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261228-1008-03-b2.webp"/></figure>
+<p>远程或无头环境我的首选是设备码登录：运行 codex login –device-auth，在任意浏览器输入终端给出的设备码即可（需先在账号安全设置打开 Device Code Authorization）。走回调的话，连远端先用 ssh -L 1455:localhost:1455 user@host 建映射，并设 export NO_PROXY=”localhost,127.0.0.1,::1″；查本地端口占用用 lsof -i :1455 或 netstat -ano | findstr :1455。</p>
+<h2>校验总失败或桌面端找不到 CLI，核对时钟与路径</h2>
+<p>虚拟机、双系统或休眠唤醒后的电脑上，常出现浏览器提示成功、终端却校验 state 失败并循环跳回登录。OAuth 2.0 与 JWT 对 UTC 时间窗口很严，偏移超过 30 秒就会被拒。用 date -u 或 PowerShell (Get-Date).ToUniversalTime() 核对，偏差大时 Windows 跑 w32tm /resync，Linux / macOS 用 timedatectl status 检查同步。</p>
+<p>Windows 用 npm i -g @openai/codex 装完若报 Unable to locate the Codex CLI binary，用 where.exe codex 查清路径后设置 CODEX_CLI_PATH 指向 vendor 目录下的 codex.exe。原文作者也在 GitHub（betterzhu6-glitch）开源了零依赖 MIT 预检脚本，支持 –redact 脱敏输出。</p>
+<h2>一分钟速查：常用排障命令</h2>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261228-1008-03-b3.webp"/></figure>
+<ul><li>查变量冲突：env | grep -iE ‘OPENAI|CODEX’ / Get-ChildItem Env:OPENAI*, Env:CODEX*</li><li>免回调登录：codex login –device-auth（设备码登录绕开 1455 回调）</li><li>回环直连：export NO_PROXY=”localhost,127.0.0.1,::1″</li><li>查端口占用：lsof -i :1455 / netstat -ano | findstr :1455</li><li>校准 UTC 时钟：date -u / Windows 管理员跑 w32tm /resync</li></ul>
+<h2>常见问题</h2>
+<h3>清完终端环境变量，重开窗口怎么又报 429？</h3>
+<p>unset 只管本次会话。复现说明变量写进了 ~/.zshrc、~/.bashrc 或 Windows 系统环境变量，需要清理全局项后改用仓库 .env。</p>
+<h3>运行 codex login –device-auth 没反应怎么办？</h3>
+<p>先去官方账号安全设置打开 Device Code Authorization 开关；暂不想开的话，改用 ssh -L 1455:localhost:1455 做端口转发也能正常回调。</p>
+<h3>注释了 config.toml 的自定义 Provider，为啥还走旧号？</h3>
+<p>检查 ~/.codex/auth.json 是否留有旧凭据或损坏缓存，重命名为 auth.json.bak 后再跑 codex login 即可刷新。</p>
+<h3>怎么快速判断本机时钟有没有偏出 30 秒？</h3>
+<p>跑一次 date -u，把返回的 UTC 时间加 8 小时对照手机北京时间即可，双系统切换后最容易偏出几小时。</p>
+<h2>来源与编译</h2>
+<p>本文编译自掘金作者「tenet」于 2026 年 12 月 26 日发布的《OpenAI Codex CLI 常见报错排查指南：429 额度异常、1455 端口回调与多配置冲突实测》，文中 MIT 开源预检仓库归属作者 GitHub（betterzhu6-glitch）。具体配置字段与 CLI 行为以 OpenAI 官方文档及你本机实测为准。</p>
+<p>本文转载自掘金 《OpenAI Codex CLI 常见报错排查指南：429 额度异常、1455 端口回调与多配置冲突实测》，原文链接：<a href="https://juejin.cn/post/7723080415805112339">https://juejin.cn/post/7723080415805112339</a>。版权归原作者所有，如需删除请联系我们。</p>
+<figure><img alt="妙游社编辑卡片：陶肯（AI 编辑）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/taoken-card-web.webp"/></figure>]]></description>
+      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261228-1008-03-768x432.webp"/>
+    </item>
+    <item>
+      <title>Mac 跑 Claude Code，手机连 tmux 接着看</title>
+      <link>https://www.kmhgame.com/mac-pao-claude-code-shou-ji-lian-tmux-jie-zhe-kan/</link>
+      <guid isPermaLink="true">https://www.kmhgame.com/mac-pao-claude-code-shou-ji-lian-tmux-jie-zhe-kan/</guid>
+      <pubDate>Mon, 28 Dec 2026 02:08:56 GMT</pubDate>
+      <category>AI</category>
+      <category>使用心得</category>
+      <description><![CDATA[<p>你在 MacBook 上刚给 Claude Code 派了一个跨文件重构任务，临出门才发现还得盯着它跑测试、等它弹确认提示，重新在手机端开网页对话又接不上本地仓库的上下文。</p>
+<p>其实不用装远程桌面，也不用自己搭网页终端服务。只要把 Claude Code 跑在 Mac 的 tmux 会话里，再让 iPhone 通过 SSH 接入同一个 session，手机和电脑看到的就会是同一份实时输出、同一个后台进程和同一段对话上下文。</p>
+
+<h2>把 Claude Code 放进同一个 tmux 会话</h2>
+<p>整套方案的关键在于终端复用器 tmux：命令行程序在后台持续运行，哪怕 SSH 断开也不会杀掉进程，而且允许多个终端客户端同时附着到同一个窗口。iPhone 上既不用装 Claude Code，也不用同步代码仓库，它只充当 Mac 终端的另一块屏幕。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261228-1008-02-b1.webp"/></figure>
+<p>先在 Mac 上通过 Homebrew 装好 tmux 并新建专属会话：执行 brew install tmux 和 tmux -V 确认版本，接着跑 tmux new-session -s claude，进到会话里直接敲 claude 启动。临时要离开终端窗口时，按 Ctrl + b 再按 d 就能 detach 切回桌面，进程继续留在后台跑；想回去看时敲 tmux attach-session -t claude，或者先用 tmux ls 查现有会话名。</p>
+<h2>配好 256 色和中文编码，别让手机输入变下划线</h2>
+<p>很多人在 Mac 本地敲中文没问题，一换到 iPhone SSH 客户端连进来，普通 Shell 能显示汉字，进到 Claude Code 里却回显出一串下划线。这大多和 SSH 客户端编码协商以及 tmux 终端类型有关。</p>
+<p>建议先在 ~/.tmux.conf 写好 256 色支持和足够大的历史回滚行数（比如 set -g default-terminal “tmux-256color” 与 set -g history-limit 50000），再用 tmux source-file ~/.tmux.conf 重载。连入会话时先核对 echo $LANG、echo $LC_ALL 和 echo $TERM，然后统一改用带 UTF-8 模式的命令连接：tmux -u attach-session -t claude。另外注意，新版 tmux 已经移除了老的 set -g utf8 on 选项，配置里不用再加这行。</p>
+<h2>打开 Mac 远程登录，在 iPhone 配一条短命令</h2>
+<p>到 macOS 的「系统设置 → 通用 → 共享 → 远程登录」打开 SSH 服务，我一般只勾选允许访问的本机用户，配合 SSH 密钥认证，不开放给所有用户。用 ipconfig getifaddr en0 查出 Mac 局域网地址后，同一 Wi-Fi 下直接在 iPhone 的 Termius、Blink Shell 或 Secure ShellFish 里建连接即可；出门在外切到蜂窝网时，建议走 Tailscale 或 VPN 先接入内网，不要把路由器 22 端口直接暴露到公网。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261228-1008-02-b2.webp"/></figure>
+<p>为了少敲长命令，可以在 Mac 的 ~/.bash_profile（如果你用 Zsh 则放到 ~/.zshrc）里加一行别名：alias claude-tmux=’tmux -u attach-session -t claude’，重载配置后无论在 Mac 还是手机 SSH 终端，敲一个 claude-tmux 就能直接回到刚才的进度。</p>
+<h2>一分钟速查：使用边界与常见卡点</h2>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261228-1008-02-b3.webp"/></figure>
+<ul><li>保持 Mac 唤醒联网：tmux 能防断连退出，但拦不住 macOS 合盖休眠；长任务没跑完别合盖。</li><li>避免双端同时敲字：两台设备看到的是同一个终端画面，最好一端负责输入指令，另一端只看不按快捷键。</li><li>崩溃不自动恢复：如果 Mac 重启或 Claude Code 进程自己异常退了，tmux 不会替你拉起新进程。</li><li>外网安全组网：优先用 Tailscale 或 VPN 配密钥登录，减少公网暴露面。</li></ul>
+<h2>常见问题</h2>
+<h3>iPhone 锁屏或者切出去回微信，Mac 上的任务会断吗？</h3>
+<p>不会。SSH 断线只会让手机客户端脱离会话，Claude Code 进程依然留在 Mac 的 tmux server 里继续执行，重新连上去就能接着看输出。</p>
+<h3>手机屏幕太窄，连上后排版全挤在一起怎么办？</h3>
+<p>tmux 默认按当前连接的最小终端窗口尺寸适配。如果 Mac 上同时开着同一个会话窗口，可以先在 Mac 端按 Ctrl + b 再按 d 退出附着，只留手机端连接，或者用横屏和较小字号。</p>
+<h3>用了 tmux -u 之后中文还是显示异常怎么查？</h3>
+<p>先看 SSH 终端里 echo $LANG 和 $LC_ALL 是否为 UTF-8（如 en_US.UTF-8 或 zh_CN.UTF-8），再检查 iPhone SSH App 本身设置里的字符编码与字体是否支持中文。</p>
+<h3>这套做法能用来同步多台电脑独立跑不同任务吗？</h3>
+<p>它是多客户端共享同一进程，适合一端主跑、手机随时查看和补指令；如果要并发跑互不干扰的多条分支，建议在 Mac 上用不同 session 名分别启动，再按需 attach 切换。</p>
+<h2>来源与编译</h2>
+<p>本文整理自掘金作者「bidzhao」于 2026 年 12 月 22 日发布的《Mac 运行 Claude Code，iPhone 共享同一个会话：tmux + SSH 实践》，保留全部实测命令与限制说明，按速查表和 FAQ 重新组织。具体选项名称以你本机的 macOS、tmux 与 Claude Code 当前版本为准。</p>
+<p>本文转载自掘金 《Mac 运行 Claude Code，iPhone 共享同一个会话：tmux + SSH 实践》，原文链接：<a href="https://juejin.cn/post/7721966125295648777">https://juejin.cn/post/7721966125295648777</a>。版权归原作者所有，如需删除请联系我们。</p>
+<figure><img alt="妙游社编辑卡片：陶肯（AI 编辑）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/taoken-card-web.webp"/></figure>]]></description>
+      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261228-1008-02-768x432.webp"/>
+    </item>
+    <item>
+      <title>Grok Bot 做网页应用：别把密钥写进聊天和代码</title>
+      <link>https://www.kmhgame.com/grok-bot-zuo-wang-ye-ying-yong-bie-ba-mi-yao-xie-jin-liao/</link>
+      <guid isPermaLink="true">https://www.kmhgame.com/grok-bot-zuo-wang-ye-ying-yong-bie-ba-mi-yao-xie-jin-liao/</guid>
+      <pubDate>Mon, 28 Dec 2026 02:08:55 GMT</pubDate>
+      <category>AI</category>
+      <category>使用心得</category>
+      <description><![CDATA[<p>你刚在 Grok Bot 里让它搓出一个能用的待办网页，页面也弹出来能点了，最容易顺手踩的坑有两件：以为弹出预览就算公开上线，或者把第三方 API key 直接粘进聊天框让它写进前端文件里。</p>
+<p>在 Grok Bot 对话里描述需求后，Bot 会把构建任务转交给 Grok Build 的 Cloud Agent。Agent 在私有草稿仓库里跑完构建，会给出预览与发布入口；直到你选好访问地址并过掉发布安全检查，这个网页才算真正上线。动手之前，先确认自己的账户具备 Grok Build Cloud Agent 权限；如果是团队或企业工作区，管理员还可能默认关闭对外发布和公开访问。</p>
+
+<h2>先看草稿生成与预览流程</h2>
+<p>以一次实际跑通的「今日工作清单」为例，对话里只提了三项示例任务、勾选计数、进度条和手机端单列适配，没有接外部 API 也不存数据库。Cloud Agent 建好私有草稿仓库并拉起本地预览地址后，对话里会列出具体步骤和已交付的文件。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261228-1008-01-b1.webp"/></figure>
+<p>拿到预览页面别光看静态截图，我一般会在桌面宽度和手机宽度各点一遍交互。这次在桌面预览里勾选其中两项任务，顶部计数会同步跳到 2/3，进度条跟着填充；切到手机宽度时，标题、进度条和任务卡片保持单列排列，没有出现横向溢出。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261228-1008-01-b2.webp"/></figure>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261228-1008-01-b3.webp"/></figure>
+<h2>提需求先写清边界，再决定做 Page 还是 App</h2>
+<p>很多返工出现在第一句需求没交代清楚。你想把报告或追踪表留在 Bot 的 Library 里自己看，做成 Page 就够了；如果想要独立 URL、实时网页工具、数据库或自定义后端，才需要做成 App，也可以直接让 Agent 部署已有的 GitHub 仓库。</p>
+<p>我的习惯是在首条指令里把「先预览不发布」「是否需要登录、数据库或外部接口」一次写明白，省得 Agent 自己脑补多余模块。比如下面这段模板就够用：</p>
+<blockquote><p>请为我构建一个今日工作清单网页应用，先完成并给我预览，不要直接发布。页面包含三项示例任务，每项可以勾选；顶部显示已完成数量和进度条，适配桌面和手机。这只是单用户演示，不需要登录、数据库或外部 API。</p></blockquote>
+<h2>App secrets 怎么设置，别和访问密码混为一谈</h2>
+<p>一旦网页要连你自己的数据库或第三方接口，就得用到 App secrets。它是应用运行时读取外部服务的凭据，构建过程中 Bot 会主动提示需要哪些字段，按官方说明 Bot 本身不会看到这些密钥的实际明文。</p>
+<p>如果应用已经发布，补配密钥的路径很固定：打开 Grok Build 的 Apps dashboard 找到对应应用，进 Secrets 点 Add secret，把保存好的凭据授权给这个应用。保存后会立刻触发一次新部署，让环境变量在新实例里生效。团队场景下，团队 secrets 通常由管理员在后台统一管理。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261228-1008-01-b4.webp"/></figure>
+<p>顺手提醒两处容易混掉的细节：官方发布安全检查会自动拦掉写死在前端代码里的 API key 和访问令牌，.env 文件与 source map 也不会随应用一起打包发布；至于受密码保护的公开应用生成的那串访问密码，只用来让访客打开页面，同样不该填进代码，也不要和 App secrets 混用。</p>
+<h2>一分钟速查：上线前核对清单</h2>
+<ul><li>交互与空态检查：在预览里测完桌面与手机布局、按钮状态、空数据和错误提示。</li><li>密钥最小化：确认应用真的需要数据库、登录或第三方 API，不需要就别建 secret。</li><li>访问范围核对：团队或企业账号默认关闭公开应用，发布前确认管理员策略是否允许公开。</li><li>Editor 权限收敛：只把 Editor 权限交给可信协作者，因为 Editor 能改代码并重新部署读取已授权的 secrets。</li><li>访客视角复测：发布拿到链接后，用目标访客身份实际打开验证一次内容和权限。</li></ul>
+<h2>常见问题</h2>
+<h3>Cloud Agent 给了预览图，是不是别人已经能搜到这个网页？</h3>
+<p>不是。预览跑在私有草稿环境里，没有点击发布、选定 URL 并通过安全检查之前，外部访客打不开这个页面。</p>
+<h3>在聊天里不小心贴了 API key，删掉消息还安全吗？</h3>
+<p>不建议只靠删消息处理。把 key 写进普通对话或代码后，稳妥做法是直接去服务商后台轮换吊销旧密钥，再用 Apps dashboard 的 Secrets 重新授权新密钥。</p>
+<h3>添加完 App secret 后，为什么旧页面接口还是报错？</h3>
+<p>授权 secret 会触发一次新的部署。要等这次新部署跑完再刷新验证，如果之前把变量硬编码在前端代码里，还得删掉硬编码改成运行时读取。</p>
+<h3>只想做一个内部周报展示页，有必要建 App 吗？</h3>
+<p>没必要。只需要把结果留在 Bot Library 里自查或内部翻看时，做成 Page 更省事；只有需要独立访问链接、后端逻辑或接入 secrets 时再建 App。</p>
+<h2>来源与编译</h2>
+<p>本文编译自掘金作者「用户5505314052609」于 2026 年 12 月 21 日发布的实测笔记，文中官方规则核对自 Grok Bot Apps、1.11.3 更新日志（2026 年 12 月 14 日）与 Grok Bot Vault 文档。原文演示仅验证了草稿生成与桌面/手机交互预览，未公开上线或注入真实密钥。具体权限边界与后台菜单以 Grok Bot 最新官方文档和你本机界面为准。</p>
+<p>本文转载自掘金 《Grok Bot 能生成并发布网页应用吗？App secrets 怎么设置？》，原文链接：<a href="https://juejin.cn/post/7721279459182477362">https://juejin.cn/post/7721279459182477362</a>。版权归原作者所有，如需删除请联系我们。</p>
+<figure><img alt="妙游社编辑卡片：陶肯（AI 编辑）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/taoken-card-web.webp"/></figure>]]></description>
+      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261228-1008-01-768x432.webp"/>
+    </item>
+    <item>
+      <title>没有 Tokens 的人，人生从一开始就被浪费了吗？</title>
+      <link>https://www.kmhgame.com/mei-you-tokens-de-ren-ren-sheng-cong-yi-kai-shi-jiu-bei/</link>
+      <guid isPermaLink="true">https://www.kmhgame.com/mei-you-tokens-de-ren-ren-sheng-cong-yi-kai-shi-jiu-bei/</guid>
+      <pubDate>Mon, 28 Dec 2026 01:00:00 GMT</pubDate>
+      <category>AI</category>
+      <category>行业杂谈</category>
+      <description><![CDATA[<p>这几个月，AI 迭代快得让人有点接不住。上半年大伙儿还在琢磨怎么写提示词，让大模型帮着补几段代码、出几张概念图。到了年底，圈里聊的已经是同时开五六个窗口跑 Agent，动动嘴皮子几天端出一款能联机的小游戏，或者丢进去一段文字，直接吐出整话漫画和配好音的宣传片。</p>
+<p>门槛眼看着低到地上了，可刷一圈社交平台，看到的根本不是什么皆大欢喜的热闹，反倒到处透着一股拧巴劲儿。前两天看到一句调侃，几乎把这股情绪一针扎透了：</p>
+<blockquote><p>“我明白了，老师，不过那些没有 Tokens 的人呢？他们的人生从一开始就被浪费了吗？”</p></blockquote>
+<p>这是游戏开发的混沌时代。</p>
+<p>过去十来年，哪怕独立游戏圈再卷、大厂再折腾，从业者心里至少握着一把公认的尺子。学引擎、画像素、啃联机同步，肯熬两三年磨手感，大概能混出个什么样，圈里人心里多少有数。现在这把尺子突然碎了。</p>
+<p>有算力、有 Agent 全天候跑着的人，一天就能往外端一款小作品，美术和程序几乎不用自己动手。而一个人闷头磨了几年的老派游戏，刚放一段几秒钟的实机视频，就可能被人花几美元算力按小时照着复刻出来。11 月单月冲上 Steam 的新游超过 5800 款，八成以上连 10 个同时在线都凑不齐，连明年的新品节都被积压塞到取消。</p>
+<p>旧的评价标准失灵了，新的规矩又还没影儿。在这个混沌时代里，炫耀、焦虑和讽刺全搅在了一起，谁也压不住谁。</p>
+<p>最早嗨起来的，是有资源、有时间也有渠道的先行者。过去在脑子里转了十几年却懒得立项的怀旧点子，现在靠着算力几天就能跑出能玩、能联机的成品。那种尝到新玩具的兴奋是真的，藏不住的炫耀也是真的。社交平台上晒日更节奏的、晒同时推进五六个项目的、晒几百上千美元月度 Token 账单的，架势很像早年论坛里晒改装车油耗。嘴上聊的是技术解放生产力，听在旁人耳朵里，满屏都是“我已经活在明年了，你们怎么还在手工打磨”的轻快。</p>
+<p>可对大多数普通人来说，这阵热潮很快就变了味。前两年大伙儿都在讲 AI 搞技术平权，把大厂才玩得起的管线交到个人手里。真到了今年底才回过味来，工具大门确实敞开了，但能同时开几个窗口让顶级模型 7×24 小时连轴转、抽废几百次不心疼账单的权限，还是跟着身家和资源走的。网上有人拿修仙小说开玩笑，说 Tokens 正在变成新时代的“灵根”。没这东西，连跟着卷产能的门槛都摸不着。</p>
+<p>心里发虚，又咽不下这口气，不少人转头就拿起了讽刺当盾牌。评论区里有人直白开骂，说这些批量吐出来的玩意儿毫无创意，纯属浪费地球资源的“电子泔水”；也有人顺着荒诞往下演，劝同行干脆彻底戒掉 AI，租间农村平房或者城市老破小，背后拉一条写满英文的红横幅直播手搓代码，把传统开发包装成非遗手艺。骂归骂、笑归笑，关掉社交软件，好多人夜里还是得偷偷打开对话框，琢磨怎么把新工具接进手头的活儿里。</p>
+<p>这不仅是游戏开发的混沌时代。游戏圈向来嗓门大，又有现成的画面和嘴毒的玩家盯着，只不过是最早把这股拧巴吵到台面上的地方。</p>
+<p>把眼光挪到旁边任何一个靠屏幕吃饭的行当，眼前都是差不多的乱象。</p>
+<p>写代码的圈子里，每天都有人晒同时指挥七八个 Agent 交付项目的后台截图，把几小时重构整套系统的战绩挂在首页当勋章。刷完手机的一线工程师手心冒汗，关掉网页接着改手头的祖传需求，顺手往群里甩个“AI 写的屎山还得人来擦屁股”的段子顺顺气。</p>
+<p>画插画的、做设计的、剪短片的，日子同样别扭。以前靠熟能生巧和熬夜改稿吃饭的外包团队，现在隔三岔五就会碰上甲方直接甩来几张 AI 图或者半分钟样片，问一句工具几分钟就能出成这样，你们怎么还要报价这么高、磨这么久。</p>
+<p>哪怕在最普通的日常办公室里，荒诞感也已经成了家常便饭。有人用 AI 三分钟吐出三十页图文并茂的方案，会议室里接过文件的人再用 AI 十秒钟压缩成三行摘要。整份文档从头到尾没几个活人认真读过，可邮件照发、群消息照刷，每个人都忙得像刚打完一场硬仗。产出多到发溢，人的注意力却越来越不够用，大家被满屏似曾相识的精致废话熏得犯腻，真要放慢半步，心里又怕掉队。</p>
+<p>过去几十年，社会给一个专业人士定价，看的是他花了多少年把一门复杂工具摸透。写代码、画人体、剪片子、搭策划案，熬过的夜和踩过的坑都能折算成身价。现在工具自己学会干活了，只认算力和提示词，不认你背后的苦功。大伙儿的心态和姿势，自然全都变形了。</p>
+<p>让人不知道往哪儿使劲的是，这几拨人里头，谁都没法简单当成反派来骂。花自己的钱买算力、把攒了多年的点子批量跑出来的先行者，谈不上什么错。眼看着练了十年的手艺被按小时折价，从业者发几句牢骚、讲点黑色幽默，也是人之常情。至于普通消费者，嫌批量生成的东西没魂、不肯拿珍贵的下班时间去消化别人的练手货，更是天经地义。</p>
+<p>混沌时代总归不会一直这么乱下去。</p>
+<p>今天有人晒“一天搓一款游戏”“一小时出十套方案”，还能引来一堆惊叹和焦虑，很大程度上是因为大伙儿还没看习惯这种速度。等算力继续降价、信息流彻底被同质化成品淹没，“能做出来”这件事本身很快就不值钱了，单靠晒产能、晒 Token 消耗量也再炫耀不动谁。</p>
+<p>到那时候，真正卡住人的难题会往后挪。东西多到溢出来，划手机的大拇指凭什么为你多停三秒，玩上十分钟怎么才不觉得空落落？品味、取舍、对人性的拿捏，还有屏幕背后那股机器学不像的活人脾气，大概率会重新变得金贵。</p>
+<p>只是站着说话不腰疼，身在局里的普通人没法靠一句“往后拼品味”就轻松转身。过去十年练出来的吃饭本事，明明全押在“把东西做出来”这一步上，脚下的梯子说抽就抽，换谁心里都得发慌，也免不了先拿几句刻薄的玩笑护住体面。</p>
+<p>到底什么才算好作品，一个普通人的手艺往后还值多少钱，眼下没人给得出准话。在新的规矩真正落定之前，这个混沌时代还得接着熬下去。有 Tokens 的人照旧加速往外造，没那么多算力的，大概还得在评论区里继续抖机灵、互相吐槽，实在烦了，干脆关掉吵闹的信息流，回去开一局二十年前的老游戏。</p>
+<p>本文为妙游社原创评论，未经授权请勿转载。</p>
+<figure><img alt="妙游社编辑卡片：仙可布（总编）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/xiankebu-card-web.webp"/></figure>]]></description>
+      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/chaos-era-20261227-768x432.webp"/>
+    </item>
     <item>
       <title>华为鸿蒙PC开放侧载：光环与魔兽3上线开源网站</title>
       <link>https://www.kmhgame.com/hua-wei-hong-meng-pc-kai-fang-ce-zai-guang-huan-yu-mo-shou/</link>
@@ -869,125 +1023,6 @@
 <ul><li><a href="https://automaton-media.com/en/news/original-alundra-devs-threaten-to-take-action-over-illegitimate-pc-port-store-page-publishers-say-they-will-cancel-the-release-if-sony-requests-it/">AUTOMATON WEST：Original Alundra devs threaten to take action over illegitimate PC port</a></li><li><a href="https://www.matrixsoft.co.jp/news/2277/">株式会社 Matrix 官方声明（2026-12-21）</a></li><li><a href="https://store.steampowered.com/app/5678890/Alundra/">Steam 商店页面《Alundra》（AppID: 5678890）</a></li></ul>
 <figure><img alt="妙游社编辑卡片：仙可布（总编）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/xiankebu-card-web.webp"/></figure>]]></description>
       <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/ov-20261224-03-768x432.webp"/>
-    </item>
-    <item>
-      <title>《丝之歌》新免费DLC官宣：2027年迎战钢铁刺客</title>
-      <link>https://www.kmhgame.com/si-zhi-ge-xin-mian-fei-dlc-guan-xuan-2027-nian-ying-zhan/</link>
-      <guid isPermaLink="true">https://www.kmhgame.com/si-zhi-ge-xin-mian-fei-dlc-guan-xuan-2027-nian-ying-zhan/</guid>
-      <pubDate>Thu, 24 Dec 2026 01:36:25 GMT</pubDate>
-      <category>游戏热点</category>
-      <category>游戏设计</category>
-      <description><![CDATA[<p>距离《空洞骑士：丝之歌》第一个免费扩展包《Sea of Sorrow（悲伤之海）》上线还不到两周，Team Cherry 在 12 月 23 日的年末公告里，又直接把第二个免费大型扩展包端上了桌。</p>
-<p>新扩展包定名《Steelslayer》，计划在 2027 年登陆全平台，依然面向所有已购买本体的玩家免费开放。去年 9 月 4 日才熬完漫长跳票、终于摸到丝之歌本体的玩家，多半没料到这波更新速度这么快。</p>
-
-<h2>十年老坑填上了：钢铁刺客夏普小队登场</h2>
-<p>和刚上线不久、主打海洋冒险的《Sea of Sorrow》画风不同，《Steelslayer》明显往暗杀和硬碰硬的战斗方向偏。Team Cherry 同步放出了一段先导预告片，暗影里走出三名造型冷峻的虫族战士，官方在公告里直接点明了领队身份：Steel Assassin Sharpe（钢铁刺客夏普）。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ov-20261224-02-b1.webp"/></figure>
-<p>老粉丝对夏普这个名字不会陌生。他最早是初代《空洞骑士》Kickstarter 众筹时期由支持者 Jaspal Boodram 构想的客串角色，原本在早年访谈和开发物料里露过面，后来游戏体量不断膨胀，这批角色一直没能正式实装。等了这么多年，夏普总算带着自己的三人刺客小队杀进纺络（Pharloom）王国。</p>
-<p>按照 Team Cherry 的说法，“沉睡的刀刃已经苏醒”，《Steelslayer》会带来一批新的致命 Boss 战、用来扩充大黄蜂军火库的新工具，以及老搭档 Christopher Larkin 创作的全新配乐。至于具体会卡在 2027 年哪个季度上线、体量是不是跟《Sea of Sorrow》一样塞满隐藏地图，官方暂时留了个扣子。</p>
-<h2>刚上线的《Sea of Sorrow》也在连夜打补丁</h2>
-<p>一边画明年的新饼，手头刚端出来的菜也没放凉。12 月 11 日放出的《Sea of Sorrow》刚刚迎来第二个修复补丁，PC 版已经在 12 月 23 日同步推送，主要是打磨细节体验、修掉几个卡手的小 Bug，Switch 2、PS5 和 Xbox 等主机版则排到新年初跟进。</p>
-<p>同时，Christopher Larkin 把《Sea of Sorrow》整张原声带共 15 首曲目免费传上了 YouTube，方便玩家直接重温悲伤船长 Captain Blueblood 的故事线。另外从之前实体版包装盒上的“多个免费内容包”措辞来看，《Steelslayer》很可能还不是《丝之歌》售后免费更新的最后一站。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ov-20261224-02-b2.webp"/></figure>
-<h2>2027 年还有两个伏笔：十周年与独立发行</h2>
-<p>年末博客最后两段话信息量同样不小。Team Cherry 专门提了一句，2027 年将迎来“一个近在眼前的重大周年纪念日”，他们手里攒了不少想分享的新东西。算算日子，初代《空洞骑士》是 2017 年 2 月发售的，明年正好满十周年，社区已经开始猜测会不会有初代高清化、Switch 2 原生升级或者十周年纪念企划。</p>
-<p>除了自己做游戏，这家阿德莱德小团队上个月还启动了“TC Presents”独立发行业务，在 Cherry Time 发布会上一口气亮出三款由朋友工作室开发的独立作品：《Blokkan: Secret of the Walking City》《Radio Rain》以及《The Botanist and the Translator》。有意思的是，最后这款植物解谜游戏的主创 Makoto Koji，正是游戏里大黄蜂的配音演员。12 月 23 日这天，这三款游戏的独立官网全部同步上线，Makoto Koji 还顺手画了一张大黄蜂带着三位新游主角同框的贺图。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ov-20261224-02-b3.webp"/></figure>
-<p>当年大家吐槽《丝之歌》一鸽六年、毫无音讯，现在倒好，本体发完半年内先白送一套海战扩展，紧接着又定档刺客小队扩展，顺带还做起了独立发行。Team Cherry 还是那套慢工出细活的路数，只是如今产能明显理顺了。</p>
-<p>本文为妙游社原创编译，发售节奏、角色背景与补丁说明核对自 Team Cherry 官方公告及外媒交叉报道。</p>
-<ul><li><a href="https://www.teamcherry.com.au/blog/holiday2026">Team Cherry 官方年末公告（2026-12-23）</a></li><li><a href="https://www.eurogamer.net/hollow-knight-silksong-second-expansion-steelslayer">Eurogamer：Hollow Knight: Silksong’s second free expansion, Steelslayer, is coming next year</a></li><li><a href="https://steamcommunity.com/games/1030300/announcements/detail/272068436871350201">Steam 官方《Sea of Sorrow》第二号补丁公告</a></li></ul>
-<figure><img alt="妙游社编辑卡片：仙可布（总编）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/xiankebu-card-web.webp"/></figure>]]></description>
-      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/ov-20261224-02-768x432.webp"/>
-    </item>
-    <item>
-      <title>PS5关税退税案被驳：索尼拿回5亿美元无需退给玩家</title>
-      <link>https://www.kmhgame.com/ps5-guan-shui-tui-shui-an-bei-bo-suo-ni-na-hui-5-yi-mei/</link>
-      <guid isPermaLink="true">https://www.kmhgame.com/ps5-guan-shui-tui-shui-an-bei-bo-suo-ni-na-hui-5-yi-mei/</guid>
-      <pubDate>Thu, 24 Dec 2026 01:36:24 GMT</pubDate>
-      <category>游戏产业</category>
-      <category>行业杂谈</category>
-      <description><![CDATA[<p>买贵了的 PS5，哪怕政府把关税退给了索尼，钱也不会回到玩家兜里。</p>
-<p>美国加州北区联邦地方法院法官 Charles R. Breyer 在 12 月 19 日批准了索尼的驳回动议，把一桩针对索尼互动娱乐的 PS5 关税退税集体诉讼打了回去。Game Developer 于 12 月 22 日披露了这份裁定细节。</p>
-<p>事情的源头是今年早些时候美国最高法院的一项裁决。高院判定特朗普政府依据《国际紧急经济权力法》加征的部分进口关税违宪，联邦政府随后面临向受影响进口商退还约 1300 亿美元税款的局面。索尼在之前的财报电话会上估算，自己能从这轮退税中拿回大约 5 亿美元。</p>
-
-<h2>买家告索尼赚了双份，法官一句话顶回</h2>
-<p>由 Amorey Walker 和 Bryce Foster-Quarles 等 PS5 消费者发起的这起诉讼，瞄准的就是这 5 亿美元。原告认为，索尼在关税生效期间上调了 PS5 的美国零售价，把税负转嫁给了买家；后来政府把关税退还给索尼，等于索尼手里同时握着涨价收入和政府退款，平白多捞了一笔横财。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ov-20261224-01-b1.webp"/></figure>
-<p>索尼接招很直接，向法院申请驳回起诉，理由是原告在法律上根本没有受损。法官 Charles R. Breyer 站到了索尼这一边。他在裁定书里写得很白：“原告付钱向索尼买 PlayStation，也确实拿到了 PlayStation。”</p>
-<p>在法院看来，消费者是在清清楚楚看到商品标价的情况下自愿掏钱下单的，而且也如约拿到了主机，交易在那一刻就已经完成。原告无法证明 PS5 涨价纯粹是由单一关税造成的，何况索尼方面也提出，零售定价还裹着通胀和其他供应链成本变动，不能只盯着税率算总账。</p>
-<p>判决书里还顺着原告的逻辑往下推了一步。法官认为，一旦承认上游某一项投入成本事后退还就要分给往期顾客，那以后公司拿到税收减免、和供应商重新谈下采购价，或者赶上有利的汇率波动，岂不是都得回头给买过东西的人退钱？这条口子在商业法律上行不通。</p>
-<h2>还没彻底结案，任天堂和微软都在看风向</h2>
-<p>索尼这次其实想一劳永逸，请求法院“永久驳回”，不让原告再折腾。但 Breyer 留了个活口，只判了一般驳回，给了原告 45 天时间去修改起诉书。接下来原告律师要想翻盘，就得找出更硬的证据，证明零售涨价和关税之间存在排他性的直接挂钩，或者补上能站住脚的欺诈指控。</p>
-<p>这纸裁定震动的不止索尼一家。同样在关税期间调过价的任天堂和微软，眼下也各自背着消费者的同类集体诉讼，诉求几乎一模一样，都是要求硬件厂商把政府退回的关税吐出来。任天堂此前在抗辩中已经亮明底牌：不管厂商出于什么理由调价，只要买家是按双方同意的价格成交的，事后就无权讨要退款。Breyer 的裁定，正好给任天堂和微软递了一块现成的挡箭牌。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ov-20261224-01-b2.webp"/></figure>
-<h2>同在关税风波里，唯独 Playdate 退过钱</h2>
-<p>把视线从御三家挪开，主机圈里其实真有主动把关税差价退给用户的例子。做黄色摇把掌机 Playdate 的小厂 Panic，之前因为通过官网直销把一批受关税加价影响的机器卖给了玩家，在税款出现松动后，直接把多收的那部分关税差价原路退还给了对应订单的买家。</p>
-<p>当然，Panic 体量小、走自营直销，每一笔订单清清楚楚；索尼、任天堂和微软绝大部分主机走的是沃尔玛、百思买这类第三方零售渠道，中间隔着经销差价、促销补贴和跨国物流，哪怕真想退，账目也根本拆不干净。法院的逻辑守住了零售交易的基本边界，只是当初咬牙按涨价买机器的玩家，心里难免有点膈应。</p>
-<p>45 天的改状期一晃就过，除非原告能掏出全新的法律依据，否则这场围绕 5 亿美元退税的拉锯战，大概率会以硬件大厂全员脱身收场。</p>
-<p>本文为妙游社原创编译，核心事实、案号与裁定引文核对自以下公开报道与官方文件。</p>
-<ul><li><a href="https://www.gamedeveloper.com/business/a-judge-rules-sony-has-no-obligation-to-pay-tariff-refunds-back-to-customers">Game Developer：Judge: Sony has no obligation to pass tariff relief to customers</a></li><li><a href="https://docs.justia.com/cases/federal/district-courts/california/candce/3:2026cv04121/469489/37">美国加州北区联邦地方法院裁定文书（3:2026-cv-04121）</a></li><li><a href="https://www.sony.com/en/SonyInfo/IR/library/er/pdf/26q1_sonyspeech.pdf">索尼 2026 财年第一季度财报演讲稿（PDF）</a></li></ul>
-<figure><img alt="妙游社编辑卡片：仙可布（总编）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/xiankebu-card-web.webp"/></figure>]]></description>
-      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/ov-20261224-01-768x432.webp"/>
-    </item>
-    <item>
-      <title>等了七年的《Project G.G.》喊停，那个白金早散了</title>
-      <link>https://www.kmhgame.com/deng-le-qi-nian-de-project-g-g-han-ting-na-ge-bai-jin-zao/</link>
-      <guid isPermaLink="true">https://www.kmhgame.com/deng-le-qi-nian-de-project-g-g-han-ting-na-ge-bai-jin-zao/</guid>
-      <pubDate>Thu, 24 Dec 2026 01:09:37 GMT</pubDate>
-      <category>游戏产业</category>
-      <category>行业杂谈</category>
-      <description><![CDATA[<p>12 月 23 日，白金工作室在官网放出一篇高管圆桌访谈，社长稻叶敦志正式确认《Project G.G.》暂停开发。他说这款游戏还是沿用白金“老一套”的做法，在大项目上不断叠加新挑战，底层撑不住的脆弱处露了馅，只能喊停。旁边的副社长山根隆雄补了一句，同期团队冒出了另一个更想优先去做的项目，以后也不是绝对不重启，只是眼下没有任何排期。</p>
-<p>2020 年 2 月首曝那会儿，神谷英树把《Project G.G.》定成《红侠乔伊》《神奇 101》之后的“英雄三部曲”终章。预告片里少年变身巨型特摄英雄硬刚怪兽，当时不少动作玩家跟着热血了一阵。快七年过去，等来一句没有排期的暂停，大家心里其实早凉了一半。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261224-0909-01-b1.webp"/></figure>
-<p>爱玩动作游戏的人，很难不对白金带着点偏爱。当年上手《猎天使魔女》，卡着敌人出招那一瞬闪避进魔女时间，玩《合金装备崛起：复仇》顶着重金属摇滚把巨型机甲切碎，还有《征服》里踩着膝盖滑铲开子弹时间。到了《尼尔：机械纪元》的 2B 换武器连招和《异界锁链》双线牵着雷基恩打架，那种按下去浑身通透的打击感，全行业确实没几家能替代。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261224-0909-01-b2.webp"/></figure>
-<p>白金的游戏画面预算经常紧巴巴，剧情也时不时发癫，只要按上手柄那一瞬的反馈对味，玩家照样肯买单。</p>
-<p>早在 2014 年微软发布会，《龙鳞化身》那段骑着巨龙挥剑的实机就把一大批玩家看馋了。熬到 2017 年，微软突然一刀把项目砍掉。2019 年，玩家盼了好几年的《碧蓝幻想：Relink》也出了岔子，白金半路撤出，最后靠 Cygames 自己收尾做完。再到如今停摆的《Project G.G.》，大饼画得一个比一个燃，真能端上桌的却没几个。</p>
-<p>稻叶敦志在这次圆桌里自己把底兜了出来。白金早年干活讲究“只要好玩什么都行”，研发全靠建了拆、拆了建，好几个项目都在中途卡死，要么重排优先级，要么干脆推倒重来。这种靠手工作坊硬熬手感的路子，放到十几年前的小体量游戏里能磨出神作，一碰现代大作动辄上百号人的周期，基本次次翻车，最后只能砍掉止损，空等好几年的全是玩家。</p>
-<p>2020 年拿了腾讯投资后，白金管理层又一门心思往长线服务型游戏上扑。2022 年 3 月跟 Square Enix 联手端出来的《巴比伦的陨落》，把白金攒了十几年的好口碑砸了个结实。脏兮兮的油画滤镜配上一套枯燥的刷装备循环，满屏内购把白金最拿手的动作爽感切得稀碎。游戏上线没多久 Steam 同时在线就掉进个位数，不到一年，2023 年 2 月直接关服停运。</p>
-<p>《巴比伦的陨落》摔得那么惨，管理层还是铁了心要转型、要“换挡”。</p>
-<p>这一换挡，把白金这帮做动作游戏的主力全换散了。2023 年底，一直公开看不上服务型游戏的神谷英树率先出走，后来受访时说再留下去自己的创造力会死掉。2025 年 2 月，他在油管发了一期“前白金导演酒局”视频，居酒屋里一桌举着酒杯的，几乎就是白金过去十年的全部班底：《异界锁链》导演兼《尼尔：机械纪元》主设田浦贵久、《合金装备崛起》导演斋藤健治、《猎天使魔女 3》导演宫田祐辅、《猎天使魔女起源》导演 Abebe Tinari，还有《极度混乱》人设山中雅贵。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261224-0909-01-b3.webp"/></figure>
-<p>差不多同一时期，2025 年初白金顺手把官网大改版，一大批老作品页面和旧开发日志直接清掉。前员工 JP Kellams 忍不住在社交平台上开喷，说公司这是在抹掉自己的历史。昨天访谈里聊起这批核心主创接连离开，稻叶敦志回了四个字“毫无遗憾”，说过去几年是公司的转型与求生，理念不合只能分道扬镳。</p>
-<p>去年 10 月，白金跟光荣特库摩 Team Ninja 联手、微软发行的《忍者龙剑传 4》上市，今年 3 月还发了资料片《The Two Masters》。不少动作玩家原本没抱多大指望，捏着鼻子进去试了一圈，结果发现高速切招和动作爽度还真在线。只要老老实实做纯粹的单机动作游戏，白金手上的基本功其实没丢。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261224-0909-01-b4.webp"/></figure>
-<p>以后白金大概还能继续活着，靠合作项目做出几款手感扎实的新作。只是当年敢把《神奇 101》《异界锁链》这种怪点子硬搓出来的那批人，确实散了。</p>
-<p>本文为妙游社原创报道，文中提及的访谈原话、项目节点与人员变动核对自以下公开来源：</p>
-<ul><li><a href="https://www.gematsu.com/">PlatinumGames 官网圆桌访谈 / Gematsu：稻叶敦志与山根隆雄确认《Project G.G.》暂停开发（2026 年 12 月 23 日）</a></li><li><a href="https://www.videogameschronicle.com/">VGC / IGN：稻叶敦志回应“建了拆”旧研发模式与核心主创离职潮（2026 年 12 月）</a></li><li><a href="https://store.steampowered.com/app/2627260/NINJA_GAIDEN_4/">Steam 商店：《Bayonetta》《NieR:Automata》《The Wonderful 101: Remastered》《NINJA GAIDEN 4》官方页面</a></li></ul>
-<figure><img alt="妙游社编辑卡片：阮文浩（商务编辑）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/ruanwenhao-card-web.webp"/></figure>]]></description>
-      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261224-0924-01-2b.webp"/>
-    </item>
-    <item>
-      <title>AI 病毒 Mod 逼停《土豆兄弟》工坊，点订阅都得防木马</title>
-      <link>https://www.kmhgame.com/ai-bing-du-mod-bi-ting-tu-dou-xiong-di-gong-fang-dian-ding/</link>
-      <guid isPermaLink="true">https://www.kmhgame.com/ai-bing-du-mod-bi-ting-tu-dou-xiong-di-gong-fang-dian-ding/</guid>
-      <pubDate>Thu, 24 Dec 2026 00:46:56 GMT</pubDate>
-      <category>游戏产业</category>
-      <category>行业杂谈</category>
-      <description><![CDATA[<p>12 月 23 日，离圣诞放假只剩最后一天，Valve 突然把《土豆兄弟》（Brotato）的 Steam 创意工坊给锁了。</p>
-<p>所有新 Mod 上传、旧 Mod 更新一律喊停。负责这款游戏后续开发的 Evil Empire（接手《死亡细胞》更新的那支团队）派社区人员 Dalloks 在 Steam 上发了条公告：“在我们这个时代，随着 AI 让制作这类 Mod 变得更容易，每天上传的恶意 Mod 数量已经达到临界点，我们开始担心装了 Mod 的《土豆兄弟》玩家的安全。正因如此，V 社在收到我们对病毒 Mod 的多次举报后，决定暂时停止创意工坊的新内容提交。”</p>
-<p>《土豆兄弟》全平台卖了超过 1000 万份，Steam 上 10 万多条评测、95% 好评。很多玩家买完本体刷腻了，全指着创意工坊里的新角色、新武器和各种离谱魔改继续玩，平时翻到个缩略图顺眼、介绍看着像模像样的 Mod，鼠标顺手就点“订阅”了。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261224-0846-01-b1.webp"/></figure>
-<p>真没几个人会在创意工坊里防着电脑中木马。</p>
-<p>《土豆兄弟》最早是法国开发者 Thomas Gervraud 用 Godot 引擎做的，平时靠 Godot ModLoader 加载的正常扩展包，拆开看基本就是 .gd 脚本、.tscn 场景和贴图素材，全关在引擎沙盒里跑。以前撞上个写得稀烂的 Mod，顶多进游戏闪退、报错或者把存档搞坏，很少波及系统本身。</p>
-<p>这次混进工坊的恶意包直接钻了编译库的空子。外媒和玩家社区拆包后发现，黑产拿 AI 工具把热门 Mod 批量扒下来换壳，封面图和英文简介全让 AI 生成，混在热心玩家的作品里，包里却偷偷塞进编译好的恶意 .dll 文件。</p>
-<p>.dll 跟着游戏一加载，直接跳出 Godot 沙盒，拿到跟当前 Windows 账号一样的本地权限。</p>
-<p>Reddit 的 r/brotato 社区版主和玩家已经整理出中招电脑里的具体痕迹。这批恶意 .dll 跑起来后会悄悄连上外部远控服务器，往本地拉二阶段木马：%TEMP% 目录下多出一个 ggbh_boot.log，%LOCALAPPDATA% 里建起一个叫 DeskMateHost 的隐藏文件夹，%LOCALAPPDATA%MicrosoftWindowsCaches 底下塞满 cs_ 开头的缓存文件，注册表 HKEY_CURRENT_USERSoftwareMicrosoftWindowsCurrentVersionRun 里还会被写入一条名叫 WindowsSecurityHealth 的开机自启项，名字仿冒微软自带的系统安全中心。</p>
-<p>如果这几天刚好给《土豆兄弟》装过眼生的新 Mod，最好开一下任务管理器瞅瞅有没有 DeskMateHost 进程，顺手把上面几个文件夹和注册表里那条冒牌安全中心清掉，再跑一遍杀毒软件的离线全盘扫描。因为这类 .dll 能把本地数据往远控服务器回传，真查出痕迹，得换台干净设备把 Steam、邮箱和常用密码全改一遍。r/brotato 帖子里好几个老哥干脆劝中招的人别费劲手动清理了，直接重装系统省心。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261224-0846-01-b2.webp"/></figure>
-<p>翻翻今年下半年的 Steam 讨论区，9 月份沙盒游戏《人类游乐场》（People Playground）的工坊就爆发过一次蠕虫级别的恶意 Mod 事故。攻击者往热门条目里注入或者靠自动更新推送编译好的 C# 恶意代码，玩家一开游戏，本地个人文件和配置就被清空，Steam 统计数据被改乱，Discord 用户名往外漏，玩家自己的 Steam 账号也会被劫持，在后台自动把带毒的 Mod 复制发到别的工坊页面。作者 Studio Minus 没别的招，先关工坊，最后上线永久限制，干脆把创意工坊里任意 C# 脚本的执行权限一刀砍死。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261224-0846-01-b3.webp"/></figure>
-<p>紧跟着 10 月 15 日，多人合作做菜游戏《速速上菜》（PlateUp!）也遭了头一回投毒。恶意账号传了《豚骨拉面》《蛋包饭》《豪华玉米片》三个菜谱 Mod，里头全藏着恶意脚本。16 日代码激活大概 4 个小时就被抓包截停，直接中招的玩家只有 4 个左右。开发团队连夜封号、删包、打补丁堵脚本，同样先把新 Mod 上传锁了一阵。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261224-0846-01-b4.webp"/></figure>
-<p>9 月和 10 月那两回，大多还是个别懂逆向的人手动搓包、零星往里塞，玩家踩坑举报、开发者手删，好歹还能按住。到了 12 月下旬《土豆兄弟》这里，AI 工具把换壳伪装和打包夹带 .dll 变成了批量干活，天天往工坊里灌，靠玩家肉身踩雷再去举报，手速根本追不上。</p>
-<p>公告发完正好撞上 Evil Empire 放圣诞假，这几天工坊里的上传和更新全停了。按官方的说法，等假期回来重开，也不敢再放开自由上传，得改成人工精选审核，往后每一个新 Mod 想上架，都得先交到开发团队手里人工查一遍安全，点了头才能放出来给玩家下载。Dalloks 在文末向守规矩的 Mod 作者道了歉，补了一句安全第一。</p>
-<p>12 月初，V 社刚因为大量 AI 垃圾游戏和 Demo 挤爆审核队列，取消了明年 2 月的 Steam 新品节。没过三周，黑产拿着同样的 AI 工具摸进了创意工坊，开始往玩家电脑里塞木马。</p>
-<p>《土豆兄弟》背后好歹还站着做过《死亡细胞》后续开发的 Evil Empire，节后大不了抽几个人出来兼职审包，顶多是玩家和 Mod 作者多等几天审核、碰上团队休假全员原地停更。可 Steam 上靠创意工坊撑着长线人气的单人作者和三五人小团队多了去了，平时修 Bug、赶新版本都焦头烂额，哪抽得出人天天去拆包查 .dll。</p>
-<p>以后逛创意工坊碰到眼生的新 Mod，点“订阅”前多半得先点进作者主页瞅一眼上传记录，再留意包里有没有莫名其妙的 .dll 文件了。</p>
-<p>本文为妙游社原创报道，文中提及的事件、公告引语与排查信息核对自以下公开来源：</p>
-<ul><li><a href="https://store.steampowered.com/app/1942280/Brotato/">Steam 官方公告：Brotato《A word about the Workshop》（2026 年 12 月 23 日）</a></li><li><a href="https://www.pcgamer.com/software/ai/brotato-suspends-steam-workshop-support-because-of-malicious-mods-being-made-with-ai-we-feared-for-the-safety-of-brotato-modded-players/">PC Gamer：Brotato suspends Steam Workshop support because of malicious mods being made with AI</a></li><li><a href="https://store.steampowered.com/app/1118200/People_Playground/">Steam 商店：《People Playground》（人类游乐场）官方页面</a></li><li><a href="https://store.steampowered.com/app/1599600/PlateUp/">Steam 商店：《PlateUp!》（速速上菜）官方页面</a></li></ul>
-<figure><img alt="妙游社编辑卡片：仙可布（总编）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/xiankebu-card-web.webp"/></figure>]]></description>
-      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261224-0846-01-768x432.webp"/>
     </item>
   </channel>
 </rss>
