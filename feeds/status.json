@@ -6,7 +6,7 @@
   "error": null,
   "items": 21,
   "newest": "2026-12-16T16:00:00Z",
-  "checked_at": "2026-12-29T04:42:33Z"
+  "checked_at": "2026-12-29T13:41:40Z"
  },
  {
   "id": "lol-dev",
@@ -15,7 +15,7 @@
   "error": null,
   "items": 24,
   "newest": "2026-12-18T16:00:00Z",
-  "checked_at": "2026-12-29T04:42:33Z"
+  "checked_at": "2026-12-29T13:41:40Z"
  },
  {
   "id": "gameres-25",
@@ -24,7 +24,7 @@
   "error": null,
   "items": 30,
   "newest": "2026-12-29T01:26:00Z",
-  "checked_at": "2026-12-29T04:42:33Z"
+  "checked_at": "2026-12-29T13:41:40Z"
  },
  {
   "id": "thepaper-tag-1909025",
@@ -33,7 +33,7 @@
   "error": null,
   "items": 10,
   "newest": "2026-08-22T03:48:13Z",
-  "checked_at": "2026-12-29T04:42:33Z"
+  "checked_at": "2026-12-29T13:41:40Z"
  },
  {
   "id": "kmhgame",
@@ -41,8 +41,8 @@
   "ok": true,
   "error": null,
   "items": 30,
-  "newest": "2026-12-29T03:10:14Z",
-  "checked_at": "2026-12-29T04:42:33Z"
+  "newest": "2026-12-29T07:07:53Z",
+  "checked_at": "2026-12-29T13:41:40Z"
  },
  {
   "id": "jamesclear-3-2-1",
@@ -51,7 +51,7 @@
   "error": null,
   "items": 24,
   "newest": "2026-12-24T14:00:00Z",
-  "checked_at": "2026-12-29T04:42:33Z"
+  "checked_at": "2026-12-29T13:41:40Z"
  },
  {
   "id": "gamersky-review",
@@ -60,6 +60,6 @@
   "error": null,
   "items": 30,
   "newest": "2026-12-17T14:00:00Z",
-  "checked_at": "2026-12-29T04:42:33Z"
+  "checked_at": "2026-12-29T13:41:40Z"
  }
 ]
