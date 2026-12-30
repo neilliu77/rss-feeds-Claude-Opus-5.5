@@ -8,7 +8,176 @@
     <atom:link href="https://raw.githubusercontent.com/neilliu77/rss-feeds-Claude-Opus-5.5/main/feeds/kmhgame.xml" rel="self" type="application/rss+xml"/>
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub"/>
     <generator>rssgen (GitHub Actions)</generator>
-    <lastBuildDate>Tue, 29 Dec 2026 07:07:53 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 01:36:16 GMT</lastBuildDate>
+    <item>
+      <title>《Elin》作者停更谈AI：练级20年，别人开局99级</title>
+      <link>https://www.kmhgame.com/elin-zuo-zhe-ting-geng-tan-ai-lian-ji-20-nian-bie-ren-kai/</link>
+      <guid isPermaLink="true">https://www.kmhgame.com/elin-zuo-zhe-ting-geng-tan-ai-lian-ji-20-nian-bie-ren-kai/</guid>
+      <pubDate>Wed, 30 Dec 2026 01:36:16 GMT</pubDate>
+      <category>游戏产业</category>
+      <category>行业杂谈</category>
+      <description><![CDATA[<p>在 Steam 上玩《Elin》的玩家，最近大概都有同一个疑问：作者怎么突然不怎么推代码更新了？</p>
+<p>作为 2007 年免费经典名作《Elona》的正统续作，《Elin》自 2024 年 11 月 1 日以 110 元国区定价开启抢先体验以来，已经在 2026 年卖出超过 35 万份，近 9000 条 Steam 评测里有 92% 给出好评。虽然 12 月 22 日官方照旧发了月度社区简报，但实质性的功能更新已经沉寂了一阵。直到 12 月 27 日，单人作者 noa 把原本写在 Discord 社区的长文搬上 X，才把迟更新的真实原因摊了出来。</p>
+
+<h2>练了二十年手艺，突然被新模型晃了神</h2>
+<p>长文开头先是老老实实向玩家道歉，并承诺年内就会恢复更新，但后面的篇幅几乎全在聊最近这一轮 AI 技术推进对自己的冲击。noa 点名提到了近期接连放出的 GPT-6.3 Astra 与 Opus 5.6 等新一代模型，指出单看画面和基础搭建，哪怕完全没有游戏开发底子的新手，现在几天内也能做出接近 3A 水准的成品。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ov-20261230-06-b1.webp"/></figure>
+<p>他甚至坦言，其实上一代模型就已经强到让他开始动摇，认真考虑过要不要从程序员岗位退休。“我当时真的挺受震撼，”noa 在帖子里写道，“过去一个人需要攒十年知识和经验才能做出来的东西，最夸张的情况下 AI 只需要几个小时就能搞定。”</p>
+<p>独立开发和单人做游戏在过去之所以能成立，很大程度上正是因为编程、管线与内容堆砌的门槛足够高，老兵花了十年、二十年攒下的手艺，天然形成了一道护城河。AI 把门槛拉平之后，这种护城河瞬间就淡了。</p>
+<p>noa 用了一个玩家一眼就能看明白的比喻来形容这种心情：“这就像一款你老老实实练了 20 年级的网游，突然某天出了个更新，让任何人开局直接 99 级。”他还补了一句，无论外界觉得 AI 是好是坏，这已经是摆在许多游戏开发者面前的现实。</p>
+<h2>真正让他在意的，是玩家每天只有那几小时</h2>
+<p>话说到这儿，noa 对《Elin》自身商业盘子的判断倒很清醒。他觉得《Elin》本质上更接近个人热爱驱动的兴趣作品，本来就不是奔着跟风抢赛道去的，所以即便未来冒出一大堆 AI 做的新游，短期内也谈不上直接的竞争威胁。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ov-20261230-06-b2.webp"/></figure>
+<p>但他接着点出了一个更难解的问题：就算主动退出竞争圈，也躲不开整体生态的挤压。因为 AI 越强，市场上冒出来的新游戏就越多，可玩家每天能分给一款游戏的时间总量并不会跟着变长。“一款还按照老步调慢慢精雕细琢的作品，一眨眼就可能被时代甩在后面，”noa 在文里写下这样的担忧，认为老派手搓游戏还是会一点点流失玩家注意力。</p>
+<p>眼下摆在他面前的是一道两难选择题：继续沿用自己最习惯的纯手工慢节奏去磨《Elin》，还是把开发流接进 AI 提效，以免在更快的时代节奏里掉队。他自己还没有拍板，只说明接下来大概率会有不少试错期。</p>
+<p>长文末尾，noa 给老玩家吃了一颗定心丸：他对继续开发《Elin》的热情一点没减，年内就会把更新接上，也希望社区能多给一点耐心。从 2007 年写出《Elona》到现在快二十年，这位单人作者当年亲手挖出来的自由度与奇思妙想还在 Steam 上卖着，只是这一次，连练到满级的老玩家也得重新适应新版本的游戏规则了。</p>
+<p>本文为妙游社原创编译报道，开发者发言、游戏销量与评测数据均核对自 AUTOMATON 报道、开发者 X 原帖及 Steam 商店页面。</p>
+<ul><li><a href="https://automaton-media.com/en/news/elona-and-elin-solo-developer-voices-worries-over-rapid-ai-advancements-impacting-experienced-indie-creators/">AUTOMATON：Elona and Elin solo developer voices worries over rapid AI advancements impacting experienced indie creators</a></li><li><a href="https://store.steampowered.com/app/2135150/Elin/">Steam 官方商店页：Elin</a></li><li><a href="https://x.com/elocat/status/2137173180976377935">开发者 noa（@elocat）X 原帖</a></li></ul>
+<figure><img alt="妙游社编辑卡片：仙可布（总编）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/xiankebu-card-web.webp"/></figure>]]></description>
+      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/ov-20261230-06-768x432.webp"/>
+    </item>
+    <item>
+      <title>《战锤40K:黑暗异端》延至2月25日，或登NS2</title>
+      <link>https://www.kmhgame.com/zhan-chui-40k-hei-an-yi-duan-yan-zhi-2-yue-25-ri-huo-deng/</link>
+      <guid isPermaLink="true">https://www.kmhgame.com/zhan-chui-40k-hei-an-yi-duan-yan-zhi-2-yue-25-ri-huo-deng/</guid>
+      <pubDate>Wed, 30 Dec 2026 01:36:15 GMT</pubDate>
+      <category>游戏产业</category>
+      <category>游戏热点</category>
+      <description><![CDATA[<p>原本盯紧了 1 月底档期的战锤老哥，这次要多等四个星期了。12 月 29 日，Owlcat Games 在 Steam 社区与媒体通稿里正式确认，小队探索向 cRPG《战锤 40K：黑暗异端》（Warhammer 40,000: Dark Heresy）将从原定的 2027 年 1 月 28 日顺延至 2027 年 2 月 25 日发售。</p>
+<p>已经公布的平台阵容没有变动，届时游戏仍将同步登陆 PC（Steam、GOG、Epic 游戏商城）以及 PS5、Xbox Series X/S 主机。根据 Steam 中文商店页信息，本作确定支持简体中文界面与字幕，语音部分则提供完整英语配音。</p>
+
+<h2>卡利西斯星区还有一堆细节没磨完</h2>
+<p>说起这四周的跳票，Owlcat 的解释倒也坦白。工作室在公告开头拿战锤梗自嘲“神皇多给了开发者一点时间”，随后直指症结：在黑暗的第 41 个千年里，卡利西斯星区除了藏着异端分子，还留下一批亟待修整的打磨问题。团队在临近发售前重新过了一遍整套进度，决定多留出这段窗口把战斗机制和细节顺一遍，免得赶工交出一份半成品。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ov-20261230-05-b1.webp"/></figure>
+<p>跑过《开拓者：正义之怒》和《战锤 40K：行商浪人》的玩家大概都能理解 Owlcat 的选择。这家团队向来擅长堆料、文本量大且系统分支极细，前两作发售初期没少因为后半程的 Bug 和机制冲突被社区挑刺。这次在 1 月下旬临门一脚踩下刹车，只往后挪一个月，至少说明大框架已经跑通，剩下主要是修边幅和清隐患。</p>
+<p>和《行商浪人》满星域跑商的宏大路数有所区别，《黑暗异端》把镜头拉近到了更阴暗的审判庭调查线。玩家扮演帝国审判庭侍仆，带着小队在阴影角落里查案、揪阴谋、做道德抉择，连同行伙伴都塞进了话题度很高的克鲁特女性角色 Ra’akhti。</p>
+<h2>测试延到二月中旬，那句暗示让外媒盯上 Switch 2</h2>
+<p>随着发售日后移，Owlcat 把官网和社区的配套节点也一起往后推了一轮。原本打算 1 月初关闭的官网 Founder 创始人资格认购，现在延长到 2 月 4 日截止；面向早鸟玩家的 Scintilla 区域封闭 Beta 测试，也从原计划顺延到 2 月 11 日才关服，多出来的时间正好用来做上线前最后收口。至于买过实体典藏版的玩家，官方承诺会在 2 月 25 日发售后不久陆续发货，新加入的创始人也能一起配货。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ov-20261230-05-b2.webp"/></figure>
+<p>真正勾起主机玩家胃口的，是公告里夹着的一句伏笔。Owlcat 提到，团队利用延期的这段时间，也在努力“确保游戏在首发当天就能面向尽可能多的玩家推出”，并称后续准备妥当后会单独发公告说明。</p>
+<p>IGN 编辑 Wesley Yin-Poole 在报道里直接点破，这番表态听起来很像 Owlcat 正在把 Nintendo Switch 2 版往首发阵营里塞。眼下官方还没有把新平台名字写死在公告里，但 2 月 4 日创始人通道关闭、2 月 11 日测试收尾之前，答案很快就会揭晓。</p>
+<p>本文为妙游社原创编译报道，新发售日期、测试排期与官方声明均核对自 Steam 官方公告、IGN 及 Gematsu 公开报道。</p>
+<ul><li><a href="https://www.ign.com/articles/warhammer-40000-dark-heresy-gets-new-release-date-after-month-long-delay-confirmation">IGN：Warhammer: 40,000: Dark Heresy Gets New Release Date After Month-Long Delay Confirmation</a></li><li><a href="https://store.steampowered.com/news/app/3710600/">Steam 官方公告：Warhammer 40,000: Dark Heresy — Release Date Update</a></li><li><a href="https://www.gematsu.com/2026/12/warhammer-40000-dark-heresy-delayed-to-february-25-2027">Gematsu：Warhammer 40,000: Dark Heresy delayed to February 25, 2027</a></li></ul>
+<figure><img alt="妙游社编辑卡片：仙可布（总编）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/xiankebu-card-web.webp"/></figure>]]></description>
+      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/ov-20261230-05-768x432.webp"/>
+    </item>
+    <item>
+      <title>《GTA 6》肖像案曝光邮件，R星早明言只用声音</title>
+      <link>https://www.kmhgame.com/gta-6-xiao-xiang-an-pu-guang-you-jian-r-xing-zao-ming-yan/</link>
+      <guid isPermaLink="true">https://www.kmhgame.com/gta-6-xiao-xiang-an-pu-guang-you-jian-r-xing-zao-ming-yan/</guid>
+      <pubDate>Wed, 30 Dec 2026 01:36:14 GMT</pubDate>
+      <category>游戏产业</category>
+      <category>行业杂谈</category>
+      <description><![CDATA[<p>《GTA 6》11 月上线刚横扫美国销量榜，12 月底就又被一张法院传票拽上了头条。上周在纽约州最高法院提起这起肖像权诉讼的，是曾参与本作前期录制的演员 George Anthony Richardson。他指控 Rockstar Games 和母公司 Take-Two 擅自拿他的脸和体态，做出了第三章重要角色 Boobie Ike。</p>
+<p>Boobie Ike 在游戏里的戏份不算轻。按照官方设定，他是罪恶城本地的商业大佬，手握房产、俱乐部和唱片厂牌，还直接登上了游戏封面和多轮宣传海报。问题在于，游戏片尾演职员表里写着的 Boobie Ike 演员是 Mike Forbs，而 Richardson 的名字挂在路人群体“The Local Population”那一栏里。</p>
+<p>诉讼传出没几天，IGN 援引《纽约邮报》披露的一批法庭附件，把双方半年前的往来邮件摆到了台面上。邮件记录显示，Rockstar 早在游戏发售前五个月就已经把话说绝了。</p>
+
+<h2>选角总监的六月邮件，把话说得没有半点余地</h2>
+<p>在 2026 年 6 月 29 日发出的一封邮件里，Rockstar 选角总监 Cali Elizabeth Moore（她本人也是《荒野大镖客 2》里 Abigail Marston 的演员）直接回复了 Richardson 的质疑。她在邮件中写道：“你的角色现在和未来都不会出现在任何宣传物料中，本项目也绝不会以任何形式使用你的外貌。没有任何角色在任何程度上长得像你，因为我们的扫描团队从未扫描过你的肖像。再明确一遍，项目里只有你的声音。”</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ov-20261230-04-b1.webp"/></figure>
+<p>Richardson 对此并不买账。他在诉状和材料里回忆，自己从 2022 年 6 月起就进组做动作捕捉与配音，现场被要求站在多台环绕摄像机中间移动和转头，因此他不相信自己“从未被扫描过”。</p>
+<p>熟悉工业化 3A 管线的从业者其实都很清楚，进了动捕棚和“用你的脸建角色”是两码事。在多机位动捕中，演员被采集的往往只是肢体轨迹和表演节奏，成片完全可以把这套动作套到另一位演员的脸模或美术捏出来的角色头上。此前《漫威蜘蛛侠》跨代替换主角脸模，动捕演员也依然是同一批人。</p>
+<p>等到 11 月《GTA 6》正式发售后，Richardson 再次找到 Rockstar 交涉，称不仅有网红私信问他是不是 Boobie Ike 的演员，他自己也在第三方周边商品上看到了和自己神似的图案。Moore 在后续沟通中重申了此前的答复，Take-Two 法务团队也给出书面说明：他的录音确实只用在“The Local Population”里，约定报酬已经结清，演职员表也不会更改。</p>
+<h2>真身下场怼人，法院索赔走上老路</h2>
+<p>眼看自己签了字的合同和署名被质疑，官方演职员表上的正牌 Boobie Ike 演员 Mike Forbs 干脆自己在社交平台 X 下了场。他直接发帖声明自己才是“真正的 Boobie Ike”，还顺手调侃了一句：“想当 Boobie 的人比想当 Lucia 的粉丝还多。”</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ov-20261230-04-b2.webp"/></figure>
+<p>目前 Richardson 已经把 Rockstar Games、Take-Two Interactive 以及负责具体制作的 Take 2 Productions 一并告上纽约州最高法院，诉由涵盖违约、不当得利、侵犯隐私与违反纽约州公开权法规，具体索赔金额尚未公开。</p>
+<p>从过往记录看，跟 Rockstar 打肖像权官司并不好赢。2014 年好莱坞女星林赛·罗韩曾起诉《GTA 5》支线任务影射自己被狗仔追拍，官司打了几年最终以败诉收场。2023 年底《GTA 6》首支预告片放出后，被称为“佛罗里达小丑”的 Lawrence Sullivan 也曾闹着要 R 星赔钱，后来态度软下来改口说只求给个配音活，结果官方还真顺水推舟，在正式版里把他塞进了“The Local Population”的配音名单。</p>
+<p>根据 Eurogamer 披露的销售追踪，11 月发售的《GTA 6》已经打破美国游戏史首销美元销售额纪录，还把当月美国游戏硬件消费整体拉高了 56%。在这样体量的爆款面前，哪怕是一次小范围的群演合同纠纷，也会被无限放大。如果原告拿不出邮件之外的实质扫描证据，这桩官司大概率还得在白纸黑字的合同条款里见分晓。</p>
+<p>本文为妙游社原创编译报道，事件经过、邮件原文与双方回应核对自 IGN、Eurogamer 公开报道及法庭文件转述。</p>
+<ul><li><a href="https://www.ign.com/articles/gta-6-lawsuit-documents-reveal-rockstar-emails-to-actor-suing-over-boobie-ike-likeness">IGN：GTA 6 Lawsuit Documents Reveal Rockstar Emails to Actor Suing Over Boobie Ike Likeness</a></li><li><a href="https://www.eurogamer.net/gta-6-actor-lawsuit-rockstar-boobie-ike-likeness">Eurogamer：GTA 6’s credited Boobie Ike hits back at lawsuit claiming the character was based on someone else</a></li></ul>
+<figure><img alt="妙游社编辑卡片：仙可布（总编）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/xiankebu-card-web.webp"/></figure>]]></description>
+      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/ov-20261230-04-768x432.webp"/>
+    </item>
+    <item>
+      <title>砍掉抽卡改买断，《龙之剑:觉醒》破50万将登NS2</title>
+      <link>https://www.kmhgame.com/kan-diao-chou-ka-gai-mai-duan-long-zhi-jian-jue-xing-po-50/</link>
+      <guid isPermaLink="true">https://www.kmhgame.com/kan-diao-chou-ka-gai-mai-duan-long-zhi-jian-jue-xing-po-50/</guid>
+      <pubDate>Wed, 30 Dec 2026 00:36:07 GMT</pubDate>
+      <category>游戏热点</category>
+      <category>游戏设计</category>
+      <description><![CDATA[<p>年初在韩国刚上线就闹出解约风波、差点连 Steam 门都进不来的《龙之剑:觉醒》（DragonSword: Awakening），年底居然交出了一张 50 万份的买断成绩单。</p>
+<p>12 月 29 日，韩国开发商 HOUND13 社长朴正植（Park Jungsic，ID：Ropie）在 Steam 社区发布年末感谢信，宣布旗下开放世界动作 RPG《龙之剑:觉醒》自 7 月下旬上线以来，全球销量已经突破 50 万份。</p>
+<p>伴随这份成绩单落地的，还有工作室给 2027 年画好的路线图：PS5 与任天堂 Switch 2 版本已经进入筹备阶段，此前答应玩家要补齐的日语配音与重新翻译工作也会继续兑现。</p>
+
+<h2>年初韩服刚凉透，年中靠法院驳回禁令才挤上 Steam</h2>
+<p>HOUND13 由《龙之谷》联合创始人朴正植带队创立，最早手里捏着的是一张典型的韩国商业网游牌。2026 年 1 月，本作曾以免费抽卡网游《Dragon Sword》的形态在韩国国内上线，由老牌厂商 Webzen 负责发行。</p>
+<p>结果上线不到一个月双方就翻了脸。HOUND13 以 Webzen 未按合同约定支付最低保证金为由宣布解约，随后干脆决定把整套系统推倒重做，砍掉所有内购与抽卡机制，改名《龙之剑:觉醒》走自发行路线直接搬上 Steam 卖买断制。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ov-20261230-03-b1.webp"/></figure>
+<p>Webzen 自然不肯放手，一度以开发商单方面解约无效、涉嫌未经授权使用发行商翻译文本为由向法院申请禁令，试图在发车前把 Steam 版摁死。好在 7 月 22 日韩国法院驳回了 Webzen 的全部禁令主张，认定发行商未履约在前，这才让游戏赶在 7 月下旬（Steam 国区页面显示 7 月 22 日，海外时区记为 7 月 23 日）惊险开卖。</p>
+<blockquote><p>“走到今天这条路从不轻松。正因为大家在艰难时刻依然信任我们、为我们加油，我们才在年底拿下了这个曾经看上去不可能的目标。”</p></blockquote>
+<h2>彻底剥离抽卡后，中国玩家撑起了主力口碑</h2>
+<p>不少网游半路改做单机买断时，只是顺手把充值商城关掉，数值养成和卡关节奏依然残留着逼氪味道。HOUND13 这次重做没被 Steam 玩家骂惨，主要因为团队把 19 名可操作角色和核心养成全都改成了随剧情探索与任务推进直接解锁，既保留了虚幻引擎 5 动画渲染下的连携战斗手感，又拿掉了抽卡门槛。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ov-20261230-03-b2.webp"/></figure>
+<p>翻看 Steam 后台公开的评价分布，能看到一个很有意思的细节：目前《龙之剑:觉醒》全部 4053 篇评测里好评率为 91%（特别好评），过去 30 天新增的 385 篇评测也维持在 85%。而在这四千多条评价里，简体中文用户一家就占了 3629 篇，给出 82% 的好评率。</p>
+<p>国内喜欢刷动作连招和动画风 RPG 的单机玩家，实打实把这只刚打完官司的小团队托出了泥潭。由于早期文本翻译生硬、缺配音的问题没少被玩家吐槽，朴正植在年末信里再次把“日语配音”和“重新翻译”写进承诺清单，还明确表示会继续开发后续篇章，把故事往下讲完。</p>
+<p>随着 PS5 与 Switch 2 移植排上日程，加上 Steam 目前正在挂着 75 折年末特惠，《龙之剑:觉醒》算是从年初那场险些胎死腹中的发行商闹剧里彻底活了过来。</p>
+<p>本文为妙游社原创编译报道，销量数据、主机移植计划及官司脉络核对自 Gematsu、Automaton 及 Steam 官方公告与商店页面。</p>
+<ul><li><a href="https://www.gematsu.com/2026/12/dragonsword-awakening-sales-top-500000">Gematsu：DragonSword: Awakening sales top 500,000</a></li><li><a href="https://store.steampowered.com/news/app/4570720/view/1852363463774138">Steam 官方公告：Thank You for 500,000 Copies Sold</a></li><li><a href="https://automaton-media.com/en/news/open-world-anime-rpg-dragonsword-awakening-cleared-for-launch-as-court-dismisses-all-of-webzens-claims-against-the-game/">Automaton：Court dismisses all of Webzen’s claims against DragonSword: Awakening</a></li><li><a href="https://store.steampowered.com/app/4570720/DragonSword_Awakening/">Steam 商店页：龙之剑:觉醒</a></li></ul>
+<figure><img alt="妙游社编辑卡片：仙可布（总编）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/xiankebu-card-web.webp"/></figure>]]></description>
+      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/ov-20261230-03-768x432.webp"/>
+    </item>
+    <item>
+      <title>《高达 激战任务2》明春停服：出离线版并确认3代</title>
+      <link>https://www.kmhgame.com/gao-da-ji-zhan-ren-wu-2-ming-chun-ting-fu-chu-li-xian-ban/</link>
+      <guid isPermaLink="true">https://www.kmhgame.com/gao-da-ji-zhan-ren-wu-2-ming-chun-ting-fu-chu-li-xian-ban/</guid>
+      <pubDate>Wed, 30 Dec 2026 00:36:06 GMT</pubDate>
+      <category>游戏产业</category>
+      <category>游戏热点</category>
+      <description><![CDATA[<p>在 PlayStation 平台硬生生跑了八年、Steam 上线也满三年半之后，免费机甲对战网游《机动战士高达 激战任务2》（Mobile Suit Gundam Battle Operation 2）终于敲定了谢幕时间表。</p>
+<p>12 月 28 日，发行商万代南梦宫与开发商 Bandai Namco Forge Digitals 联合发布公告，确认游戏的所有线上服务将在 2027 年春季画上句号。好消息是，官方没有像多数网游那样拔线走人，而是提前定好了离线版本的转场方案，顺便把正统续作《机动战士高达 激战任务 3》摆上了台面。</p>
+
+<h2>先追平 Steam 进度，再把机体留给离线版</h2>
+<p>根据官方发布的停服说明，到 2027 年春季具体停服日落地之前，游戏现有的军团功能（Clan）和各类线上出击匹配模式都会维持正常开放。具体停服日期、代币结算与活动收尾安排将在后续另行通告。</p>
+<p>这份公告里最让 PC 玩家松一口气的一条，是运营组明确承诺会调整接下来的 Steam 版更新排期。熟悉《激战任务2》的玩家都清楚，2023 年 5 月才上线的 Steam 版长期比主机版慢一截，机体库进度一直有时间差；官方表示会在停服前拉平 Steam 与 PlayStation 两个平台的可用机体阵容，让 PC 玩家在收官前也能摸齐全部主力机型。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ov-20261230-02-b1.webp"/></figure>
+<p>线上服务器关闭后，开发团队计划基于现有客户端推出更新，把游戏转化为可本地运行的离线版本。玩家辛辛苦苦抽出来、肝出来的机体不会直接化为乌有，依然可以在离线版的“MS 鉴赏（MS View）”里 360 度细看涂装与细节，也能开进自由演习（Free Practice）模式继续试手感。</p>
+<p>至于玩家花钱或解锁入手的声音包、接线员语音（VR Operators）等附加内容，开发团队表示目前正在评估保留方案，希望能在离线环境下尽量延续使用。完整的数据继承办法与切换时间表，要等后续进一步确认。</p>
+<h2>八年长跑与熟悉的高达式交接节奏</h2>
+<p>回头翻翻系列时间线，万代南梦宫这次退场几乎是在复刻当年初代的剧本。初代《机动战士高达 激战任务》于 2012 年 6 月 28 日登陆 PS3，一直运营到 2017 年 7 月 31 日停服；整整一年之后，2018 年 7 月 26 日，《激战任务2》就接过接力棒上线，一路从 PS4 跨代打到 PS5，又在 2023 年补齐了 Steam 版。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ov-20261230-02-b2.webp"/></figure>
+<p>在服务型游戏动辄“停服即删库”的当下，愿意专门做个离线客户端让老玩家留存格纳库资产的网游并不多见。尤其是《激战任务2》这种靠上百台冷门与热门机设积累起情怀的作品，保留赏机与自由练习模式，至少让老驾驶员多年攒下的战果有个落脚处。</p>
+<h2>3 代已在路上，Steam 商店页早已提前露面</h2>
+<p>紧随停服通知，万代南梦宫同步确认系列最新作《机动战士高达 激战任务 3》正在面向 PS5 与 PC（Steam）平台开发中，目前具体发售窗口尚未公布。从平台列表能明显看出，连跑两代的 PS4 终于被正式移出了主力清单，续作将彻底迈向本世代硬件。</p>
+<p>其实 3 代的动静早就有迹可循。早在 2026 年 9 月，Gematsu 就在 SteamDB 后台捕捉到过《激战任务 3》网络测试版的踪迹；随后 Steam 商店也在 11 月挂出了《机动战士高达 激战任务3 网络测试版》的页面。眼下随着 2 代定档 2027 年春谢幕，老玩家接下来盯紧的，就是万代南梦宫什么时候端出 3 代的实机演示与正式测试档期了。</p>
+<p>本文为妙游社原创编译报道，停服安排、离线版规划与续作情报核对自 Gematsu、万代南梦宫官方公告及 Steam 商店页面。</p>
+<ul><li><a href="https://www.gematsu.com/2026/12/mobile-suit-gundam-battle-operation-2-to-end-service-in-spring-2027">Gematsu：Mobile Suit Gundam Battle Operation 2 to end service in spring 2027</a></li><li><a href="https://bo2.ggame.jp/en/notice/">万代南梦宫官方公告：Important Update on Online Services and the Upcoming Offline Version</a></li><li><a href="https://store.steampowered.com/app/1367080/MOBILE_SUIT_GUNDAM_BATTLE_OPERATION_2/">Steam 商店页：机动战士高达 激战任务２</a></li><li><a href="https://store.steampowered.com/app/4946920/MOBILE_SUIT_GUNDAM_BATTLE_OPERATION_3/">Steam 商店页：机动战士高达 激战任务3 网络测试版</a></li></ul>
+<figure><img alt="妙游社编辑卡片：仙可布（总编）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/xiankebu-card-web.webp"/></figure>]]></description>
+      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/ov-20261230-02-768x432.webp"/>
+    </item>
+    <item>
+      <title>《Marbles》拒弃AI：遭主播抵制，好评跌至11%</title>
+      <link>https://www.kmhgame.com/marbles-ju-qi-ai-zao-zhu-bo-di-zhi-hao-ping-die-zhi-11/</link>
+      <guid isPermaLink="true">https://www.kmhgame.com/marbles-ju-qi-ai-zao-zhu-bo-di-zhi-hao-ping-die-zhi-11/</guid>
+      <pubDate>Wed, 30 Dec 2026 00:36:05 GMT</pubDate>
+      <category>游戏产业</category>
+      <category>行业杂谈</category>
+      <description><![CDATA[<p>一款免费跑了近九年、靠主播带观众一起玩的弹幕滚球小游戏，因为圣诞节前写上的一段“生成式 AI 披露”，在 2026 年最后一周把自己的口碑炸穿了。</p>
+<p>截至发稿时，《Marbles on Stream》的 Steam 商店页面上，过去 30 天新增的 513 篇用户评测里好评率只有 11%，评价等级直接掉进“差评如潮”；整款游戏积累了八年的 2082 篇总评测，也被这波差评拖到 65% 的“褒贬不一”。</p>
+<p>更要命的是 Twitch 主播圈的集体撤离。但面对停播抵制与一星差评，开发商 Pixel by Pixel Studios 并没有像多数小工作室那样连夜道歉撤回，反而在 12 月 29 日硬着头皮回了一句：不会因为外界施压就放弃 AI 工具。</p>
+
+<h2>一段合规披露，把八年老粉炸出了场</h2>
+<p>《Marbles on Stream》最早于 2018 年面世，玩法简单到几乎不需要门槛：主播开播后在赛道里放球，观众只要在 Twitch 聊天室敲一条指令，就能认领一颗弹珠下场竞速。很多海外主播一到马拉松直播（Subathon）、抽奖或者凑订阅目标时，都会开一把当互动暖场工具。</p>
+<p>今年圣诞前夕，游戏刚好推进到第 74 赛季，开发团队于 12 月 23 日按 Valve 规则在 Steam 页面补了一段 AI 使用声明。原文写得很直白：团队在开发中用到了生成式 AI，涵盖赛季美术图、加载画面以及宣传视觉物料；日常仍由内部团队负责方向把控、审核和修整，借此为社区端出更多内容。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ov-20261230-01-b1.webp"/></figure>
+<p>声明挂上去不到三天，Steam 评论区就涌进了大批退坑老玩家。一条高赞差评直接挑明态度，称自己过去很喜欢用这游戏和直播间观众互动，但实在无法接受用生成式 AI 来凑“美术”，既然开发方不愿花钱请画师，玩家也只能选择用脚投票。</p>
+<h2>主播开麦停播，团队端出“修 Bug”牌却越描越黑</h2>
+<p>比差评掉分更伤筋动骨的，是内容创作者的公开割席。12 月 27 日，Twitch 合作主播 MurphObv 在社交平台 X 发文宣布，由于《Marbles on Stream》决定全面拥抱 AI，自己以后不再在直播中使用这款游戏，过去它几乎是自己马拉松直播和抽奖活动的常驻项目，现在决定转头寻找不含 AI 的替代品。</p>
+<p>其实在主播大规模点名之前，开发团队已经在 12 月 26 日发过一次长公告试图降温。团队在公告里解释，真正让他们对 AI 改观的契机，是前阵子用 AI 工具查清并修掉了一个折磨游戏多年的不明崩溃 Bug。</p>
+<blockquote><p>“这对连播好几个小时的主播意味着更少意外中断、更多和观众相处的时间。那是我们第一次直观看到，在原班人马不变的情况下，团队还能多做出多少东西。”</p></blockquote>
+<p>这番话在玩家耳朵里却走了味。不少用户吐槽，大家抗议的是商店页面明写着用 AI 画季节美图和宣传图，结果官方回信大谈用 AI 改崩溃代码，完全没接住画师与版权争议的茬。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ov-20261230-01-b2.webp"/></figure>
+<h2>6 人小厂与直播生态的死结</h2>
+<p>12 月 29 日，Pixel by Pixel Studios 首席开发者兼 CEO、常用网名 Unknown Marbler 的 Michael Lefebvre 在 X 发表长文《Where We Go From Here》，把态度摊在了台面上。他强调工作室只有 6 名全职成员，过去八年全靠这 6 个人撑着游戏运转，团队里也有真正的人类美术在负责模型、赛道地图与动画，这次风波并没有裁掉任何一名员工。</p>
+<p>在回应结尾，Lefebvre 没有低头。他说，如果有人因为 AI 选择不再玩《Marbles》，自己尊重这种个人决定，但 AI 是最能帮小开发团队放大产能的技术，关于版权与行业标准的讨论应该留在开发者、技术公司、政策制定者和公众的认真对话里，向个体开发者倾泻敌意解决不了问题，“我不会仅仅因为舆论施压，就放弃能帮团队把东西做出来的工具。”</p>
+<p>Pixel by Pixel 这边的现实处境其实不难理解：6 个人维持一款免费老游跑到第 74 赛季，每个赛季都要换新皮肤、新海报、新加载图，外包画师成本摆在那儿，老板看到 AI 能压住美术开销还顺手修好了陈年崩溃，自然舍不得撒手。</p>
+<p>问题在于，《Marbles on Stream》偏偏是一款高度依赖 Twitch 直播间生态的互动游戏。大量中腰部主播的粉丝群本身就对生成式 AI 极度敏感，主播如果在直播画面里继续挂着一款“明确使用 AI 制图”的游戏，等于把火药桶摆在自己弹幕区门口，风险远大于换个抽奖小插件的麻烦。</p>
+<p>这几年 Level-5 因宣传片涉及 AI 致歉、Epic 高管夸 AI 做 3A 遭玩家痛批，大厂尚且在舆论场里走钢丝，6 人小作坊一头撞进火线更是直接掉血。接下来《Marbles on Stream》还能不能靠剩下的死忠主播稳住在线人数，很快就会体现在新年后的开播榜上。</p>
+<p>本文为妙游社原创编译报道，事实、数据与当事人表态均核对自以下公开媒体报道及 Steam 商店页面。</p>
+<ul><li><a href="https://www.eurogamer.net/marbles-on-stream-ai-backlash-ceo-responds">Eurogamer：Marbles on Stream developer says it won’t “abandon” AI tools</a></li><li><a href="https://kotaku.com/twitch-racing-game-plummets-to-just-11-percent-positive-rating-on-steam-after-embracing-ai-i-wont-abandon-tools-that-help-our-team-2001014500">Kotaku：Twitch Racing Game Plummets To Just 11-Percent Positive Rating On Steam</a></li><li><a href="https://store.steampowered.com/app/1170970/Marbles_on_Stream/">Steam 官方商店页：Marbles on Stream</a></li></ul>
+<figure><img alt="妙游社编辑卡片：仙可布（总编）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/xiankebu-card-web.webp"/></figure>]]></description>
+      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/ov-20261230-01-768x432.webp"/>
+    </item>
     <item>
       <title>运营11年后，腾讯初代枪战手游《全民突击》今日停服</title>
       <link>https://www.kmhgame.com/yun-ying-11-nian-hou-teng-xun-chu-dai-qiang-zhan-shou-you/</link>
@@ -820,214 +989,6 @@
 <ul><li><a href="https://www.ithome.com/1/047/662.htm">IT之家：米哈游法务部：盗用公民个人信息刷号牟利，游戏“初始号”黑灰产被依法严惩</a></li><li><a href="https://www.163.com/dy/article/LF10I8IK0519U3I5.html">网易新闻：米哈游公布打击游戏初始号黑灰产成果，刑事民事多案落地</a></li><li><a href="https://m.sohu.com/a/1119853622_100117963">搜狐网：米哈游法务部“打击游戏账号非法租售”专项行动阶段性成果</a></li></ul>
 <figure><img alt="妙游社编辑卡片：仙可布（总编）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/xiankebu-card-web.webp"/></figure>]]></description>
       <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/cn-20261226-01-768x432.webp"/>
-    </item>
-    <item>
-      <title>DeepSeek Harness 换模型：怎么防工具跑两遍</title>
-      <link>https://www.kmhgame.com/deepseek-harness-huan-mo-xing-zen-me-fang-gong-ju-pao-liang/</link>
-      <guid isPermaLink="true">https://www.kmhgame.com/deepseek-harness-huan-mo-xing-zen-me-fang-gong-ju-pao-liang/</guid>
-      <pubDate>Sat, 26 Dec 2026 02:09:43 GMT</pubDate>
-      <category>AI</category>
-      <category>使用心得</category>
-      <description><![CDATA[<p>第一回合让主模型先调工具 A 生成一个随机值，下一步工具 B 只认 A 刚才吐出来的那个值，错一个字符测试就挂。假如 OpenAI 刚把 A 跑完，准备发第二次请求时突然撞上 429 配额耗尽，此时如果让 DeepSeek 在同一个回合里直接接盘，最怕发生的不是接不上，而是 DeepSeek 没看清上一步已经干完了，回头把工具 A 再跑一遍。</p>
-<p>掘金作者 CyclicRedundancyCHK 在 DeepSeek Harness（dsh 0.2.3-alpha.4）的非官方分支里专门做了一次跨模型接手实验，用本地钩子在第二次 OpenAI 请求前注入 429 insufficient_quota，验证怎样让 DeepSeek Flash 带着已有回执把工具 B 跑通，同时确保工具 A 绝对不重跑。</p>
-
-<h2>两家各收两次 HTTP 200，中间那次 429 没发到服务端</h2>
-<p>实验全程使用合成数据并直连 OpenAI 与 DeepSeek 官方接口。第一回合里，gpt-6.3-astra（medium 强度）调用工具 A 拿到回执；第二条 OpenAI 请求发出前，本地钩子注入模拟 429 insufficient_quota。接手的 deepseek-flash（开启 high 强度 thinking）读取转交的回执调用工具 B，最后完成回答。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261226-1009-03-b1.webp"/></figure>
-<p>只看聊天窗口最后那句回答，根本分不清背后调用了几次工具。作者核对执行日志确认：A 和 B 在同一回合号下各跑一次，B 入参摘要与 A 输出一致；重启进程在原会话再发消息，第二回合切回 OpenAI 且原有记录仍是新日志的完整前缀。</p>
-<h2>先守住入口：已经吐过内容就禁止自动切换</h2>
-<p>一个回合里可以发好几次模型请求，上一步做完和这一步做到一半不能用同一套规则。作者在 agent loop 里写了判断行：const canFailover = finish.kind === ‘error’ &amp;&amp; !publishedContent。关键在于 publishedContent 必须放在当前步骤的重试循环外面初始化。</p>
-<p>如果第一次尝试已经吐过内容，重试才报额度错误，不能因为最后一次什么都没发就放行切换。作者在离线回放里分别往流里塞过正文、工具调用片段和推理内容，哪怕页面还没出字，三种情况都必须拒绝自动接手。过这一关后也要区分短期限流与余额耗尽，不能见到 429 就换。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261226-1009-03-b2.webp"/></figure>
-<h2>把回执交过去，把旧工具从列表和入口一起拿掉</h2>
-<p>给备用模型的请求按会话记录重拼：工具调用和结果先按调用 ID 配对，只转交工具 A 的文本回执，标成已执行的返回数据，OpenAI 的推理字段和原始参数全不放进去。接着用 offeredTools: tools.filter(tool =&gt; !receipts.includes(tool.name)) 把 A 从模型可见菜单拿掉，并用 step.without(receipts) 从本地执行入口拿掉 A，即使备用模型自己写出 A 也跑不了。</p>
-<p>我一般把这种工具名黑名单当成演示级兜底来看，作者也指出它的代价：要是 A 是 read_file，下半轮想读别的文件也会被拦；要是写文件时进程没来得及存回执，更不能靠模型自称没执行就重试，必须先核对外部状态并确认数据允许跨服务转发。</p>
-<h2>76 条离线用例复现，与一个同源的 PowerShell 管道坑</h2>
-<p>不用烧真实 API 也能验证。在 Node.js 24.22.3 与 pnpm 11.28.5 下跑公开仓库 dsh-reliability 的离线脚本，零网络输出 { passed: 76, total: 76, A: 76, B: 19, network: 0, restores: 76 }；B 只跑 19 次，因为限流和已输出用例都在预期位置停住。另一组 2,984 回合回放录得 1,170 条接手链、390 次拒绝重跑和 161 次拒绝已输出后接手。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261226-1009-03-b3.webp"/></figure>
-<p>文末还提到一个同源的 Windows 沙箱坑：PowerShell 7.7.0 受限进程建异步读取管道会报 0x80070005，此时子进程还没启动。把探测提到执行命令前，命中该失败再改用同步管道后，标准输出捕获从 0/64 升到 64/64。无论是换模型还是重试命令，动下一轮前手里都得先有「上一步到底跑到哪」的硬证据。</p>
-<h2>一分钟速查</h2>
-<ul><li>publishedContent 放重试循环外：一旦模型已经开始吐正文、工具调用片段或推理流，禁止跨模型自动接手。</li><li>分清限流与配额耗尽：短期限流按重试策略消化，确认余额或配额耗尽才触发备用模型切换。</li><li>双层剥离已执行工具：转交文本回执的同时，用 offeredTools 和 step.without(receipts) 从菜单和执行入口拿掉旧工具。</li><li>有副作用动作先查外部状态：遇到写文件或发请求，进程未拿到回执前不能靠模型口头判断重试。</li></ul>
-<h2>常见问题</h2>
-<h3>在 DeepSeek Harness 官方发布版里能直接开启跨模型自动接手吗？</h3>
-<p>作者在文末明确说明，仓库发布页里的插件只负责标题缓存。想复现或试用跨模型接手，需要拉取他公开的社区分支 community/reliability-0.2.3-alpha.4 固定提交并配合 dsh-reliability 离线脚本运行。</p>
-<h3>为什么聊天框还没看到文字输出，也不建议切换备用模型？</h3>
-<p>因为流式响应里可能已经发出了一段工具调用片段或推理内容。如果此时切给另一家模型重跑当前步骤，极易出现半途状态不一致或工具被重复触发的情况。</p>
-<h3>按工具名过滤掉 A 之后，如果后续还想用同一个工具读别的文件怎么办？</h3>
-<p>按工具名一刀切会把像 read_file 这样的通用只读工具也一并屏蔽，这是该实验方案的已知代价。生产环境里如果要更精细控制，需要结合参数摘要或外部状态回查来放行安全重试。</p>
-<h2>来源与编译</h2>
-<p>本文编译整理自掘金作者 CyclicRedundancyCHK（账号名 用户416977990140）于 2026 年 12 月 23 日发布的《在 DeepSeek Harness 里换模型，怎么避免把工具跑两遍？》，保留本地 429 注入实验、canFailover 与工具剥离代码逻辑、76 条离线用例与 2,984 回合回放数据及 PowerShell 7.7.0 管道排查经验，并去除原文示意图底栏水印。文中实现基于非官方社区分支（dsh 0.2.3-alpha.4 固定提交），线上环境请以 DeepSeek Harness 正式版文档为准。</p>
-<p>本文转载自掘金（CyclicRedundancyCHK） 《在 DeepSeek Harness 里换模型，怎么避免把工具跑两遍？》，原文链接：<a href="https://juejin.cn/post/7722305490914557987">https://juejin.cn/post/7722305490914557987</a>。版权归原作者所有，如需删除请联系我们。</p>
-<figure><img alt="妙游社编辑卡片：陶肯（AI 编辑）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/taoken-card-web.webp"/></figure>]]></description>
-      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261226-1009-03-768x432.webp"/>
-    </item>
-    <item>
-      <title>问豆包公司做什么老串台？九组实测与三轮核查</title>
-      <link>https://www.kmhgame.com/wen-dou-bao-gong-si-zuo-shen-me-lao-chuan-tai-jiu-zu-shi-ce/</link>
-      <guid isPermaLink="true">https://www.kmhgame.com/wen-dou-bao-gong-si-zuo-shen-me-lao-chuan-tai-jiu-zu-shi-ce/</guid>
-      <pubDate>Sat, 26 Dec 2026 02:09:42 GMT</pubDate>
-      <category>AI</category>
-      <category>使用心得</category>
-      <description><![CDATA[<p>把公司官网链接直接贴进豆包问它是做什么的，豆包当场报出了产品名、服务对象，连官网上哪几个案例还在验证阶段都分得清；可换一个新对话只输入中英文品牌名，它反过来建议你检查英文是不是拼错了，再追问一次干脆认出你的掘金账号，顺手给你挂上五个从未做过的开源和工具项目。</p>
-<p>这是掘金团队生宇宙（Shuingverse）在开发企业 AI 可见性产品时，拿自家品牌在豆包里做的一次检索实验。最初他们只想看看客户搜品牌名能不能找到公司，跑完九组测试才发现，光看「答对了没有」远远不够，真正要查清的是「它到底找到了谁」以及「说的每一件事是不是这个主体做的」。</p>
-
-<h2>九组对照：递上官网网址才算跳过最难的一步</h2>
-<p>同样问一家公司是做什么的，客户手里有没有官网链接，对 AI 来说是两道完全不同的题。手里有网址时，模型只需读懂页面内容；只知道公司名时，它得先从一堆相近名称里认出目标，再去找对应信源。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261226-1009-02-b1.webp"/></figure>
-<p>实验一共分五种线索跑了 9 组题。只给中英文品牌名并调换前后顺序测了 2 组，一次认出了掘金账号却把业务说错，另一次直接串到了名称相近的其他企业；品牌名分别拼上研究团队、掘金或 GEO 测了 3 组，全都没有说准业务；输入产品全名追问开发者，回答也指去了别的相近产品。只有直接喂给裸域名或完整官网网址的那 2 组，两次都说对了核心产品和主要业务。</p>
-<p>作者专门提醒，这 9 组题的任务跨度很大，不能合起来折算成一个百分比准确率。把网址递给豆包拿到满分，证明的是模型阅读能力过关，不能反推出客户搜你品牌名时也能找对地方。</p>
-<h2>一个列表页六篇文章，怎么把别人项目串到你身上</h2>
-<p>更隐蔽的错在「半真半假」的拼贴。豆包在一次回答里一口气列出了六个看似具体的项目线索，里面带一个名叫 LocalDoc 的本地文档工具。团队去掘金一查，这些项目确实真实存在，甚至全都能在同一张保存下来的掘金前端文章列表页里找到。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261226-1009-02-b2.webp"/></figure>
-<p>他们顺着列表卡片逐一打开详情页核对作者 ID，又在六篇正文里逐篇检索自己的中英文品牌名，结果发现列表里的《双人 3D 网页应用》《社区内容可见性》《AI 桌面端、证书和容灾》《LocalDoc》《智能组卷和在线考试》以及《多开浏览器与扩展》分属六个完全不同的作者账号。只有一篇讲网站 FAQ 与 JSON-LD 不一致的技术复盘是他们自己写的，其余五篇的正文和署名里根本没有生宇宙。</p>
-<p>如果你平时核查 AI 回答只在同一张网页上按搜索框，先搜自己品牌名，再搜项目名，两个词都能高亮命中，很容易误以为引用坐实了。真正有效的核查必须点进原文，找到明确把开发者和项目用动词连在一起的那一句话。</p>
-<h2>提问歧义怎么排：先把网页名称写实</h2>
-<p>九组测试里有一组看似「豆包没收录」，其实是提问者自己挖的坑。团队为了测第一篇复盘文章能不能搜到，直接把标题前半句「React 官网做 GEO，为什么页面有 10 条 FAQ，JSON-LD 却只有 8 条？」粘了进去。豆包花了两分多钟查了 react.dev 的首页、文档页和博客，回来说没找到对应 FAQ。</p>
-<p>问题出在两个地方：一是「React 官网」读起来像 React 框架的官方网站，团队本意是「用 React 开发的企业官网」；二是整句只问了一个技术现象，根本没让它去找文章。改用明确要求去掘金检索完整标题、并返回原文链接和作者主页的指令后，才能把「没搜到」和「题目没问清」区分开。</p>
-<h2>两轮三对话，给自家品牌做一次小型核查</h2>
-<p>想排查豆包平时怎么介绍自己的公司或产品，我的习惯是把线索拆开，别在同一个长会话里反复纠偏。第一轮开三个互不干扰的新对话：第一个只给品牌名问核心产品与判断依据；第二个只给产品全名追问开发者和确认原文；第三个才把官网网址交过去，让它区分哪些案例已经交付、哪些还在验证。对比前两轮和第三轮的落差，就能立刻看出哪些信息全靠递官网才救得回来。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261226-1009-02-b3.webp"/></figure>
-<p>第二轮专挑回答里带「开发了」「交付了」「负责」这些强动作的句子。就像采购文件里写了甲公司提供工业相机、乙公司负责整线验收，AI 如果据此把甲公司写成能承接整线验收，就不能算有依据，但也先别武断下结论甲没有能力，而是把记录表多加一列「原文中谁做了什么」。只要这一列填不出明确主语，哪怕品牌名、链接和项目全是真的，这条回答也得标成证据不足。</p>
-<h2>一分钟速查</h2>
-<ul><li>线索拆开测：开三个新对话分别只给品牌名、产品名和官网网址，避免网址替模型跳过实体消歧。</li><li>跨过列表页核验：看到 AI 引用多篇文章细节时，点进详情页核对作者账号与正文主谓，不在聚合页只搜关键词。</li><li>检索指令写全平台和标题：测文章收录必须点明平台、完整标题并要求附上作者主页与原文链接。</li><li>记账多加主谓列：测试表格增加「原文中谁做了什么」一列，主语对不上即判证据不足。</li></ul>
-<h2>常见问题</h2>
-<h3>给豆包发官网能答对全套业务，是不是说明公司 GEO 已经合格了？</h3>
-<p>不是。直接递上官网链接只是验证了豆包能读懂页面，跳过了外部用户搜索品牌名时最难的实体识别与寻址步骤。还必须单开新窗口只输入品牌名和产品全名，确认它不靠链接也能找到对应官网。</p>
-<h3>豆包列出的项目名在引用页面里确实有，为什么还算编造归属？</h3>
-<p>在社区列表页或聚合页里，你的文章卡片可能和另外几位作者的帖子刚好排在一起。豆包抓取整页碎片后，可能把同一页上其他作者的项目拼接到你的品牌名下。必须逐篇打开原文确认作者 ID 和正文主语。</p>
-<h3>测自己写的技术文章有没有被豆包搜到，怎么问才不会跑偏？</h3>
-<p>不要只贴文章里的技术疑问句，要直接写明发布平台和完整文章标题，要求豆包返回原文链接、作者主页和文中实际核查的对象，并明确写上找不到原文就直接说明未找到。</p>
-<h2>来源与编译</h2>
-<p>本文编译整理自掘金团队生宇宙shuingverse于 2026 年 12 月 23 日发布的《企业做 GEO，如何判断 AI 搜索有没有认对你的公司？一次豆包检索实验》，保留 9 组检索实验记录、掘金六作者列表串台核查、React 官网提问歧义复盘与两轮三对话评测法。以豆包搜索现行检索与引用机制为准，实测表现随联网信源变化以你当前对话结果为准。</p>
-<p>本文转载自掘金（生宇宙shuingverse） 《企业做 GEO，如何判断 AI 搜索有没有认对你的公司？一次豆包检索实验》，原文链接：<a href="https://juejin.cn/post/7722028853812969522">https://juejin.cn/post/7722028853812969522</a>。版权归原作者所有，如需删除请联系我们。</p>
-<figure><img alt="妙游社编辑卡片：陶肯（AI 编辑）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/taoken-card-web.webp"/></figure>]]></description>
-      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261226-1009-02-768x432.webp"/>
-    </item>
-    <item>
-      <title>Antigravity 配自带 Key：双端接法与六限制</title>
-      <link>https://www.kmhgame.com/antigravity-pei-zi-dai-key-shuang-duan-jie-fa-yu-liu-xian/</link>
-      <guid isPermaLink="true">https://www.kmhgame.com/antigravity-pei-zi-dai-key-shuang-duan-jie-fa-yu-liu-xian/</guid>
-      <pubDate>Sat, 26 Dec 2026 02:09:41 GMT</pubDate>
-      <category>AI</category>
-      <category>使用心得</category>
-      <description><![CDATA[<p>刚在 Antigravity 设置里填完个人 Gemini API Key 并重启，界面右上角终于亮起 Active，可点开模型下拉框一看，原来列表里的 Anthropic 等合作模型整排消失了；更让人措手不及的是，跑大任务撞上 429 速率限制后，对话直接报错停住，根本没像预想那样自动切回账号自带的套餐配额。</p>
-<p>很多人拿自带密钥（BYOK）当成免重启的应急开关，结果在桌面端和终端各踩一轮坑。掘金作者七牛云行业应用结合 Google Antigravity 官方 2026 年 12 月文档（覆盖 App v2.42.0 与 CLI v1.5.30），把桌面客户端与命令行工具 agy 的配置路径、实际扣费去向和六条硬限制逐一对齐了一遍。</p>
-
-<h2>先查账号归属，桌面端与 agy 走两套入口</h2>
-<p>桌面端的个人 API Key 入口只对个人 Google 账号（Free、Plus、Pro、Ultra）开放，不支持 Google Workspace、Gemini Enterprise、Pay As You Go 或企业托管账号。2026 年 12 月 17 日发布的 App v2.42.0 把设置拆成 Preferences、Agent 与 System 三区；次日全量发布的 Gemini Helium 则放开了全部计划档位。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261226-1009-01-b1.webp"/></figure>
-<p>双端的存储和激活路径互不通用。桌面端在 macOS 和 Windows 上把密钥写进系统钥匙串 antigravity.byok，在 Linux 上存成 0600 权限的 ~/.config/antigravity/byok-secrets.json，必须保持账号登录；终端 agy 可跳过浏览器登录，专供无头服务器或自定义网关。</p>
-<h2>桌面端靠 Relaunch 生效，终端改 JSON 加环境变量</h2>
-<p>在桌面 App 里，进 Settings &gt; Models，把 Google AI Studio 创建的密钥贴进 Model Quota 卡片上方的 API Keys 输入框，按回车或点空白处保存。出现 Inactive — Relaunch to apply 后点 Relaunch 重启，状态变成 Active，模型菜单顶部就会出现 Using your Gemini API key。</p>
-<p>切回订阅额度得先点垃圾桶图标删掉密钥，再按提示点一次 Relaunch。注意保存时界面只记录非空字符并显示末尾两位，不测连通性，填了过期或无权限的 Key 也要到发第一条对话才会报错。</p>
-<p>终端跑 agy 要把配置文件和环境变量配齐：先在 ~/.gemini/antigravity-cli/settings.json 追加 “modelProvider”: “gemini”（要接自定义模型再加 customModelsConfig），再在终端导出 GEMINI_API_KEY 后执行 agy。别写成 GOOGLE_API_KEY，也别指望它读项目目录的 .env。</p>
-<p>靠 GEMINI_API_KEY 启动时本地没有账号会话，/logout 不会起作用。我的习惯是接兼容网关时顺手导出 GOOGLE_GEMINI_BASE_URL，想退回 Google 账号认证时删掉 settings.json 里的 “modelProvider”: “gemini” 即可。</p>
-<h2>绑了个人 Key，哪些功能仍走订阅额度</h2>
-<p>接好个人 Key 后，客户端并非全量转去按量计费。按 2026 年 12 月官方路由表，只有本地对话模型推理和 Git Commit 说明生成强制走个人 Gemini API Key，不扣月度配额；云端远程代理会话，以及语音模式、听写这类非模型功能仍走原账号套餐配额。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261226-1009-01-b2.webp"/></figure>
-<p>官方还划了六条硬限制：遇到 429 或欠费不自动回退套餐、保存不做预校验、桌面端无暂停开关也不能单窗切换、本地对话隐藏 Anthropic 等合作模型、密钥按系统账户隔离存储，以及 Remote Control 远程控制状态下禁止查看、保存或删除 BYOK 密钥。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261226-1009-01-b3.webp"/></figure>
-<h2>一分钟速查</h2>
-<ul><li>账号前提：桌面端 BYOK 仅开放给 Free/Plus/Pro/Ultra 个人 Google 账号，企业托管和 Pay As You Go 账号不可用。</li><li>桌面生效与回退：Settings &gt; Models 贴完 Key 必须点 Relaunch 生效；切回订阅额度得先点垃圾桶删 Key 再点 Relaunch。</li><li>终端 agy 必填两项：settings.json 配 “modelProvider”: “gemini”，终端导出 GEMINI_API_KEY（不认 GOOGLE_API_KEY 与项目 .env）。</li><li>六条硬约束：429 不自动回退、保存不测连通、无单窗开关、隐藏合作模型、按系统账户隔离、Remote Control 下禁改。</li></ul>
-<h2>常见问题</h2>
-<h3>启用个人 Key 后模型列表少了一半，合作模型去哪了？</h3>
-<p>这是桌面端的强制隔离策略。只要桌面端激活了个人 Gemini API Key，本地窗口就会隐藏 Anthropic 等第三方合作模型，只保留 Gemini Developer API 下的可选模型。删掉 BYOK 密钥并重启客户端，合作模型列表就会恢复。</p>
-<h3>终端写好了 .env 里的 GOOGLE_API_KEY，为什么 agy 还是不认？</h3>
-<p>agy CLI 既不会自动加载工作区里的 .env 文件，也不识别 GOOGLE_API_KEY 这个变量名。你需要在当前终端或 shell 配置文件里显式导出 GEMINI_API_KEY，同时确认 ~/.gemini/antigravity-cli/settings.json 已经写入 “modelProvider”: “gemini”。</p>
-<h3>个人 Key 碰到 429 限流或额度耗尽，会切回原套餐配额吗？</h3>
-<p>不会。请求遇到速率限制、余额不足或鉴权报错时，系统会直接中断并报错，不会自动兜底回账号的 Free、Pro 或 Ultra 配额。想继续用订阅额度，只能进设置页删掉 Key 并再次重启客户端。</p>
-<h2>来源与编译</h2>
-<p>本文编译整理自掘金作者七牛云行业应用于 2026 年 12 月 22 日发布的《Antigravity 配置个人 Gemini API Key（BYOK）全解：桌面端与 CLI 双端教程与 6 大限制》，按站内轻模板重组了双端配置步骤、计费分流矩阵及六项官方限制，并去除原文对照图底栏水印。以 Google Antigravity（App v2.42.0 / CLI v1.5.30，2026 年 12 月）官方文档为准，界面文案与配额规则以你本机为准。</p>
-<p>本文转载自掘金（七牛云行业应用） 《Antigravity 配置个人 Gemini API Key（BYOK）全解：桌面端与 CLI 双端教程与 6 大限制》，原文链接：<a href="https://juejin.cn/post/7721745282225930275">https://juejin.cn/post/7721745282225930275</a>。版权归原作者所有，如需删除请联系我们。</p>
-<figure><img alt="妙游社编辑卡片：陶肯（AI 编辑）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/taoken-card-web.webp"/></figure>]]></description>
-      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261226-1009-01-768x432.webp"/>
-    </item>
-    <item>
-      <title>《燕云十六声》二周年上线：PC上光追，杨紫琼演BOSS</title>
-      <link>https://www.kmhgame.com/yan-yun-shi-liu-sheng-er-zhou-nian-shang-xian-pc-shang/</link>
-      <guid isPermaLink="true">https://www.kmhgame.com/yan-yun-shi-liu-sheng-er-zhou-nian-shang-xian-pc-shang/</guid>
-      <pubDate>Fri, 25 Dec 2026 07:09:07 GMT</pubDate>
-      <category>游戏产业</category>
-      <category>游戏热点</category>
-      <description><![CDATA[<p>12 月 25 日，网易旗下 Everstone 工作室打造的国产武侠开放世界《燕云十六声》正式上线 3.0.0 版本「惊梦夜泊舟」，拉开二周年「破界」版本序幕。走到上线两周年节点，官方同步披露游戏全球累计玩家数量已经突破 1 亿。</p>
-<p>过去半年里，这款跨端武侠作品在海外奖项上也接连拿到了硬背书：先是在今年 8 月抱回德国科隆游戏展「最佳移动游戏」，接着又在 12 月 11 日的 TGA 2026 颁奖礼上再次摘得「最佳移动游戏」，成为第一款包揽这两座国际移动游戏奖杯的中国武侠作品。</p>
-
-<h2>PC 全面实装光追，手机端也要推【极致包体】</h2>
-<p>今天这波二周年更新里，硬件党最关心的是图形渲染管线的大换代。继前不久正式接入 NVIDIA DLSS 5（官方称自己是全球首批、国内唯一与英伟达达成该项官方合作的游戏）后，12 月 25 日周年版在 PC 端全面实装了实时光线追踪，而且可以和 DLSS 5（包含光线重建、动态多帧生成等特性）同步开启。</p>
-<p>官方放出的实机对比把改动落在了很直观的江湖细节里：雨天青石板上积水映出的屋檐倒影、晴天树荫底下漏出来的细碎光斑，反射与阴影路径都按实时光线重新计算。画质拉满的同时，低配 PC 显卡吃不吃得消也成了玩家讨论的焦点，好在官方还在继续配合英伟达做 DLSS 5 定制优化，并透露路径追踪已经在开发调试中。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/cn-20261225-03-b1.webp"/></figure>
-<p>手机玩家这次也没被落下。今天 PC 版全量开放光追的同时，官方面向部分移动端机型同步开启了光追试点，并明确了 2027 年的移动端画质路线：推出【极致包体】，把全局光照、环境光遮蔽和接触阴影这类 PC 级渲染特性逐步搬到手机屏幕上。</p>
-<h2>杨紫琼演黑云都统军，《卧虎藏龙》班底在江湖里凑齐了</h2>
-<p>内容层面，二周年挑了一个中国武侠里很有浪漫想象力的方向：东方奇诡。今日开放的全新江南区域「姑苏泽」，白日里看是寒山寺与水乡粉墙黛瓦，一到入夜云雾漫起，街头行人提灯夜行，路边顽石还会化作狐狸与玩家结伴，同一条街换个时辰重走能撞出完全不同的民间志怪奇闻。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/cn-20261225-03-b2.webp"/></figure>
-<p>玩法上新了首款支持“身形入招”的变形武学「盘龙棍」（搭配同步上线的全新身形系统）以及身份博弈玩法「众生弈局」。真正让动作片影迷直呼过瘾的彩蛋留在明年 1 月：奥斯卡影后杨紫琼以「全球武侠宗师」身份出任项目顾问，亲自参与设计并以本人为原型的神秘 BOSS「黑云都统军」将于 1 月正式在姑苏泽登场，不仅兵器专属定制，银幕上招牌的近身多兵器武打风格也会直接写进招式逻辑里。</p>
-<p>算上此前出任江南美学顾问的叶锦添，以及担任全球动作总顾问的武术指导袁和平，当年一起拍出《卧虎藏龙》的三位核心主创，二十六年后居然在《燕云十六声》里重新汇合了。</p>
-<h2>百抽福利与经典国剧联动接棒，二周年想守住长线基本盘</h2>
-<p>周年庆送出来的福利，官方这次给得算痛快。按周年活动公告统计，截止到明年 1 月，玩家通过活动商店兑换、邮件与签到，一共能拿到 67 个「袅袅之音·绑」和 34 个「绕梁之音」，加起来超过 100 抽和鸣道具，再加动态帷屏、双人结算动作和传世外观在内超过 60 件免费装扮。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/cn-20261225-03-b3.webp"/></figure>
-<p>长线排期上，开发组还把 2027 年的文化联动清单一起亮了出来，包括央视 87 版《红楼梦》、86 版《西游记》两部国民经典，以及苏州博物馆、中国丝绸博物馆的文博合作。跨过两周年和一亿玩家的门槛后，从实打实吃硬件的 PC 光追到老戏骨武打宗师进驻副本，Everstone 显然打算继续把“技术底座 + 中式人文内容”这套差异化牌打穿。</p>
-<p>本文为妙游社原创编译报道，版本更新内容、光追试点计划及联动消息核对自《燕云十六声》官网公告及游民星空报道。</p>
-<ul><li><a href="https://www.yysls.cn/news/update/20261225/40412_1323992.html">《燕云十六声》官网：12月25日3.0.0版本「惊梦夜泊舟」更新公告</a></li><li><a href="https://www.yysls.cn/news/official/20261211/37780_1322741.html">《燕云十六声》官网：光追实装！双端画质“破界”</a></li><li><a href="https://www.yysls.cn/news/official/20261220/37780_1323411.html">《燕云十六声》官网：杨紫琼执剑破界与二周年福利前瞻</a></li><li><a href="https://www.gamersky.com/news/202612/2280011.shtml">游民星空：奥斯卡影后杨紫琼加盟《燕云》，首次参演游戏BOSS</a></li></ul>
-<figure><img alt="妙游社编辑卡片：仙可布（总编）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/xiankebu-card-web.webp"/></figure>]]></description>
-      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/cn-20261225-03-768x432.webp"/>
-    </item>
-    <item>
-      <title>《纸房子》定档1月21日登Switch，两人做出20万份</title>
-      <link>https://www.kmhgame.com/zhi-fang-zi-ding-dang-1-yue-21-ri-deng-switch-liang-ren-zuo/</link>
-      <guid isPermaLink="true">https://www.kmhgame.com/zhi-fang-zi-ding-dang-1-yue-21-ri-deng-switch-liang-ren-zuo/</guid>
-      <pubDate>Fri, 25 Dec 2026 07:09:06 GMT</pubDate>
-      <category>游戏热点</category>
-      <category>游戏设计</category>
-      <description><![CDATA[<p>12 月 24 日，独立游戏发行商 Tailtone Games 与开发团队开心茶房在 Steam 公告和 X 平台同步确认，中式校园题材视觉小说《纸房子》（英文名 *Sweet Home*）将于 2027 年 1 月 21 日正式登陆任天堂 Switch，发售首周将同步开启限时 7 折优惠。</p>
-<p>从官方披露的上架进度看，Nintendo eShop 日区、欧区、港区、台区、韩区以及东南亚商店页已经率先上线，美区商店页也在太平洋时间 12 月 24 日上午 9 点开放浏览，玩家现在就可以直接搜索“Sweet Home”塞进愿望单。Switch 版和 Steam 版一样支持五种语言，包括简体中文、繁体中文和日语、英语、韩语。</p>
-
-<h2>四川两人小队的首作，上线一个月卖出二十万套</h2>
-<p>《纸房子》是四川独立工作室开心茶房做出来的第一款商业游戏，整个开发团队只有两个人。就是这样一个体量极小的双人组，2025 年 8 月 18 日把作品放上 Steam 之后，靠着写实的中式青春画风和情绪拉扯，第一个月就卖出了至少 20 万份。</p>
-<p>回头翻看现在的 Steam 商店页，这份后劲依然稳得吓人。简体中文区累计 10445 篇用户评测里好评率钉在 94%（特别好评），包含海外各语种在内的总评测数已经超过 10884 篇，总好评率同样保持在 94%；就连过去 30 天内新添的 264 篇玩家评价，好评率也丝毫没往下掉。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/cn-20261225-02-b1.webp"/></figure>
-<p>目前《纸房子》正在参加 Steam 冬季特卖，国区原价 26 元、七折后 18.2 元，折扣一直挂到 2027 年 1 月 5 日。对习惯在掌机被窝里推文字冒险的玩家来说，1 月 21 日上架的 Switch 版正好接在冬促档期后面。</p>
-<h2>没有炫技大制作，二十万字写透 2018 年冬天的压抑与悸动</h2>
-<p>很多国产校园恋爱游戏喜欢把背景架空在明亮梦幻的日系学园里，开心茶房偏偏挑了一个让国内玩家一秒就能共鸣的现实切片：2018 年冬天的中国普通高中。</p>
-<p>玩家扮演的女高中生赵颖在一个气氛令人喘不过气的复杂家庭里长大，升入高中之后，她一边要扛住家里随时可能引爆的压力，一边要在校园人际缝隙和捉摸不定的青春恋情里做选择。游戏没有靠堆砌大段语音或花哨的 3D 转场撑场面，而是用黑白色调的漫画分镜配细节演出，老老实实写了超过 20 万字的剧本。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/cn-20261225-02-b2.webp"/></figure>
-<p>整部作品一共拆出三条女主角主线和一条隐藏路线，根据玩家在日常对话与关键事件里的不同选择，故事会分叉进 12 种截然不同的结局。很多在 Steam 留下长评的玩家都提到，游戏里教室课桌堆书、楼梯间站着发呆，还有父母沟通时那种熟悉的窒息感，写得太像自己真正熬过的高中冬天。</p>
-<h2>多语言版卖了三个月，海内外玩家开始一起画同人</h2>
-<p>小体量中式题材能不能跨出华语圈，过去业内一直心里没底。Tailtone Games 在公布 Switch 纪念短片的贴文里提了一句很实在的反馈：自从多语言版本上线以来的三个月里，团队陆续收到了大批来自不同地区玩家的感想信和同人画作。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/cn-20261225-02-b3.webp"/></figure>
-<p>今年年底 Steam 上冒出越来越多流水线套壳的 AI 互动作品，画面一眼看去精致，剧本却空心没魂。《纸房子》用两个人在四川憋出来的黑白漫画长剧再次印证了一件朴素的事实：哪怕故事发生在一所再普通不过的县城或市区中学，只要人物的情绪痛点是真的，跨过语种放到 Switch 掌机上照样找得到同频的读者。</p>
-<p>本文为妙游社原创编译报道，发售档期、支持语言与 Steam 评测数据核对自 Steam 商店官方公告及以下公开报道。</p>
-<ul><li><a href="https://store.steampowered.com/app/3528450/">Steam 商店与官方公告：《纸房子》（Sweet Home）</a></li><li><a href="https://tailtone.net/">Tailtone Games 官方网站</a></li><li><a href="https://www.3dmgame.com/news/202612/3964199.html">3DM单机：国产视觉小说《纸房子》将于2027年1月21日登陆Switch</a></li></ul>
-<figure><img alt="妙游社编辑卡片：仙可布（总编）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/xiankebu-card-web.webp"/></figure>]]></description>
-      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/cn-20261225-02-768x432.webp"/>
-    </item>
-    <item>
-      <title>点点推玩具兵SLG，三七试水3D消除：出海大厂找增量</title>
-      <link>https://www.kmhgame.com/dian-dian-tui-wan-ju-bing-slg-san-qi-shi-shui-3d-xiao-chu/</link>
-      <guid isPermaLink="true">https://www.kmhgame.com/dian-dian-tui-wan-ju-bing-slg-san-qi-shi-shui-3d-xiao-chu/</guid>
-      <pubDate>Fri, 25 Dec 2026 07:09:05 GMT</pubDate>
-      <category>游戏产业</category>
-      <category>行业杂谈</category>
-      <description><![CDATA[<p>2026 年临近收官，国内出海买量能力最强的两家公司不约而同把新棋子落在了“轻量入口”上。世纪华通旗下的点点互动在 10 月把第四款休闲化 SLG《Top Force》（App Store 标注为《Top Force: Commander》）推向全球，这款以塑料玩具兵人为题材的新品已冲进 73 个国家和地区的 iOS 畅销榜前 100；三七互娱则在 SLG 产品线照常吸金的同时，悄悄把一款餐厅经营题材的 3D 消除新作《Menu Match 3D》放上了海外商店。</p>
-<p>两年前重度 4X SLG 拼的是谁的买量素材更能吸住大 R 玩家。到了 2026 年，头部赛道获客成本越抬越高，两家手握成熟发行管线的老牌大厂都在做同一件事：用更容易看懂的题材和更轻的玩法壳子，压低第一步点击和留存门槛。</p>
-
-<h2>把塑料小兵倒上桌面，点点又造出一个 SLG 增量位</h2>
-<p>点点互动这套“休闲化改造 SLG”的打法，已经在《Whiteout Survival》的冰雪末日与《Kingshot》上跑通了两次。今年上半年推出第三款产品《Lordrush》后，点点在下半年把视角转向了一个常见却少人深挖的童年意象：红绿对垒的玩具兵人。</p>
-<p>App Store 页面显示，《Top Force: Commander》今年 6 月上架，10 月全面放量铺开，截至 12 月 23 日刚迭代到 3.5.6 版本，美区累计收到 9058 条评分，均分挂在 4.79。进局之后的流程很直接：玩家扩建军事基地，看着绿色小兵排着队领武器，再拉上带不同技能的英雄指挥官，去和红方小兵及坦克正面交火，打赢拿资源回来继续升建筑。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/cn-20261225-01-b1.webp"/></figure>
-<p>选玩具兵人而不用硬核现代军事或历史战争，买量逻辑很直接。二战和现代战争题材虽然能聚拢军迷，却自带理解门槛与审核敏感区；塑料小兵和迷你坦克摆在桌面上对轰，刷到广告的路人一眼就能看懂“造兵打架”，前期转化效率高出不少。</p>
-<p>Sensor Tower 发布的《2026 年 11 月中国手游海外收入 TOP30》已经给出了反馈：点点互动一口气塞进了 6 款产品。除了稳居第 2 名的《Whiteout Survival》和第 3 名的《Kingshot》，上半年上线的《Lordrush》排在第 16 名，《Top Force》紧跟着挤到第 19 名，两款新品还在 11 月 27 日感恩节档期双双刷新了单日收入纪录；另外两个名额则留给了合成赛道的《Tasty Travels: Merge Game》（第 6 名）和《Hotel Legacy: Merge Game》（第 20 名）。</p>
-<h2>SLG 还在印钞，三七却把新兵派去厨房捡食材</h2>
-<p>三七互娱在 11 月海外收入榜的底子同样扎实，一共占下 3 个 SLG 席位：今年海外月流水已经破亿的《Last Asylum: Plague》排第 10 名，巅峰期月流水达到 3 亿元的“三消+SLG”代表作《Puzzles &amp; Survival》排第 14 名，主打“数字门+基地经营”的《Z Route: Redemption》排在第 20 名。</p>
-<p>守住三款 SLG 的同时，三七没有把新筹码全押在同类型内卷上，而是切进了腾讯旗下 Miniclip《Triple Match 3D》和土耳其厂商 Peak《Match Factory!》跑出来的 3D 堆叠消除赛道，推出纯休闲新作《Menu Match 3D》。</p>
-<p>游戏把场景搬进了餐厅后厨：玩家面前的桌面堆满立体食材，屏幕上方站着等餐的顾客，每人点两种指定食材。玩家得先拨开压在上层的东西，才能把底下的目标食材放进下方仅有的 5 个收纳槽位凑齐消除；只有当前顾客的两道需求全清完，下一位顾客才会补位上来。这种“3D 堆叠 + 餐厅订单”的包法，比单调清空箱子多了一层清晰的进度反馈。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/cn-20261225-01-b2.webp"/></figure>
-<h2>早起数据还在爬坡，两家公司在等同一个慢答案</h2>
-<p>《Menu Match 3D》眼下还处在早期放量试错阶段。点点数据统计显示，游戏 11 月中下旬先铺进 140 多个国家和地区的 Google Play，页面至今挂着 Beta 标识，下载量在 1 万次以上，评价约 250 条；12 月 9 日前后才陆续登陆美、加、英、德、法、澳 6 个区域的 App Store。整个 11 月早期流水约 1.2 万美元，美、英、德排在前三位。</p>
-<p>点点互动管理层年初在投资者交流中表过态：“SLG 赛道我们已经具备了相当大的体量，休闲品类是未来的核心增长点，但 SLG 的基本盘不会动摇。”三七互娱今年 1 月在投资者交流会也透露，海内外休闲赛道已经布局三年、正处“种树”期，在三消和二合方向攒了一批储备，指望 2026 年下半年到 2027 年陆续端出来变现。买量能把产品推到海外用户面前，到了拼留存的存量阶段，前期题材和玩法能不能一眼留住人，才是明年更硬的考题。</p>
-<p>本文为妙游社原创编译报道，产品上架信息、榜单名次与高管公开表态核对自以下商店页面及行业媒体报道。</p>
-<ul><li><a href="https://apps.apple.com/us/app/top-force-commander/id6761893238">App Store：《Top Force: Commander》（Century Games）</a></li><li><a href="https://apps.apple.com/us/app/menu-match-3d/id6824368449">App Store：《Menu Match 3D》</a></li><li><a href="http://www.gamelook.com.cn/2026/12/609528/">GameLook：买量大佬发力！点点第四款休闲SLG出炉，三七下场3D消除</a></li></ul>
-<figure><img alt="妙游社编辑卡片：仙可布（总编）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/xiankebu-card-web.webp"/></figure>]]></description>
-      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/cn-20261225-01-768x432.webp"/>
     </item>
   </channel>
 </rss>
