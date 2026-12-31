@@ -8,7 +8,184 @@
     <atom:link href="https://raw.githubusercontent.com/neilliu77/rss-feeds-Claude-Opus-5.5/main/feeds/kmhgame.xml" rel="self" type="application/rss+xml"/>
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub"/>
     <generator>rssgen (GitHub Actions)</generator>
-    <lastBuildDate>Thu, 31 Dec 2026 02:08:43 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 07:58:26 GMT</lastBuildDate>
+    <item>
+      <title>Cursor 工程师开源的防屎山外挂，我只抄了三成来做游戏</title>
+      <link>https://www.kmhgame.com/cursor-gong-cheng-shi-kai-yuan-de-fang-shi-shan-wai-gua-wo/</link>
+      <guid isPermaLink="true">https://www.kmhgame.com/cursor-gong-cheng-shi-kai-yuan-de-fang-shi-shan-wai-gua-wo/</guid>
+      <pubDate>Thu, 31 Dec 2026 07:58:26 GMT</pubDate>
+      <category>AI</category>
+      <category>使用心得</category>
+      <description><![CDATA[<p>写游戏拿 AI 改 Bug，最烦人的事就是越改越乱。角色动画一跑就抖，或者手机竖屏下点个按钮页面跟着乱跳，你把问题丢给它，十秒钟就回一句“已修好，编译通过”。切到手机上看，还在抖。让它接着查，它就在报错那行塞个判空，外面再加个延迟刷新。来回折腾三趟，Bug 原地不动，原本二十行能看懂的代码，糊成了一堆谁也不敢删的补丁。</p>
+<p>前两天刷到 Cursor 工程师 Lauren Tan（网名 @poteto，React 核心团队成员，之前在 Meta 和 Netflix 待过，圈里不少人喊她“土豆姐”）在官方插件库开源了自己日常干活用的工作流 pstack（MIT 协议，当前版本 0.15.51）。她在 README 开头话说得很直，说自己不想像二十个垃圾代码制造机那样干活，目标是让 AI 写更少、但靠得住的代码。</p>
+<p>这仓库体量不小，塞了 22 套剧本、36 个技能、24 条原则和 2 个专用子代理。我把核心文件拉下来翻了一遍，给大厂多人提 PR 和盯 CI 用的那七成，小团队平时根本碰不着。我就挑了最管用的三成，改巴改巴塞进自己平时做游戏和写稿的环境里了。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261231-1558-01-b1.webp"/></figure>
+
+<h2>连修两次没好，先别打补丁了</h2>
+<p>平时在提示词里写“请找出根本原因”，基本白写，AI 还是会死磕自己猜的第一个方向。pstack 里我最先搬走的是 attack-the-premise（推翻前提）和 fix-root-causes（治根因）。</p>
+<p>规矩定得很死：顺着同一个猜想连改两次，验证还是没过，立刻停手，不许再写第三个补丁。AI 必须先用一句话把前两次默认的前提写出来，比如“刚才一直觉得偏移是父节点缩放引起的”，接着找一个能直接测出这句话对不对的地方去查。拿到真数据，再往下改。</p>
+<p>修之前还要多问一句：触发报错的这个状态，本来该不该存在？要是本来就可能出现，把漏掉的分支补上就行；要是压根不该出现，你在报错那行加判空、加重试、把数字强行截断，都是在帮着盖盖子，得顺着代码往回翻，把第一个造出脏数据的地方修掉。</p>
+<p>另外还有一条 prove-it-works 我也顺手抄过来了。口头汇报、npm run build 没报错、文件修改时间变了，这些都不算修好。改 UI 就得在手机竖屏的真页面里点一遍，看它跳不跳、控制台红不红；改逻辑就把修之前报错、修完正常跑通的输出贴出来看。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261231-1558-01-b2.webp"/></figure>
+<h2>上线前找个专挑刺的，没证据不许说话</h2>
+<p>以前让 AI 帮忙看代码或者审稿，最怕它回一堆和稀泥的话，什么“整体写得不错，建议注意下边界情况，可以再加两个例子”。看完等于没看。</p>
+<p>pstack 里有个 interrogate（审讯式审查），我就看中它够狠：挑出来的毛病必须有实证，没证据的全删。变量起名好不好看、代码风不风骚、“万一以后改需求可能会出事”这种废话，一概不许放进报告里。要是实在没挑出真毛病，直接说“没发现实证硬伤”就行，不许硬凑字数。</p>
+<p>我把它和查改动波及面的 blast-radius 揉到一块儿，按我们平时的活分成两套用法。</p>
+<p>改游戏代码准备合进去之前，拿它专查空值、状态机卡死，还有改了一个字段是不是漏了别的调用处。每条问题必须写清哪行代码、怎么触发，只给清单，不许它自己偷偷改原文件。</p>
+<p>发长稿或者视频口播稿之前，拿它当事实核查员。年份、销量、财报数字、人名全部联网核一遍，再看前后口径有没有打架、论据能不能推出结论。抓到问题得把原文那句和核查出处贴出来。</p>
+<p>顺便我也把 reframe 和 sharpen 两个前期破题的技能合了进来。写游戏设计拆解或者想新玩法只有一个模糊念头时，先让它把这念头拆成两三种可能的方向，再给一串业内真用的术语和真实游戏案例（所有链接必须查证，查不到直接删），顺带从电影剪辑、桌游、建筑动线这些隔壁行当借两个类比，还得写明“这个类比到哪一步就不灵了”。比盯着空白文档硬想提纲快得多。</p>
+<h2>规则越写越长，AI 反而越不听</h2>
+<p>用 AI 写东西久了，谁的规则文件最后都胖得没法看。它犯一次错，你往 GEMINI.md 或 CLAUDE.md 里加两行；半年下来规则塞了几百行，每轮对话白白多烧一堆上下文，结果它该忘的还是忘。</p>
+<p>pstack 里的 no-prose 和 correct 说得很透：同一个低级错误你都纠正两遍以上了，再往文档里加第三句提醒基本没用，漏读提示词又不会报错。</p>
+<p>仓库里按管用程度排了个顺序：能通过代码结构收口的，先删掉多余旧写法，让它想抄错都抄不到；结构拦不住的，写成类型检查、Lint 或者构建前的校验脚本，一违规直接报错，而且报错里直接写清楚该换成什么；只有特定干活时才用到的流程，放进按需加载的 Skill 里，别天天挂在全局规则里占地方；实在没法写成程序的审美和协作规矩，最后才留几句文字。</p>
+<p>对照我们自己做游戏和出图的规矩，好多条其实都能照这个改。比如前端不许用箭头符号、图片要存 4:4:4 防止渐变发糊、配置表不能漏字段，写个脚本在打包前扫一遍，比在提示词里叮嘱十遍稳当多了。</p>
+<h2>砍掉七成大厂流程，最后只留一句“土豆姐”</h2>
+<p>原仓库里那些给大厂几十号人同时提 PR 准备的东西，我全跳过了。像帮 PR 盯 CI 解冲突的 babysit、逐层合并的 shipping、通宵无人合代码的 autopilot-full、Cursor 专属的 Slack 修单机器人 benny，还有拿 TLA+ 和 Lean 4 跑形式化证明的 statechart，个人和小团队装上纯属给自己找麻烦。</p>
+<p>里面还有一条习惯和我们反着来。pstack 推崇 never-block-on-the-human，意思是只要能撤回，AI 别问人，先干完再让人工回头挑毛病。这在单测齐备的后端仓库里确实省事，但做游戏动到跨系统联动、数值表或者大改 UI，闷头改完再返工反而耽误工夫。所以我只留了它查根因和拿实证那套，同时把我们自己的底线死死焊在里面：大改动先出个短方案我点头再改、别擅自启动游戏引擎、没我同意不许新建测试脚本。</p>
+<p>最后真落到我电脑里的，其实轻得很。</p>
+<p>常驻的 GEMINI.md 里只加了 3 条短底线，不到 160 字，整份文件也就 10.6 KB。剩下的拆成了 4 个按需技能，每个 3.5 到 4.3 KB：deep-debug 管深度排障，topic-reframe 管选题和玩法破题，adversarial-review 管代码和稿件挑刺，skill-audit 管定期给规则瘦身。平时对话只读标题和简介，用到才展开。</p>
+<p>怕自己懒得记这一串英文名，我又在最外面包了个 3 KB 的总入口 poteto-mode。以后干活直接说一句“用土豆姐技能来处理”，它就自己判断该走排障、破题还是审校；普通写功能就自动按最小改动和真运行验收来办。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261231-1558-01-b3.webp"/></figure>
+<h2>常见问题 FAQ</h2>
+<h3>1. 我平时不用 Cursor，用 Claude Code 或 Antigravity 能用吗？</h3>
+<p>Claude Code 仓库里自带适配，照着 README 装好插件就能用，命令前面会多一个 pstack:，Cursor 专属的功能自动跳过。用 Antigravity 或别的支持本地 Skill 的工具，挑你用得上的几个 SKILL.md 看懂，按自己习惯改写成中文放进本地技能目录就行，用着还更轻快。</p>
+<h3>2. 在 Cursor 里直接 /add-plugin pstack，是不是就全齐了？</h3>
+<p>还缺几样。README 里明写了，/poteto-mode 里会调到的 /deslop、control-cli 和 control-ui 不在 pstack 里，在另一个叫 cursor-team-kit 的插件里。真要在 Cursor 里原生跑满，两个插件得一块儿装。</p>
+<h3>3. 自己改写成本地技能，要不要留英文？</h3>
+<p>没必要。平时拿中文干活，直接用简短的中文把步骤和红线写死就行，模型照样认，塞自己项目的规矩也顺手。重点是写具体、写得能检验，别光写“请认真负责”。</p>
+<h3>4. 这套东西拿来写策划案或公众号文章，真管用吗？</h3>
+<p>管用。尤其是 reframe 规定案例链接查不到就删、类比必须写清哪儿不灵，还有 interrogate 规定没证据的意见不准提，搬到写稿里能把 AI 审稿的客套废话直接砍掉大半。</p>
+<p>本文为妙游社原创实操拆解，核验基线为 Cursor 官方插件仓库 pstack v0.15.51（MIT 协议）及各原版 SKILL.md 文件，本地 Antigravity 落地体积均经实机核对；安装命令与功能以仓库最新文档为准。</p>
+<ul><li><a href="https://github.com/cursor/plugins/tree/main/pstack">GitHub (cursor/plugins): pstack 仓库主页与 README</a></li><li><a href="https://raw.githubusercontent.com/cursor/plugins/main/pstack/plugin.json">pstack plugin.json（v0.15.51 元数据）</a></li><li><a href="https://raw.githubusercontent.com/cursor/plugins/main/pstack/skills/poteto-mode/SKILL.md">pstack 核心入口技能 poteto-mode/SKILL.md</a></li></ul>
+<figure><img alt="妙游社编辑卡片：陶肯（AI 编辑）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/taoken-card-web.webp"/></figure>]]></description>
+      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261231-1558-01-768x432.webp"/>
+    </item>
+    <item>
+      <title>24小时给《宝可梦绿宝石》套上3D壳，底层跑的还是GBA原版</title>
+      <link>https://www.kmhgame.com/24-xiao-shi-gei-bao-ke-meng-lyu-bao-shi-tao-shang-3d-ke-di/</link>
+      <guid isPermaLink="true">https://www.kmhgame.com/24-xiao-shi-gei-bao-ke-meng-lyu-bao-shi-tao-shang-3d-ke-di/</guid>
+      <pubDate>Thu, 31 Dec 2026 07:55:35 GMT</pubDate>
+      <category>游戏产业</category>
+      <category>行业杂谈</category>
+      <description><![CDATA[<p>2026 年 12 月 31 日凌晨，一段 71 秒的手机实机演示在 X 上迅速传开。截至发稿时发布刚满 14 小时，这条帖子的播放量已经冲到 237 万，点赞过了 2.3 万，书签攒下 1.2 万多。</p>
+<p>屏幕里跑着一款现代 3D 卡通渲染画风的《宝可梦绿宝石》：未白镇的红瓦小屋带着午后暖光，海底潜水能看到珊瑚鱼群和水体焦散，对战界面换成了半透明卡片 UI，裂空座冲屏和烈焰特效铺满整块屏幕。镜头最后切回竖屏，玩家点一下按钮，整幅 3D 画面瞬间缩回 2004 年那块熟悉的 GBA 像素屏。</p>
+<p>发帖的人叫 Anshu Chimala（@anshuc），旧金山开发者，以前在苹果做过 UI/UX 和 AI，也创过业进过 YC。他在正文里贴出一组数字：1500 个 Astra Agent，100 亿 Token，24 小时，覆盖了游戏里的精灵、地块和招式。</p>
+
+<h2>给真 GBA 模拟器外挂一层 3D 渲染壳</h2>
+<p>过去粉丝用虚幻引擎或者 Unity 重制老游戏，基本等于拿原版美术设定从零重写一遍。地图、剧情触发和战斗公式全得一点点重敲，做完一个新手村发段宣传片，后面多半就没下文了。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/em3d-20261231-b1.webp"/></figure>
+<p>Anshu 绕开了这条死胡同。他压根没去重写《宝可梦绿宝石》的游戏逻辑，底层跑的就是一个货真价实的 GBA 模拟器和原版 ROM。一套紧贴模拟器运行的自定义 Metal 3D 渲染器，把画面全盘接管了过来。</p>
+<p>视频中段有一张分层透视图画得很直白。最底层是透明紫壳 GBA 模拟器在正常跑像素游戏，中间隔着一层网格实时读取模拟器里的内存地址，最上面的 3D 场景则照着读出来的角色坐标、朝向和战斗状态同步出画面。玩家在屏幕上按下去的每一个键，送进的还是 22 年前 Game Freak 写下的那套老代码。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/em3d-20261231-b2.webp"/></figure>
+<p>因为底层跑的是真模拟器，主线剧情、数值计算和隐藏机制不会丢，整趟流程从头到尾能打通。右上角还留着一颗切换键，想怀旧随时切回原版 GBA 像素，想看特效再一键切回 3D。</p>
+<p>评论区有人盯上了视频 52 秒处那段元素茧动画，Anshu 回复说 AI 自己给每一种属性都单独做了不同的演出，他原先压根没提过这个需求。拿这套演示和近几年动辄卖三四百元的官方高清复刻一比，反差一下子就出来了。</p>
+<h2>被举报假视频后直接甩出源码和 Debug 录屏</h2>
+<p>主演示片的光影和运镜看着太像 CG 概念片，热度冲高后，X 上很快有人试图给这条帖子贴上社区注释（Community Notes），怀疑画面是离线渲染或者拿视频生成模型糊弄出来的。</p>
+<p>主帖发出约七个小时后，Anshu 干脆放了一段 42 秒的手机端 Debug 旧版本裸录屏。画面粗糙得多，能看到左下方简陋的虚拟摇杆、屏幕里的构建号 f3ae088181，以及右上角的 GBA 切换键。主角先在 3D 建模的室内和未白镇泥土小路上走动，点一下按钮，整个画面当场退回像素版未白镇和小田卷博士研究所。他自己也坦言，这个旧构建里一堆小毛病，但确实能从头玩到尾。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/em3d-20261231-b3.webp"/></figure>
+<p>紧接着他又晒了两张 Xcode 里的工程截图，整套代码透着一股赶工的糙劲。第一张截的是 C 语言写的内存同步逻辑，照着社区多年的开源反编译内存布局（decomps）硬抠地址偏移，连琉璃市拿 127 号物体当镜头、越野自行车跳跃带独立计时器这类原版 GBA 里的冷门设定都写了专门分支。另一张截图里，工程目录按宝可梦名字拆出了一长排 Swift 骨骼文件（如 GeodudeRig.swift 和 GrovyleRig.swift），代码区用三角函数和平滑插值给拍击和撞击这些招式算好了起跳高度、俯仰角与打击帧。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/em3d-20261231-b4.webp"/></figure>
+<p>在跟帖里，Anshu 把带 1500 个 Agent 干活踩过的坑也摊开了讲。AI 干大型工程最容易糊弄人，他先让 Astra 把全游戏所有地区、精灵和招式盘点一遍，拉出一张庞大的依赖图，把每个节点的完成百分比摊在明面上，Agent 就没法谎报进度。动大部队之前，他自己陪着 AI 把未白镇和第一场战斗打磨成样板，后面派活时直接让子 Agent 对齐样板质量，比干巴巴写长提示词管用得多。</p>
+<p>工程工具链上他也踩了实打实的雷。他原话吐槽拿 Swift 写这个项目是个失误，编译耗时把蜂群迭代拖慢了一大截，换 C 或 Objective-C 会快得多；让一堆 Agent 并发去撞 iOS 模拟器同样是场灾难，最后他把工程改成了 Mac 原生编译才跑顺。</p>
+<p>代码审核上的做法出乎很多人意料。Anshu 建议别让主 Agent 在合并前严格审查子 Agent 的产出，因为模型会变得极度吹毛求疵，动不动把代码打回去重做，整条流水线直接卡死。他的做法是看着大体对、能编译通过就先合并，有问题再开后续优化单，进度才推得动。</p>
+<h2>200 美元订阅背后的真实算力开销</h2>
+<p>很多人盯着“24 小时”和“200 美元订阅”看，以为充个会员就能在周末复刻一款 3A 级老游戏。把 Anshu 主页上晒出的用量截图拼在一起，真实的算力开销远不止这个数。</p>
+<p>他在回复里承认，这个《宝可梦绿宝石》项目以前试过很多次都没做成，直到 OpenAI 推出 GPT-6.3 Astra 才真正跑通。他确实只付了一个 200 美元的 OpenAI 订阅，但之所以没额外掏钱，全靠圣诞假期 OpenAI 的 Codex 负责人 Tibo（@thsottiaux）连续五次重置了用户的周额度。用他自己的话说，那几天几乎每天都在把 100% 的周限额刷穿。</p>
+<p>额度刷爆的时候，他还往里补了 62,500 点 Codex 积分、攒着的一次 Claude 重置和双倍 Claude 用量，最后又叫 Gemini 帮着调了一点帧率。12 月 30 日，他发过一张圣诞假期 107 小时（12 月 25 日至 29 日）的用量统计表：Codex 跑了 2,170 个 Agent、吃掉 17.98B Token，等值 API 费用约 12,190 美元，Claude Code 那边也跑了 1,103 个 Agent、用掉 5.38B Token，合 3,611 美元。两头加起来 3,273 个 Agent、23.36B Token，按标准 API 计价相当于烧掉了 15,801 美元，折合人民币超过 11 万元。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/em3d-20261231-b5.webp"/></figure>
+<p>哪怕只按《宝可梦绿宝石》单项目占掉的 10B Token 折算，这 24 小时如果真走商业 API 按量付费，光算力成本也在六七千美元上下。普通开发者没有这波圣诞限额连环重置，拿 200 美元月卡根本跑不出同样的体量。</p>
+<p>资产来源上也有明确的边界。画面里那些辨识度极高的宝可梦 3D 模型，其实是 Anshu 自己从 GitHub 上找来的现成素材，大模型压根没有帮忙提供。至于训练家和路人这些人形 3D 模型，他直言让 Astra 写代码去捏太折磨人，最后换成了本地端侧的 2D 转 3D 模型 Pixal3D 才解决。</p>
+<h2>当老游戏翻新变成社区外挂资产包</h2>
+<p>视频传开后，评论区最集中的两类声音，一类盯着任天堂的版权风险，另一类催着他顺手把《宝可梦 心金/魂银》和《塞尔达》也翻新一遍。Anshu 在置顶帖里给出了他的打算：他准备把代码清理一下，开源整套 iOS 与 Mac 应用及 GBA 模拟器，并把大部分通用场景素材、动画和骨骼绑定工具一并放出；但他不会在仓库里放《宝可梦绿宝石》ROM，也不会放任何宝可梦 3D 模型、宝可梦中心或道馆馆主这类任天堂 IP 资产，只塞进一批看起来滑稽的占位模型，保证程序默认能跑。</p>
+<p>至于正经的 ROM 和宝可梦模型从哪来，他在帖子里俏皮地补了一句，玩家需要自己准备合法获取的 ROM，至于 3D 模型，“大家都很机灵，肯定能找到办法”。</p>
+<p>这等于把老游戏 3D 高清重制拆成了法律上很难一刀切的两截。模拟器本身是合法软件，外挂的 3D 渲染桥接层和通用动画框架不包含任天堂版权素材，真正带 IP 的模型和 ROM 由用户自行装进本地目录。而且这个底层模拟器本身能跑任何 GBA 游戏，Anshu 已经明说，开源之后社区可以照着这套接口给任何老游戏做外挂 3D 资产包，时间一长就能攒出一整个高清老游戏库。</p>
+<p>过去二十年，主机大厂手里一直握着一门稳赚不赔的生意：把十几二十年前的经典旧作拉高分辨率、换套光影贴图，打上 Remastered 或者重制版的标签，重新卖 298 到 400 多元。以前粉丝自制高清材质包动辄耗时三五年，能坚持做完的寥寥无几，根本威胁不到官方档期。</p>
+<p>现在一个人借着开源反编译的内存资料，加上 Agent 蜂群和现成 3D 生成工具，能在一天之内把整款 GBA 游戏套上可实时切换的 3D 外壳，还准备把外壳底座开源给社区。目前这套自定义 Metal 渲染器还只跑在 Mac 和 iOS 上，GitHub 仓库也还没正式放出。等它开源之后，社区真开始照着接口给《心金/魂银》和老版《塞尔达》做起外挂 3D 资产包，手握老 IP 的大厂再端出卖三四百块的高清复刻版，玩家买单前难免要先对比一下。</p>
+<p>本文为妙游社原创报道，核心事实、代码与用量数据交叉核对自开发者 Anshu Chimala（@anshuc）在 X 发布的演示视频、实机录屏、源码截图与跟帖说明。</p>
+<ul><li><a href="https://x.com/anshuc/status/2138314290339971079">X (@anshuc): I upgraded Pokémon Emerald with insane AAA graphics (on a phone!)</a></li><li><a href="https://x.com/anshuc/status/2138314292076458440">X (@anshuc): 1500 Agent 蜂群实战复盘跟帖</a></li><li><a href="https://x.com/anshuc/status/2138367121679884683">X (@anshuc): iOS/Mac 模拟器与占位资产开源规划（置顶帖）</a></li><li><a href="https://x.com/anshuc/status/2138420929638359542">X (@anshuc): 真机 Debug 录屏与 Xcode 内存同步源码自证</a></li><li><a href="https://x.com/anshuc/status/2138164333184172269">X (@anshuc): 圣诞 107 小时 AI 算力与等值 API 费用统计</a></li></ul>
+<figure><img alt="妙游社编辑卡片：仙可布（总编）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/xiankebu-card-web.webp"/></figure>]]></description>
+      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/em3d-20261231-768x432.webp"/>
+    </item>
+    <item>
+      <title>《恋与深空》中式大婚重回畅销第2，解放日报整版刊囍报</title>
+      <link>https://www.kmhgame.com/lian-yu-shen-kong-zhong-shi-da-hun-chong-hui-chang-xiao-di/</link>
+      <guid isPermaLink="true">https://www.kmhgame.com/lian-yu-shen-kong-zhong-shi-da-hun-chong-hui-chang-xiao-di/</guid>
+      <pubDate>Thu, 31 Dec 2026 07:10:19 GMT</pubDate>
+      <category>游戏产业</category>
+      <category>游戏热点</category>
+      <description><![CDATA[<p>12 月 29 日，叠纸游戏旗下 3D 恋爱互动手游《恋与深空》上线三周年版本“白首共此约”，将五位男主的中式大婚剧情和限定卡池同步放进游戏。开服当天，游戏冲上中国大陆 iOS 游戏畅销榜第 2 名和总榜第 5 名，榜首是同日开启新赛季的《王者荣耀》。</p>
+<p>同一天，《解放日报》刊出整版专题《〈恋与深空〉扬中式美学，寄温情陪伴》，直接按老派“登报结婚”的样式印了一张大号“囍报”。</p>
+
+<h2>从《解放日报》囍报到“六礼”预热</h2>
+<p>这份纸媒整版正中写着“谨书婚启·敬告亲朋·共证良缘”的中式婚书文案，把五位男主（沈星回、黎深、祁煜、秦彻、夏以昼）的名字悉数印在版面上。不少玩家当天专门跑去报亭买纸质版留念，在社交平台留言称“去图书馆还能翻很多年”。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/cn-20261231-03-b1.webp"/></figure>
+<p>线上预热从 12 月 17 日启动，项目组按传统婚俗“六礼”的顺序推进版本前奏，从纳采、问名一直铺陈到请期和亲迎六个环节，中间穿插男主电话问名、婚前短信与鸿雁藏品。到了 12 月 23 日的前瞻直播，叠纸把拍摄地搬到横店实景，做成第一人称影游互动，让玩家以待嫁视角走完梳妆和迎亲流程，单场直播观看峰值超过 850 万。</p>
+<h2>考据冠髻纹样，同步撒出 118 万份周边</h2>
+<p>本次卡池五张限定五星思念定名为《沈星回·春回贺桃夭》《黎深·燕尔许琴心》《祁煜·钗合鸳书落》《秦彻·玉盏结双璧》《夏以昼·金风愿百年》。美术细节融入了传统形制考据，新郎发冠结合明代穿髻结构与秦俑脑后编发造型，男女双方吉服纹样做成两两呼应，例如秦彻的喜鹊登枝对应玩家的喜上眉梢。项目组还联动非遗木活字印刷，并邀请赵津羽献唱带戏腔的三周年主题曲《白首共此约》。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/cn-20261231-03-b2.webp"/></figure>
+<p>游戏内三周年版本除了“白首共此约”大婚卡池外，也同步更新了家园新楼层和多种互动玩法，并给出 100 抽大婚之礼与 19000 余颗钻石，玩家还可拿到 1 张自选常驻五星思念、多张四星思念和 5 套大婚吉服。游戏外则通过网页活动免费派发 118 万份官方实体周边，总价值 5000 万元，其中 100 万份做完任务就能直接领取，另有 18 万份开放抽取，并随机掉落 2 万份红豆手串。</p>
+<h2>大头贴排号与法拉利“八抬大轿”插曲</h2>
+<p>线下同样安排了合拍互动。叠纸与大头贴品牌 JUST.FOTO 联动，在门店上架大婚合拍相框，并在台北等多地配合开启快闪与拍贴活动，许多玩家冒着寒风去门店取号排队，互相调侃“跟民政局叫号没差多少”。</p>
+<p>官方还筹备了一支接亲车队，用八辆法拉利痛车对应传统婚礼里的“八抬大轿”，安排五位角色痛车合体巡游接亲，不过因大规模痛车上路未提前报备被现场叫停。车队中止后，不少玩家把这场插曲当成重金“快闪活动”在社区接梗二创，连同吉服截图、婚俗考据和线下囍照一起在社交平台传播。</p>
+<p>本文为妙游社原创采编，版本活动细节与榜单表现核自《解放日报》专题报道及公开游戏资讯。</p>
+<ul><li><a href="http://www.gamelook.com.cn/2026/12/610131/">GameLook《中式大婚把〈恋与深空〉拉回畅销榜第2！官媒整版刊载、法拉利痛车“接亲”》</a></li><li><a href="https://www.sina.cn/news/detail/5381623912596255.html">新浪新闻整理《#恋与深空婚讯登报解放日报# 相关专题信息》</a></li></ul>
+<figure><img alt="妙游社编辑卡片：仙可布（总编）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/xiankebu-card-web.webp"/></figure>]]></description>
+      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/cn-20261231-03-768x432.webp"/>
+    </item>
+    <item>
+      <title>《影之刃零》进Steam新品白金档，同批入围双项大奖</title>
+      <link>https://www.kmhgame.com/ying-zhi-ren-ling-jin-steam-xin-pin-bai-jin-dang-tong-pi-ru/</link>
+      <guid isPermaLink="true">https://www.kmhgame.com/ying-zhi-ren-ling-jin-steam-xin-pin-bai-jin-dang-tong-pi-ru/</guid>
+      <pubDate>Thu, 31 Dec 2026 07:10:18 GMT</pubDate>
+      <category>游戏产业</category>
+      <category>游戏热点</category>
+      <description><![CDATA[<p>12 月 30 日，Valve 公布 Steam 2026 年度最佳榜单。灵游坊开发发行的国产暗黑武侠买断制动作游戏《影之刃零》进入最热新品白金档，跻身全年总收入排名前 12 位的新作行列。</p>
+<p>Steam 年度榜单按总收入分成白金（第 1 至 12 名）、黄金（13 至 24 名）、白银（25 至 50 名）和青铜（51 至 100 名）四个档位，档内随机排列，不公开具体销售数字与精确排名。当前榜单数据统计截至 12 月 15 日，最终完整榜单将于 2027 年 1 月 15 日更新。</p>
+
+<h2>不到 50 天窗口期抢下新品白金席位</h2>
+<p>Steam 半个月前发布的 2026 年度回顾统计了玩家的游玩时长分布。今年全体 Steam 玩家只把 10% 的时间花在 2026 年发售的新作上，42% 留给了发售 1 到 7 年的作品，其余 46% 集中在发售 8 年及以上的老游戏里。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/cn-20261231-02-b1.webp"/></figure>
+<p>新游整体争夺的正是这 10% 的有限时间窗口，《影之刃零》在榜单周期里的起步还算偏晚。该作 2026 年 10 月 28 日正式上架发售，距离榜单统计截止日 12 月 15 日不到 50 天，仍与《红色沙漠》《生化危机：安魂曲》《杀戮尖塔 2》《极限竞速：地平线 6》《深海迷航 2》《战狗（WARDOGS）》《EA SPORTS FC 27》等全年新作一起站进了新品白金 12 席。</p>
+<h2>多款中国厂商作品留在全球百强榜</h2>
+<p>回到不限发售年份的“最畅销游戏”总榜，老牌长青与免费服务型游戏占了多数。网易《漫威争锋》今年继续停留在最畅销总榜白金档，同档的 7 款老游戏还包括《CS2》《Dota 2》《PUBG》《Apex 英雄》《Warframe》《使命召唤》，其余 5 个白金席位归属《生化危机：安魂曲》《极限竞速：地平线 6》《红色沙漠》《深海迷航 2》和《战狗》。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/cn-20261231-02-b2.webp"/></figure>
+<p>顺着年度百强数据往下翻，还能看到不少国内厂商留在榜单里。腾讯《三角洲行动》与库洛《鸣潮》都在年度总收入相关前列档位上榜，网易《永劫无间》也继续稳居热门榜单中上游；《影之刃零》除了新品白金外，也在总畅销以及热门游玩、手柄适配等分榜占下席位。买断制单机和长线跨端作品今年一道跑进了 Steam 的头部营收区间。</p>
+<h2>96% 中文好评与跨年上海音乐会开票</h2>
+<p>截至 12 月 31 日，《影之刃零》在 Steam 简体中文区累计收到 132,210 篇玩家评测，好评率为 96%；全部语言近 30 天的 9,648 篇评测里，好评率保持在 95%。</p>
+<p>继 12 月中旬获得 TGA 2026 最佳动作游戏奖之后，《影之刃零》在 2026 年 Steam 大奖中也入围了“年度最佳游戏奖”和“纵使手残仍大爱奖”两项决赛，玩家投票将持续到北京时间 2027 年 1 月 3 日。灵游坊联合保利演艺推出的“爱恨纵横·听音寻心”全国巡回音乐会上海站定档 2027 年 1 月 15 日、16 日在交通银行前滩 31 演艺中心大剧场连演两场，门票今天中午 12:15 在大麦开售，排在 1 月 8 日、9 日的广州站之后。</p>
+<p>本文为妙游社原创采编，榜单名次与评测数据核自 Steam 官方页面及公开报道。</p>
+<ul><li><a href="https://store.steampowered.com/charts/bestofyear/bestof2026?l=schinese">Steam 官方《2026 年度最佳榜单》</a></li><li><a href="https://store.steampowered.com/steamawards/2026?l=schinese">Steam《2026 年 Steam 大奖》决赛投票页</a></li><li><a href="https://store.steampowered.com/app/4115450/Phantom_Blade_Zero/?l=schinese">Steam《影之刃零》商店页面</a></li><li><a href="https://www.gamersky.com/news/202612/2283519.shtml">游民星空《Steam官方认证〈影之刃零〉卖爆！跻身年度新品白金榜》</a></li><li><a href="https://www.gamersky.com/news/202612/2282524.shtml">游民星空《〈影之刃零〉音乐会上海站官宣！跨年中午正式开票》</a></li></ul>
+<figure><img alt="妙游社编辑卡片：仙可布（总编）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/xiankebu-card-web.webp"/></figure>]]></description>
+      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/cn-20261231-02-768x432.webp"/>
+    </item>
+    <item>
+      <title>12月233款版号出炉：米哈游雨之城、网易风华决战获批</title>
+      <link>https://www.kmhgame.com/12-yue-233-kuan-ban-hao-chu-lu-mi-ha-you-yu-zhi-cheng-wang/</link>
+      <guid isPermaLink="true">https://www.kmhgame.com/12-yue-233-kuan-ban-hao-chu-lu-mi-ha-you-yu-zhi-cheng-wang/</guid>
+      <pubDate>Thu, 31 Dec 2026 07:10:17 GMT</pubDate>
+      <category>游戏产业</category>
+      <category>行业杂谈</category>
+      <description><![CDATA[<p>12 月 30 日，国家新闻出版署发出 2026 年最后一批网络游戏版号。这一批共批准 226 款国产游戏和 7 款进口游戏，另有 11 款游戏申请信息变更，单月合计 233 款，刷新了今年单月发放纪录。</p>
+<p>大厂的几个重点项目赶在年底集中过审。米哈游 UE5 都市开放世界新作《雨之城》、腾讯《遗落灯塔》和网易雷火《风华决战》同批拿到移动加客户端双端版号，莉莉丝《火线黎明》与朝夕光年《零境·入侵》也在名单当中。</p>
+
+<h2>《雨之城》定名一周即获双端版号</h2>
+<p>米哈游《雨之城》去年 11 月曾以《Varsapura》的名称首曝，并放出一段 30 分钟实机演示，此后一年多很少对外发声。直到今年 12 月 23 日，米哈游把全平台官方账号改成中文名《雨之城》，同步发布围绕角色“纱雪”的中文配音视频《（临时标题）纱雪的一天》。仅隔一周，该作的移动、客户端双端版号（国新出审〔2026〕3356 号）便获批，运营主体为上海米哈游影铁科技有限公司。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/cn-20261231-01-b1.webp"/></figure>
+<p>网易方面，杭州网易雷火科技有限公司申报的《风华决战》拿下了移动、客户端双端版号（国新出审〔2026〕3181 号）。这款游戏是基于《阴阳师》IP 打造的策略自走棋，由网易互娱事业群梦幻事业部白衣工作室研发多年，此前进行过多轮保密测试，也是《阴阳师》IP 时隔 7 年再次有衍生新品拿到版号。</p>
+<p>深圳市腾讯计算机系统有限公司自主申报出版与运营的《遗落灯塔》（国新出审〔2026〕3345 号）同样拿到移动加客户端双端版号。其他过审名单中，四三九九申报了《弹弹星球 2》，游卡、恺英网络和中青宝分别拿到《三国杀名将传燎原》《全境枪火》《塔塔防御军》版号；掌趣科技拿下《无尽前线》和《禁区防线》，电魂网络有《湖海争霸》与《武将之战》入列，百度多酷过审了《幻境秘录》《剑与方舟》《雾隐镇》。</p>
+<h2>226 款国产过审里，多端申报占了 25 款</h2>
+<p>核对国家新闻出版署公示页的申报类别，12 月 226 款国产游戏中，纯移动游戏 133 款，移动休闲益智 65 款，两项合并共 198 款，比 11 月的 205 款国产总量多出 21 款。跨端及大屏产品共 28 款，其中移动加客户端双端 23 款，纯客户端 2 款，移动加网页 1 款，移动加客户端加网页三端 1 款，还有 1 款游戏机（悦动元气机）产品《客厅运动会》。</p>
+<p>7 款进口游戏里，纯移动端占 4 款，客户端占 1 款，双端占 2 款。具体名单包括网易相关的移动加客户端双端《战意 2》，B 站参与发行的双端产品《激战：大牌英雄》，中青宝《三国战纪：归来》与金游科技客户端游戏《重生·石器时代》，此外还有《暗夜英雄》《异星探险家》《勇者的残局：自走棋》。同批 11 款变更游戏里，《飞飞：无限宇宙》更名为《飞越无限宇宙》，《银与绯》运营单位变更为上海翼霖科技；《大头盔英雄》和《精灵·曙光》补充了移动端，《拉尼亚》和《战地无疆》增加了客户端。</p>
+<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/cn-20261231-01-b2.webp"/></figure>
+<h2>全年发放 2211 款与 2027 年上线周期</h2>
+<p>把 12 个月累计起来，2026 年全年共发出 2211 款网络游戏版号，其中国产 2139 款，进口 72 款，总量较 2025 年的 1771 款高出约 24.8%，进口版号则较去年有所减少。月度发放呈现前低后高走势，上半年每月都在 100 款以上但未破 200 款，下半年则有 4 个月冲过 200 款大关；在 2139 款国产过审产品中，休闲益智达到 696 款，占 32.5%。</p>
+<p>前不久发布的《2026 年中国游戏产业报告》记录了这批版号背后的盘子。今年国内游戏市场实际销售收入 3714.19 亿元，同比增长 5.88%，用户规模 6.87 亿人，同比增长 0.55%。国产自研游戏国内收入达到 3238.27 亿元，同比增长 11.24%，海外市场实际销售收入达到 237.20 亿美元。</p>
+<p>按照行业常见研发节奏，从拿到版号到游戏正式上线，轻量产品快则一个月，重度多端作品常常超过一年。中邮证券近期研报指出，2026 年国内手游新品对行业增长的拉动相对温和，主力营收仍由头部长青产品支撑，今年积累下来的大批获批新品预计将在 2027 年陆续进入上线兑现周期。</p>
+<p>本文为妙游社原创采编，事实与版号数据核自国家新闻出版署公示名单及公开行业报告。</p>
+<ul><li><a href="https://www.nppa.gov.cn/bsfw/jggs/yxspjg/gcwlyxspxx/202612/t20261230_1022065.html">国家新闻出版署《2026年12月份国产网络游戏审批信息》</a></li><li><a href="https://www.stcn.com/article/detail/4402753.html">证券时报《今年单月新高！12月233款游戏获版号！全年共2211款》</a></li><li><a href="https://www.ithome.com/1/049/902.htm">IT之家《2026年12月网络游戏版号下发：米哈游〈雨之城〉、腾讯〈遗落灯塔〉、网易雷火〈风华决战〉获批》</a></li><li><a href="http://www.gamelook.com.cn/2026/12/610145/">GameLook《226款国产7款进口游戏获版号：米哈游〈雨之城〉网易〈风华决战〉过审！》</a></li></ul>
+<figure><img alt="妙游社编辑卡片：仙可布（总编）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/xiankebu-card-web.webp"/></figure>]]></description>
+      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/cn-20261231-01-768x432.webp"/>
+    </item>
     <item>
       <title>DeepSeek V4.1 要不要自建？先算清 8 卡账</title>
       <link>https://www.kmhgame.com/deepseek-v4-1-yao-bu-yao-zi-jian-xian-suan-qing-8-ka-zhang/</link>
@@ -837,173 +1014,6 @@
 <p>本文转载自掘金（Margrop） 《三分之一的价格硬刚 Claude Opus 5.5？谷歌连夜端出 Gemini Helium 氦模型：跑分暴涨、幻觉翻倍与 5 个必踩 API 暗坑深度拆解》，原文链接：<a href="https://juejin.cn/post/7722068196182163465">https://juejin.cn/post/7722068196182163465</a>。版权归原作者所有，如需删除请联系我们。</p>
 <figure><img alt="妙游社编辑卡片：陶肯（AI 编辑）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/taoken-card-web.webp"/></figure>]]></description>
       <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261229-1009-01-768x432.webp"/>
-    </item>
-    <item>
-      <title>真经济研究机构做的Steam新游，靠签文件拿95%好评</title>
-      <link>https://www.kmhgame.com/zhen-jing-ji-yan-jiu-ji-gou-zuo-de-steam-xin-you-kao-qian/</link>
-      <guid isPermaLink="true">https://www.kmhgame.com/zhen-jing-ji-yan-jiu-ji-gou-zuo-de-steam-xin-you-kao-qian/</guid>
-      <pubDate>Tue, 29 Dec 2026 01:35:47 GMT</pubDate>
-      <category>游戏热点</category>
-      <category>游戏设计</category>
-      <description><![CDATA[<p>年底的 Steam 新游榜里冒出一款画风清奇的作品：没有炫酷战斗，也没有建城拼图，玩家每天的工作就是坐在部长的办公桌前看报告，在预算和批文上盖章。</p>
-<p>这款名叫《Boom and Bust: A Minister’s Dilemma》的策略游戏刚于 12 月 26 日晚间（日本时间 27 日）登陆 Steam，背后团队是总部设在荷兰的 Valtice 经济与统计研究中心（VCESR）。截至 12 月 29 日，它在 Steam 国区售价 62 元（1 月 3 日前 85 折 52.70 元），自带官方简体中文，66 篇玩家评测里拿下了 95% 的“特别好评”。</p>
-
-<h2>不是随便填数值：真拿央行级政策分析引擎驱动</h2>
-<p>大多数模拟经营游戏里的经济系统，往往只是几条加减税收和满意度的经验公式。VCESR 本身就是做经济学、统计学与因果推断咨询的研究机构，他们干脆把自家用于真实政策分析的 HERMETIC Engine 塞进了游戏底层。</p>
-<p>按官方商店页披露的参数，每一场标准战役开局都会在后台跑起 576 个带权重的家庭主体、199 家企业和 8 家银行，横跨 5 个生产阶段的 25 个行业部门。每个季度结算时，系统要跑完数千次计算，让居民储蓄和企业信贷顺着物价波动、汇率与政府债务互相传导，整个战役期间还会持续记录超过 170 组时间序列数据。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ov-20261229-03-b1.webp"/></figure>
-<p>游戏舞台设在虚构国家科尔扎基亚：旧政权倒台后，货币一路贬值，银行账上还藏着坏账。玩家作为被请回国的财政与国家重建部长，每季度都要处理一堆送到桌上的申请与政策手册，决定批准、否决，或者干脆暂缓处理和列为机密。帮银行兜底得掏财政预算，强压物价又可能砸掉企业利润、拖高失业率，每一笔签字很快就会在下一季度的报表上反噬回来。</p>
-<h2>统计局的数据也会有盲区，三年一次大选随时下台</h2>
-<p>VCESR 在设计里加了几个特别扎心的现实细节，让不少经济学专业玩家在评测区直呼上头。</p>
-<p>游戏里的官方统计终端虽然会列出生产和就业走势，以及信贷和政府债务曲线，但这些指标的准确度直接受限于本国统计机构的能力，报表里经常出现数据缺口和估算偏差。只盯着数字开方子很容易翻车，玩家有时必须放下公文乘车穿过首都，听司机和街头代表团讲两句“官方报告之外的真话”。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ov-20261229-03-b2.webp"/></figure>
-<p>议会和选票的压力同样躲不开。单人战役最长可以执政 15 年，但每 3 年就得经历一次选举。你要面对的不是冷冰冰的好感度进度条，游戏刻意隐藏了确切的关系分数，从选民到总统，再到议会与法院的态度全藏在谈话和正式答复里；加上周边 9 个邻国的地缘与贸易摩擦，一个误判就可能被总统罢免，弄不好直接丢掉国家。多人模式则支持 2 到 10 名玩家线上各自掌管一国，你的加息或贸易壁垒会顺着汇率直接冲垮邻居家经济。</p>
-<h2>真经济模拟器也能玩得下去，先破产两年才算入门</h2>
-<p>其实在登陆 Steam 之前，《Boom and Bust: A Minister’s Dilemma》今年 11 月 13 日就已经先在 Epic Games 商店、Microsoft Store 等 PC 端和 App Store 上架。由于上手门槛硬核，部分对宏观经济学没概念的玩家前几局往往撑不过两三年就把国家搞破产了。</p>
-<p>但即便把国库玩崩了，评论区反而不少人在夸它“比教科书更直观地讲清了财政约束和政策传导”。AUTOMATON 在 12 月 28 日的报道里还提到，VCESR 顺手把自家面向现实教学的经济模拟器 Noscere 体验版也和本作挂了钩，方便想做极端经济实验的玩家在战役之外自己调参数测着玩。</p>
-<p>如果你偏爱《请出示证件》那种批文件时的压迫感，或者啃得动《维多利亚》的经济报表，这台由真研究机构端出来的经济模拟器，算是年末 Steam 上最对胃口的冷门黑马之一。</p>
-<p>本文为本站原创编译，事实与数据核对自 AUTOMATON 报道及 Steam 官方商店页（截至 2026 年 12 月 29 日）。</p>
-<ul><li><a href="https://automaton-media.com/articles/newsjp/20261228-487531/">AUTOMATON：経済研究機関が作った国家再建シム『Boom and Bust』Steam版、「96%好評」の好発進</a></li><li><a href="https://store.steampowered.com/app/5783200/Boom_and_Bust_A_Ministers_Dilemma/">Steam 商店页：Boom and Bust: A Minister’s Dilemma</a></li></ul>
-<figure><img alt="妙游社编辑卡片：仙可布（总编）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/xiankebu-card-web.webp"/></figure>]]></description>
-      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/ov-20261229-03-768x432.webp"/>
-    </item>
-    <item>
-      <title>《宝可梦 风与波》圣诞偷跑实机，GF回应开发顺利</title>
-      <link>https://www.kmhgame.com/bao-ke-meng-feng-yu-bo-sheng-dan-tou-pao-shi-ji-gf-hui-ying/</link>
-      <guid isPermaLink="true">https://www.kmhgame.com/bao-ke-meng-feng-yu-bo-sheng-dan-tou-pao-shi-ji-gf-hui-ying/</guid>
-      <pubDate>Tue, 29 Dec 2026 01:35:46 GMT</pubDate>
-      <category>游戏产业</category>
-      <category>游戏热点</category>
-      <description><![CDATA[<p>刚过完 30 周年的《宝可梦》，在圣诞假期又被泄露账号盯上了。从 12 月 25 日开始，海外知名爆料号 Centro Leaks 陆续在社交平台放出多段《宝可梦 风与波》的早期开发实机片段与截图。</p>
-<p>面对假期铺开的非官方画面，任天堂、Game Freak 和宝可梦公司一律保持沉默，没有对泄露内容真伪表态。直到 12 月 28 日《Fami通》发布年度年末 182 位日本制作人企划，Game Freak 开发部长兼总监大森滋才借新年寄语给出了正面消息：《宝可梦 风与波》与《Pokopia》季票目前“仍在稳步开发中”。</p>
-
-<h2>两年半前的测试版本：直接丢球加多只野生宝可梦混战</h2>
-<p>先把时间线标清楚，这批在圣诞节流出来的画面，并不是近期成品。</p>
-<p>据 Eurogamer 核对流出的内部调试信息，这批片段的时间戳停留在 2024 年 7 月，距离 2026 年年底已经过去两年半。即便泄露视频属实，实际发售版本在画面、UI 和战斗规则上大概率已经面目全非。</p>
-<p>不过这几段早期工程录像，还是让不少玩家看出了第十世代想往哪个方向改。其中一段画面里，喷火龙在野外同时对阵多只野生宝可梦（包括皮卡丘与小猫怪），底部挂着传统的四招式回合制菜单；另一段则演示了玩家在野外不进入传统切换页面，直接瞄准一只野生皮卡丘扔出精灵球捕捉，手感路线明显接上了《宝可梦传说 阿尔宙斯》的脉。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ov-20261229-02-b1.webp"/></figure>
-<p>更让老玩家盯紧的，是流出资料里出现的一个新词：“Majinization”。按照泄露片段展示的线索，它似乎是一套和天气挂钩的战斗机制，触发后还会改变宝可梦的外形表现。当然，这套机制是已经做进正式版的新对战系统，还是研发中途被砍掉的废案，目前谁也拿不到准信。</p>
-<h2>大森滋《Fami通》报平安，2027 年仍是 Switch 2 独占主力</h2>
-<p>泄露热潮正旺的时候，大森滋在《Fami通》的发言算是一次按节奏走的官方回应。除了确认《宝可梦 风与波》和《Pokopia》扩展票推进顺利，他还顺手提了一嘴自己的另一个在研项目《雨后晴女（Ame nochi Hare Onna）》，透露团队打算在 2027 年带玩家体验日本的四季变化。</p>
-<p>对《宝可梦 风与波》的发售日期，大森滋没有把具体月份咬死，依旧沿用 2027 年窗口。</p>
-<p>回看官方迄今公开过的所有正式物料，信息其实非常克制。今年 2 月 30 周年“Pokémon Presents”直面会上首次公开时，官方只放了一支先导预告，确认本作是 Switch 2 独占的第十世代正作，舞台设在一片由热带岛屿和开阔大洋构成的群岛地区，三位初始伙伴分别是草属性的叶眉鸟、火属性的博姆耿以及水属性的妙澪儿。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ov-20261229-02-b2.webp"/></figure>
-<h2>Switch 2 硬件性能上来了，玩家最怕的还是《朱／紫》重演</h2>
-<p>看泄露视频里有没有新机制是一回事，正统宝可梦玩家真正悬在心头的，还是运行帧率和画面表现。</p>
-<p>VGC 编辑 Jordan Middler 在 12 月 28 日的专题评论里直言，Switch 2 的硬件机能已经比上一代高出不少，加上首支预告明显把大量篇幅押在水下探索和海上航行这类吃算力的开放场景上，玩家这次盯着看的核心指标，就是 Game Freak 能不能彻底甩掉当年《宝可梦 朱／紫》发售后掉帧穿模的技术口碑。</p>
-<p>大森滋已经表态开发没有掉链子，接下来宝可梦公司大概率会在明年 2 月的周年日节点放出第二批正式情报。到时候 2024 年 7 月那版“直接丢球”和天气机制究竟活下来多少，也就见分晓了。</p>
-<p>本文为本站原创编译，事实与引文核对自 Eurogamer、Gematsu 翻译的《Fami通》年末企划及 VGC 相关公开报道；早期流出画面尚未获官方证实。</p>
-<ul><li><a href="https://www.eurogamer.net/pokemon-winds-waves-development-going-strong-gameplay-leak">Eurogamer：Game Freak says Pokémon Winds and Waves development is “going strong” as gameplay leaks over Christmas</a></li><li><a href="https://www.gematsu.com/2026/12/japanese-game-creators-discuss-2027-ambitions">Gematsu：Japanese game creators discuss 2027 ambitions</a></li><li><a href="https://www.videogameschronicle.com/features/pokemon-winds-waves/">VGC：Pokémon Winds and Waves needs to avoid Scarlet and Violet’s biggest mistakes on Switch 2</a></li></ul>
-<figure><img alt="妙游社编辑卡片：仙可布（总编）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/xiankebu-card-web.webp"/></figure>]]></description>
-      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/ov-20261229-02-768x432.webp"/>
-    </item>
-    <item>
-      <title>索尼更新PS5隐私政策：玩家数据可用于训练AI</title>
-      <link>https://www.kmhgame.com/suo-ni-geng-xin-ps5-yin-si-zheng-ce-wan-jia-shu-ju-ke-yong/</link>
-      <guid isPermaLink="true">https://www.kmhgame.com/suo-ni-geng-xin-ps5-yin-si-zheng-ce-wan-jia-shu-ju-ke-yong/</guid>
-      <pubDate>Tue, 29 Dec 2026 01:35:45 GMT</pubDate>
-      <category>游戏产业</category>
-      <category>行业杂谈</category>
-      <description><![CDATA[<p>圣诞假期刚过，不少 PS5 玩家的邮箱里都躺着一封来自 PlayStation 的例行通知，标题写着“全球隐私政策更新”。点开邮件里的日期和条款细看，社区很快炸了锅。</p>
-<p>这份标注为第 10 版（Version 10）的全球隐私政策，早在 2026 年 9 月 29 日就已经生效（美国区页面存档记录显示更新于 9 月 30 日）。邮件在三个月后才补发到玩家手里，结尾还写着一句：“这些变更无需您采取任何操作即可生效。”</p>
-<p>让玩家群起吐槽的，是文件正文里新写进去的一段授权。索尼把玩家个人数据直接放进了 AI 和机器学习模型的训练池里。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ov-20261229-01-b1.webp"/></figure>
-
-<h2>生效三个月后补发通知，条款直接点名 AI 训练</h2>
-<p>在 PlayStation 英文版隐私政策页面约三分之一处的“服务（Services）”章节下，现在明确挂着这样一句说明，也是这几天在 Reddit 和 ResetEra 被截图转发最多的一段原文：</p>
-<blockquote><p>“为开发、理解、改进和增强我们的服务与您的体验，以及开发和增强技术：例如，我们可能会使用（个人信息）来开发并优化用户界面、游戏性能或新技术，包括开发和训练人工智能及机器学习模型。”</p></blockquote>
-<p>通知邮件里的措辞也对得上这处改动。索尼解释称，公司扩展并澄清了部分条款，以便更清楚地说明如何利用用户信息运营服务，包括开发、增强和优化 AI 驱动工具及功能。</p>
-<p>据 Notebook Check 最早披露、随后经 IGN 与 Push Square 核对，这份隐私政策覆盖的数据面相当宽。只要玩家正常登录主机和商店，从游玩行为、语音文字消息，到网页浏览习惯、商店购买记录以及用户生成内容（UGC），都会进入索尼的数据收集列表。</p>
-<p>政策正文明确承诺不会出售客户个人数据，但也没有划出清晰边界，告诉玩家上述几类数据里究竟哪几项会被送去喂模型。文件同时提及部分信息会共享给第三方机构，至于接收方是否包含 OpenAI 或 Google 等外部 AI 公司，条款并未写明。</p>
-<h2>找不到单独关闭的开关，玩家拿主机隐私设置试了个遍</h2>
-<p>比起“用数据训练 AI”这件事本身，更让 PS5 玩家火大的，是想退出都不知道去哪儿点。</p>
-<p>从 IGN 记者与 Reddit 网友这两天的实测来看，PlayStation 隐私政策和主机后台设置里并没有出现“拒绝将个人数据用于 AI 训练”的专属按钮。用户在主机隐私选项中翻到的“您提供的数据（Data You Provide）”一栏，至今只分“完整（Full）”与“受限（Limited）”两档，只能决定向系统上报多少使用统计。</p>
-<p>只要继续登录 PSN、开麦联机或打开 PS Store，系统就默认你接受了第 10 版隐私政策。在欧盟《通用数据保护条例》（GDPR）等地区隐私法管辖区，当地玩家或许能走个人数据主体申请或监管投诉渠道要求限制处理，但在平台界面层，普通用户暂时没有一键退出的入口。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ov-20261229-01-b2.webp"/></figure>
-<h2>大厂都在悄悄补条款，但年底的索尼踩在火药桶上</h2>
-<p>单看条文，索尼并不是第一家这么干的主机厂商。Push Square 在核查几大游戏平台隐私协议时翻出，微软在 2026 年 11 月更新的隐私政策里也写着一句几乎同源的表述：“作为我们改进和开发产品工作的一部分，我们可能会使用您的数据来开发和训练我们的 AI 模型。”Steam 与任天堂现行公开条款中，目前还没有看到直接写明训练 AI 模型的对应句子。</p>
-<p>索尼自己近半年的技术动作也在往这个方向靠。PlayStation 掌门人西野秀明近期公开谈到过利用 AI 分析玩家习惯，让 PS Store 给出更精准的内容推荐；今年 10 月，索尼还申请过一项根据玩家产生的数据来训练 AI NPC 的专利，另有新专利指向 AI 画面降噪。</p>
-<p>但条文和舆情撞在同一个周末炸开，还是和索尼年底糟糕的社区情绪有关。就在这封隐私邮件被扒出来前后，PlayStation 英国官方账号还因发帖劝玩家“扔掉 PS5 包装盒”被自家退换货条款打脸，加上今年实体光盘策略引发的持续不满，这波先悄悄生效、三个月后补通知还不给 AI 退出开关的操作，刚好成了玩家集中撒气的出口。</p>
-<p>截至发稿，索尼尚未就玩家围绕第 10 版隐私政策的质疑作出补充说明，也没有公布是否会在后续系统更新里拆分出单独的 AI 数据退出开关。</p>
-<p>本文为本站原创编译，事实与引文核对自 PlayStation 官方隐私政策原文及海外游戏媒体报道；具体条款适用范围以索尼官方页面为准。</p>
-<ul><li><a href="https://www.playstation.com/en-gb/legal/privacy-policy/">PlayStation 全球隐私政策原文（Version 10）</a></li><li><a href="https://www.pushsquare.com/news/2026/12/updated-ps5-privacy-policy-allows-your-personal-data-to-be-used-for-ai-training">Push Square：Updated PS5 Privacy Policy Allows Your Personal Data to Be Used for AI Training</a></li><li><a href="https://www.ign.com/articles/playstation-privacy-policy-update-allows-sony-to-develop-and-train-ai-with-users-personal-information">IGN：PlayStation Privacy Policy Update Allows Sony to Develop and Train AI With Users’ Personal Information</a></li></ul>
-<figure><img alt="妙游社编辑卡片：仙可布（总编）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/xiankebu-card-web.webp"/></figure>]]></description>
-      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/ov-20261229-01-768x432.webp"/>
-    </item>
-    <item>
-      <title>读不进导师论文，大三生做成 Galgame 卖上 Steam</title>
-      <link>https://www.kmhgame.com/du-bu-jin-dao-shi-lun-wen-da-san-sheng-zuo-cheng-galgame/</link>
-      <guid isPermaLink="true">https://www.kmhgame.com/du-bu-jin-dao-shi-lun-wen-da-san-sheng-zuo-cheng-galgame/</guid>
-      <pubDate>Mon, 28 Dec 2026 23:43:55 GMT</pubDate>
-      <category>游戏产业</category>
-      <category>行业杂谈</category>
-      <description><![CDATA[<p>打开一篇几十页的全英文 PDF 论文，单词看着都眼熟，拼在一起就是进不了脑子。扔给大模型做总结，出来的还是密密麻麻一排字，扫两行就开始走神。</p>
-<p>佛山大学机械专业的大三学生 TamikiP 也被导师布置的文献折磨得够呛。十个月前，他把论文塞进了 Galgame 对话框，让二次元美少女用傲娇、吐槽或者温柔的口吻一句句讲给自己听，碰到公式拉出一块黑板，讲完几段弹一道三选一测验。答对了夸你两句，答错了直接急眼。</p>
-<p>本来只是想哄自己把作业看完，结果这个小玩具在全网攒下 13 万用户，帮他拿到 200 万元种子轮投资，拉起一家 6 人公司，还在今年 11 月底作为正式版卖上了 Steam。</p>
-
-<h2>拿 Galgame 包论文，只聊了不到 30 轮</h2>
-<p>TamikiP 学的是机械，跟计算机科班不沾边。他平时玩不少 Galgame，业余折腾过一点相关的开源小项目，不算硬核程序员。</p>
-<p>导师塞过来的英文文献啃不动，他最早也试过拿现成的 AI 工具做摘要。用下来发现，那些工具顶多把一大坨枯燥的字压成一小坨枯燥的字，该看不进去还是看不进去。</p>
-<p>他自己推 Galgame 能点鼠标点到凌晨三点不困，干脆找来 Gemini 这类大模型，前前后后聊了不到 30 轮，把初代原型磨了出来，取名 Paper2Galgame。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261229-0743-01-b1.webp"/></figure>
-<p>传一份 PDF、TXT 或者 DOCX 进去，后台会把长篇大论拆成几十个小片段，改写成一段 5 到 10 分钟就能点完的视觉小说剧本。冷冰冰的实验结论和专业术语，全塞进了二次元角色的嘴里。</p>
-<p>早期免费网页版里，他直接塞了好几位玩家眼熟的预设角色：《魔女的夜宴》里的绫地宁宁、《千恋*万花》里的丛雨，还有亚托莉、橘雪莉、辉夜露卡。选完角色和性格，页面就切进经典的文字冒险界面。每过几句台词，角色停下来甩一道选择题考你，过关了给个笑脸，选错了当场纠正。整篇“通关”以后，页面吐出一份核心总结，整段对话剧本也能导出成 JSON 文件留着复习。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261229-0743-01-b2.webp"/></figure>
-<p>原本枯燥的文献被拆松了，加上立绘、口癖和随堂夸奖，人至少愿意把第一页点下去。</p>
-<h2>流量炸了，账单先扛不住了</h2>
-<p>原型做好以后，TamikiP 没写过商业计划书，也没打算创业。听朋友建议，他随手把项目挂到了“观猹”这类 AI 产品和独立开发者社区里。</p>
-<p>帖子很快炸了。</p>
-<p>紧接着，差评发了一篇《把学术论文变成二次元恋爱游戏，哥们你真是个天才》，直接把它送出了圈。期末周的大学生、被文献压垮的科研党一波波涌进来，小红书和 B 站上到处有人录视频，演示怎么让美少女给自己讲高数和机器学习。</p>
-<p>用户量冲过 13 万，免费网页版很快就撑不住了。每生成一段剧情都在实打实地烧大模型 Token，暴涨的服务器和接口账单，一个在校大学生根本扛不住，早期甚至得靠社区赞助 Token 硬顶着。评论区和交流群里还天天有人催更，要加语音，要能讲数学公式，要支持自定义立绘，要能装到本地客户端里用。</p>
-<p>靠白嫖模式继续耗下去只有关站一条路。还在念大三的 TamikiP 干脆把摊子正经支了起来，接下 200 万元种子轮投资，注册公司，拉起一个 6 人小团队：2 个人写代码，1 个人管日常，3 个人跑宣传和社区运营。原本挂在网页上随便玩的小工具，开始按商业软件重做。</p>
-<h2>上 Steam 卖 22 块，还传到了日本</h2>
-<p>今年 8 月 10 日，Paper2Galgame 以抢先体验的形式登陆 Steam，11 月 26 日转成正式版，发行商挂着 Mirako，国区定价 22 元（目前冬促折后 19.8 元），美区 5.99 美元，日区 790 日元。</p>
-<p>Steam 上卖买断软件只收一次钱，用户要是天天拿它跑几十页的 PDF，单靠卖客户端兜不住每天都在烧的模型接口费。团队把收费拆成了两层：软件本体买断，里面按量扣官方 AI 积分；手里有现成接口、嫌积分贵或者想换其他模型的玩家，可以直接填自己的 API Key，调用费自己跟模型厂商结。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261229-0743-01-b3.webp"/></figure>
-<p>正式版补上了不少网页版没有的东西。遇到满屏数学公式的论文，界面能切出“黑板模式”专门列推导；Live2D、角色立绘、说话性格和配音都开放了自定义，直接接进 Steam 创意工坊。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261229-0743-01-b4.webp"/></figure>
-<p>这套软件后来还一路传到了日本。团队给正式版配齐了日文界面和完整日语语音，日本游戏媒体 4Gamer 专门发了报道，创作社区 note.com 上也有不少日本博主买回去实测，拿它啃专业书和技术文档。</p>
-<p>现在 Paper2Galgame 在 Steam 上有 200 多条评测，好评率稳在 85% 到 86% 左右，是特别好评。评论区里高频出现的一类留言，就是终于把攒了一学期的文献点开看进去了。</p>
-<h2>真拿它写毕业论文，还是指望不上</h2>
-<p>买回去用几天，这软件的上限就露出来了。一篇几十页的硬核论文被大模型切碎成 5 到 10 分钟的轻对话，点开文档前的抗拒感没了，论证细节和严密推导跟着也就薄了。拿它做初筛、扫盲、考前顺一遍大纲挺顺手，真要复现公式、抠实验变量或者写严谨的文献综述，还是得退回 PDF 原文里一行行啃。</p>
-<p>Steam 的差评区也留着不少现实槽点。有玩家吐槽接第三方自定义 API 时老碰到参数不兼容和报错，长文档跑着跑着偶尔会抽风，官方积分的消耗速度也有人嫌贵。团队里写代码的统共就两个人，真要挨个修第三方接口报错、稳住长文档生成，可比当初聊 30 轮搓个原型难伺候多了。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261229-0743-01-b5.webp"/></figure>
-<p>版权问题也没彻底解决。早年网页版出圈，很大一部分流量靠的是丛雨、绫地宁宁这些现成的二次元人气角色。转成 Steam 商业版以后，官方把立绘和配音定制全放进了创意工坊，合规风险跟着落到了玩家上传的内容里。体量还小的时候大家图一乐，往后要是真做大了，这块迟早得撞墙。</p>
-<p>这些都是后话。至少眼下这个期末周，依然有不少人正开着 Steam，听屏幕里的二次元美少女一句句念叨公式，把拖了半个月的英文论文慢慢点完。</p>
-<p>本文为妙游社原创报道，文中提及的产品规格、价格、社区反响与报道信息核对自以下公开来源：</p>
-<ul><li><a href="https://store.steampowered.com/app/4537400/Paper2Galgame/">Steam 商店：《Paper2Galgame》（AppID 4537400，开发商 TamikiP / 发行商 Mirako）</a></li><li><a href="https://www.4gamer.net/">4Gamer：论文变视觉小说《Paper2Galgame》相关报道</a></li><li><a href="https://36kr.com/">36 氪 / 差评：《把学术论文变成二次元恋爱游戏，哥们你真是个天才》</a></li></ul>
-<figure><img alt="妙游社编辑卡片：仙可布（总编）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/xiankebu-card-web.webp"/></figure>]]></description>
-      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/ds-20261229-0743-01-768x432.webp"/>
-    </item>
-    <item>
-      <title>《剑隐侠踪录》定档1月20日：不卖武学，战令降30元</title>
-      <link>https://www.kmhgame.com/jian-yin-xia-zong-lu-ding-dang-1-yue-20-ri-bu-mai-wu-xue/</link>
-      <guid isPermaLink="true">https://www.kmhgame.com/jian-yin-xia-zong-lu-ding-dang-1-yue-20-ri-bu-mai-wu-xue/</guid>
-      <pubDate>Mon, 28 Dec 2026 07:08:12 GMT</pubDate>
-      <category>游戏热点</category>
-      <category>游戏设计</category>
-      <description><![CDATA[<p>年底这一波多端新游定档潮里，快哉风工作室的武侠 RPG《剑隐侠踪录》赶在 12 月下旬把上线日期定了下来。12 月 26 日的公测前瞻直播中，官方宣布游戏将于 2027 年 1 月 20 日正式开启全平台公测，支持安卓、iOS 和 PC 三端数据互通。</p>
-<p>这款作品今年 3 月刚首曝，12 月 3 日到 16 日又跑完了一轮为期两周的不限量删档计费“濯缨测试”。截至 12 月 28 日公开信息，官方披露《剑隐侠踪录》的全网公测预约人数已经突破 50 万。</p>
-
-<h2>听完二测吐槽，两档战令直接降价 30 元</h2>
-<p>国内武侠网游最容易劝退人的地方，往往卡在抽卡逼氪和日常当上班。官方在宣传口径里明确打出了“不卖武学不抽卡”的牌，但玩家更关心的是计费测试里真实碰到的痛点到底改没改。</p>
-<p>从 12 月 26 日前瞻公布的调整清单来看，开发组这次对着“濯缨测试”的玩家反馈动了几处真刀。付费层面上，原本定价 98 元和 128 元的两档战令，在公测版本里分别下调到了 68 元与 98 元，同时承诺两档包含的资源数量保持不变。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/cn-20261228-03-b1.webp"/></figure>
-<p>肝度与养成体验也有一批直接放水的改动。官方宣布降低自动采集功能的解锁门槛，公测版还会加强部分入门和进阶武学，压低身法武学的内功消耗，并整体下调主线与野外战斗的难度门槛。日常资源方面则增加了洗髓丹、银两以及实战经验的投放，玩家达成对应副本成就后还能解锁速刷，PVP、野外战斗和武馆请教都会加上战斗倍速。</p>
-<h2>北宋江湖加四大门派，外功内功混搭打属性反应</h2>
-<p>世界观上，《剑隐侠踪录》把故事放回北宋年间的架空江湖。三十年前，六位武林高手在蜀地争夺“八脉天书”，那场“夺天之战”打完后众人各自没了踪影。三十年后，玩家扮演的少侠在破庙里救下一名重伤的红衣琴客，顺着线索被卷回当年那桩旧案。</p>
-<p>公测版本将先开放华山、少林，以及当阳和灵缨四大门派。战斗走的是策略回合制，玩家可以自己把外功、内功和轻功拆开重新搭配，调整上场伙伴和阵法，不同的内外功组合还能触发雷电、寒冰以及炎毒一类连锁效果。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/cn-20261228-03-b2.webp"/></figure>
-<p>相比此前的测试版本，1 月 20 日上线的公测版还将带来陆璃、杨宝存和龙毅三位新侠客，补充新的主线章节与支线故事，同时开放琼州港与西宁城两座新区域，以及藏在大漠深处的团队挑战副本“黄金城”。不想天天打架的话，各地武馆能直接传功换阵容，城市里也塞了押镖、烹饪和音律，外加医术炼丹、丹青垂钓这一串市井生活玩法。</p>
-<h2>请吕颂贤站台、陈致逸写歌，明摆着瞄准老武侠迷</h2>
-<p>为了把“情怀武侠”这块招牌立稳，快哉风工作室这次在宣发阵容上花了心思。代言人请来了在老港剧《笑傲江湖》里演活了令狐冲的吕颂贤，玩家只要在官方预约页、TapTap 或 App Store 提前预约，公测上线后就能免费领到吕颂贤同款纪念外观。</p>
-<figure><img alt="" src="https://www.kmhgame.com/wp-content/uploads/2026/12/cn-20261228-03-b3.webp"/></figure>
-<p>配乐部分则交给了玩家圈熟面孔陈致逸操刀。除了游戏同名主题曲外，1 月 20 日公测当天，官方还会同步在各大音乐平台上线三张游戏原声专辑，一共收录约 60 首曲目。</p>
-<p>近两年多端武侠赛道卷得厉害，光靠情怀演员和国风配乐已经很难留住挑剔的玩家。快哉风把战令降下 30 元、又把速刷和倍速提前放进公测版本，算是在上线前先交了一半诚意，剩下这门“不卖武学不抽卡”的买卖能不能跑通长线，就要等 1 月 20 日开服后看真实留存数据了。</p>
-<p>本文为妙游社原创编译报道，公测日期、付费调整及版本内容核对自快哉风工作室前瞻公告、官网预约页及机核公开报道。</p>
-<ul><li><a href="https://www.gcores.com/articles/224103">机核：高自由度情怀武侠 RPG《剑隐侠踪录》公测定档 2027 年 1 月 20 日，吕颂贤邀你共闯江湖</a></li><li><a href="https://jyxzlyuyue.kuangshigame.com/">《剑隐侠踪录》公测预约官方网站</a></li></ul>
-<figure><img alt="妙游社编辑卡片：仙可布（总编）" src="https://www.kmhgame.com/wp-content/themes/newsup-kmh/assets/editors/xiankebu-card-web.webp"/></figure>]]></description>
-      <media:thumbnail url="https://www.kmhgame.com/wp-content/uploads/2026/12/cn-20261228-03-768x432.webp"/>
     </item>
   </channel>
 </rss>
